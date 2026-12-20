@@ -10,6 +10,8 @@ ephe/
 .DS_Store
 reference/.venv/
 .emsdk/
+.wasm-check-*/
+packages/engine/wasm/.emcc-version
 .eslintcache
 
 # Discovery documents stay local (never pushed)

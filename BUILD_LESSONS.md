@@ -12,3 +12,10 @@ Appended during and after each build session: what broke, what took longer than 
 - Astrodienst's FTP `ephe/` page now only points to GitHub; `.se1` files live in aloistr/swisseph `master/ephe`, not in the `v2.10.03` tag.
 - Do the reference parity check first: regenerating the golden fixtures in a fresh venv (0 differences) proves the local setup before any engine comparison is trusted.
 - Contract invariant checks are written against `types.ts` and run on the golden fixtures now, so the same helpers can test engine output in R1.
+
+## 2026-12-20 (R0.1: own WASM build)
+- Docker Desktop was installed per-user (`%LOCALAPPDATA%\Programs\DockerDesktop`), not in Program Files.
+- Docker Hub pulls failed with TLS handshake timeouts several times in a row, then succeeded on retry; the host network was fine. Retry loops beat diagnosing a flaky VM network.
+- Swiss Ephemeris compiled cleanly with emcc 7.0.5 on the first attempt using the upstream `SWEOBJ` file list; a flat shim (scalars in, caller-owned buffers out) kept the JS side trivial.
+- Pin the toolchain image by digest, not just tag; with that, the rebuild is byte-identical, which makes "the shipped WASM is this source" checkable in CI.
+- PowerShell 5.1 does not pipe a here-string into `git commit -F -`; write the message to a file.

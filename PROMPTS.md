@@ -15,3 +15,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** a plan for Phase 0 and R0.1-R0.8 with concrete "done when" checks; workspace config; contract-invariant test helpers.
 - **Changed:** TypeScript pinned to 6.0.3 instead of the latest 7.x (lint peer range); `types.ts` excluded from Prettier so the contract is not reformatted; an unverified claim about Python 3.14 wheels removed from the docs.
 - **Verification:** reference fixtures regenerated with 0 differences; 4 invariant tests pass on both golden fixtures; lint, typecheck and format check clean.
+
+## 2026-12-20: R0.1 Swiss Ephemeris to WebAssembly (Claude Code)
+- **Intent:** a WASM build of a pinned Swiss Ephemeris version that we control end to end.
+- **AI output:** C shim with only the needed functions (calc UT/TT, rise/transit, houses, Delta T, ayanamsha), emcc build script, Docker wrapper that records BUILD_INFO.json and checks reproducibility.
+- **Changed:** image pinned by digest after the first build; vendored only the library files from the upstream Makefile, not the CLI tools.
+- **Verification:** byte-identical rebuild; Node smoke test returns version 2.10.03 and a Sun longitude 0.005″ from the golden fixture.
