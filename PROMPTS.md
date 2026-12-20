@@ -45,3 +45,8 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Steering:** the user asked for the open contract question (ephemeris data identity) to be logged so it is not lost; it became OD-1 with a "revisit at R1.1" pointer in the build handoff.
 - **AI output:** `riseTrans` adapter method, the sunrise-model table, `sunEvents()`, tests (golden, 176 Kalnirnay values, model order, polar null), and sun times on the debug page.
 - **Verification:** 176/176 within 1 minute (58% exact); golden within truncation; headless Chrome matches.
+
+## 2026-12-20: R0.5 event solver (Claude Code)
+- **Intent:** a solver for when a Panchang cycle changes, checked on one tithi end and the lagna changes against golden fixtures within 1 s.
+- **AI output:** `housesEx` adapter method, the pure solver (grid, bisect to 0.1 s, ±1 s verification), tithi and lagna-sign index functions, tests (synthetic, golden, dense sampling), and two solver events on the debug page.
+- **Verification:** golden tithi ≤0.19 s and lagna ≤0.78 s on both fixtures; dense sampling agrees; headless Chrome matches Node.

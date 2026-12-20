@@ -1,8 +1,10 @@
 /**
  * R0 debug page: loads the Swiss Ephemeris WASM, computes the 9 grahas for the golden-fixture
- * instant, and shows timings, the difference from the golden fixture and an output hash for the
+ * instant, sun events and two solver events (R0.4, R0.5), and shows timings, the difference from the golden fixture and an output hash for the
  * cross-browser check (R0.6). Rendering only; all numbers come from the engine.
  */
+import { CYCLE_STEP_MINUTES, lagnaSignIndexFn, tithiIndexFn } from "@kaalora/engine/events/cycles";
+import { nextChange } from "@kaalora/engine/events/solver";
 import { siderealGrahas } from "@kaalora/engine/ephemeris/grahas";
 import { SwissEph } from "@kaalora/engine/ephemeris/swe";
 import { sunEvents } from "@kaalora/engine/panchang/sun";
@@ -76,14 +78,28 @@ async function run(): Promise<void> {
     ["Next sunrise", sun.nextSunriseJdUt, golden.dayReport.sun.nextSunrise],
   ];
 
+  // R0.5: first tithi change and first lagna-sign change after sunrise, searched for up to 2 days.
+  const from = sun.sunriseJdUt ?? jdUtFromInstant(INSTANT);
+  const tithiEnd = nextChange(tithiIndexFn(swe, "LAHIRI"), from, from + 2, {
+    stepMinutes: CYCLE_STEP_MINUTES.tithi,
+  });
+  const lagnaChange = nextChange(lagnaSignIndexFn(swe, place, "LAHIRI"), from, from + 2, {
+    stepMinutes: CYCLE_STEP_MINUTES.lagnaSign,
+  });
+  const eventRows: Array<[string, number | null, string | null]> = [
+    ...sunRows,
+    ["Tithi end", tithiEnd?.jdUt ?? null, golden.dayReport.panchang.tithi[0]?.end ?? null],
+    ["Lagna change", lagnaChange?.jdUt ?? null, golden.dayReport.lagnaSpans[0]?.end ?? null],
+  ];
+
   const exact = [
     ...result.grahas.map(
       (g) => `${g.graha}:${g.lonDeg.toPrecision(17)}:${g.lonSpeedDegPerDay.toPrecision(17)}`,
     ),
-    ...sunRows.map(([label, jd]) => `${label}:${jd === null ? "null" : jd.toPrecision(17)}`),
+    ...eventRows.map(([label, jd]) => `${label}:${jd === null ? "null" : jd.toPrecision(17)}`),
   ];
   const hash = fnv1a(exact.join("|"));
-  const sunHtml = sunRows
+  const eventHtml = eventRows
     .map(([label, jd, ref]) => {
       const d = jd === null || ref === null ? Number.NaN : (jd - jdUtFromInstant(ref)) * 86400;
       return `<tr><td>${label}</td><td>${jd === null ? "none" : esc(instantFromJdUt(jd))}</td><td>${d.toFixed(2)}</td></tr>`;
@@ -119,8 +135,8 @@ async function run(): Promise<void> {
       <tbody>${rows}</tbody>
     </table>
     <table>
-      <thead><tr><th>Sun (SUN-LIMB-NOREFR)</th><th>UTC</th><th>Δ golden s</th></tr></thead>
-      <tbody>${sunHtml}</tbody>
+      <thead><tr><th>Event (SUN-LIMB-NOREFR)</th><th>UTC</th><th>Δ golden s</th></tr></thead>
+      <tbody>${eventHtml}</tbody>
     </table>`;
 }
 

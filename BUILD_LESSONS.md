@@ -39,3 +39,10 @@ Appended during and after each build session: what broke, what took longer than 
 - Measuring both rounding and truncation against a printed almanac (58.0% vs 51.7% exact) tells you how the source rounds. Record it before writing a compare view.
 - Keep the convention flags in one table (`SUNRISE_MODELS`) so the calculation record, the tests and the UI cannot drift apart.
 - Write logs that must survive into a later release (open decisions) as numbered items with a "revisit at" step, and point to them from the handoff row for that step.
+
+## 2026-12-20 (R0.5: event solver)
+- Keep the solver pure (an index function of `jdUt`), so its edge cases (no change, a spike shorter than the verify window) are tested with exact synthetic answers and no ephemeris.
+- Check the contract's index base before comparing: `types.ts` cycle indices are 1-based, the math is 0-based. The first test run would have failed on that alone.
+- `swe_set_sid_mode` clears the library's position cache; skip repeat calls in the adapter, because solvers call index functions hundreds of times.
+- A fixture time that was truncated from an upper bound can be up to 1 s from the true change either way. Bisect tighter (0.1 s) than the fixture so the test tolerance says something.
+- Vitest hides `console.info` from PowerShell pipes; use `--silent=false --reporter=verbose` through Bash to read the logged numbers.

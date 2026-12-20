@@ -29,6 +29,17 @@ export interface EclipticPosition {
   ephemerisUsed: EphemerisSource;
 }
 
+export interface HousePoints {
+  /** House cusps 1-12 in degrees; index 0 is house 1. */
+  cuspsDeg: number[];
+  ascendantDeg: number;
+  mcDeg: number;
+}
+
+/** swe_houses_ex fills cusps[0..12] (37 for Gauquelin) and ascmc[0..9]. */
+const CUSP_DOUBLES = 37;
+const ASCMC_DOUBLES = 10;
+
 export class SwissEphError extends Error {
   override name = "SwissEphError";
 }
@@ -42,6 +53,9 @@ function sourceOf(flags: number): EphemerisSource {
 export class SwissEph {
   private readonly xxPtr: number;
   private readonly serrPtr: number;
+  private readonly cuspsPtr: number;
+  private readonly ascmcPtr: number;
+  private sidMode: number | null = null;
 
   private constructor(
     private readonly m: SwissEphModule,
@@ -50,6 +64,8 @@ export class SwissEph {
   ) {
     this.xxPtr = m._malloc(6 * 8);
     this.serrPtr = m._malloc(ERR_BYTES);
+    this.cuspsPtr = m._malloc(CUSP_DOUBLES * 8);
+    this.ascmcPtr = m._malloc(ASCMC_DOUBLES * 8);
   }
 
   static async load(options: LoadOptions = {}): Promise<SwissEph> {
@@ -76,9 +92,29 @@ export class SwissEph {
     return this.m.UTF8ToString(this.serrPtr);
   }
 
-  /** Sets the sidereal mode (SE_SIDM_*) used by calls with SEFLG_SIDEREAL. */
+  /**
+   * Sets the sidereal mode (SE_SIDM_*) used by calls with SEFLG_SIDEREAL. Setting a mode clears the
+   * library's position cache, so a repeat of the current mode is skipped (solvers call this often).
+   */
   setSiderealMode(sidMode: number): void {
+    if (this.sidMode === sidMode) return;
     this.m._k_set_sid_mode(sidMode);
+    this.sidMode = sidMode;
+  }
+
+  /** House cusps, ascendant and MC (`swe_houses_ex`); sidereal when `flags` has SEFLG_SIDEREAL. */
+  housesEx(jdUt: number, flags: number, latDeg: number, lonDeg: number, houseSystem: number): HousePoints {
+    const rc = this.m._k_houses_ex(jdUt, flags, latDeg, lonDeg, houseSystem, this.cuspsPtr, this.ascmcPtr);
+    if (rc < 0) throw new SwissEphError(`swe_houses_ex failed at jdUt ${jdUt}`);
+    const heap = this.m.HEAPF64;
+    const cuspBase = this.cuspsPtr / 8;
+    const ascmcBase = this.ascmcPtr / 8;
+    const cuspsDeg = Array.from({ length: 12 }, (_, i) => heap[cuspBase + 1 + i] ?? Number.NaN);
+    return {
+      cuspsDeg,
+      ascendantDeg: heap[ascmcBase] ?? Number.NaN,
+      mcDeg: heap[ascmcBase + 1] ?? Number.NaN,
+    };
   }
 
   /** Position of a body at a UT Julian day (`swe_calc_ut`). */

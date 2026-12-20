@@ -34,6 +34,12 @@ export const SE_RISE_TRANS = {
   BIT_HINDU_RISING: 256 | 512 | 128,
 } as const;
 
+/** House systems for swe_houses_ex, as the character code it expects. */
+export const HOUSE_SYSTEM = {
+  /** Whole sign ('W'). */
+  WHOLE_SIGN: "W".charCodeAt(0),
+} as const;
+
 export const SEFLG_EPHMASK = SEFLG.JPLEPH | SEFLG.SWIEPH | SEFLG.MOSEPH;
 
 /** Ayanamsha convention ID -> SE_SIDM_* mode. */
