@@ -21,3 +21,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** C shim with only the needed functions (calc UT/TT, rise/transit, houses, Delta T, ayanamsha), emcc build script, Docker wrapper that records BUILD_INFO.json and checks reproducibility.
 - **Changed:** image pinned by digest after the first build; vendored only the library files from the upstream Makefile, not the CLI tools.
 - **Verification:** byte-identical rebuild; Node smoke test returns version 2.10.03 and a Sun longitude 0.005″ from the golden fixture.
+
+## 2026-12-20: UI generated in Google AI Studio, reviewed by Claude Code
+- **Intent:** generate the four screens against the fixed contract and fixtures (prompt in `docs/handoff/AI_STUDIO_HANDOFF.md`).
+- **AI output (AI Studio):** React + Tailwind app with 4 screens, 13 components, an interactive day dial and scrubber, plus City Compare, Morning Card and four themes.
+- **Review (Claude Code):** contract and fixtures unchanged; no network or Gemini calls; all names come from the data. Found 4 principle issues (AI Studio server template and Apache header, hardcoded IST, "clean windows" derived in the UI, approximate lunar-phase icon) and 4 bugs. Full list: `docs/handoff/AI_STUDIO_REVIEW.md`.
+- **Changed:** nothing yet. The export stays outside the repo until R1.6, then gets integrated with the fixes.
