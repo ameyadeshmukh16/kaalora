@@ -46,3 +46,10 @@ Appended during and after each build session: what broke, what took longer than 
 - `swe_set_sid_mode` clears the library's position cache; skip repeat calls in the adapter, because solvers call index functions hundreds of times.
 - A fixture time that was truncated from an upper bound can be up to 1 s from the true change either way. Bisect tighter (0.1 s) than the fixture so the test tolerance says something.
 - Vitest hides `console.info` from PowerShell pipes; use `--silent=false --reporter=verbose` through Bash to read the logged numbers.
+
+## 2026-12-20 (R0.7: offline)
+- Service workers need a secure context. A plain-http LAN preview cannot test offline on a phone; plan HTTPS (here GitHub Pages) before the phone round.
+- Workbox's default precache limit is 2 MiB per file; set `maximumFileSizeToCacheInBytes` explicitly so a larger ephemeris file is not dropped silently.
+- An offline test without DevTools: load twice in a headless Chrome profile, stop the server, load again. Add a fresh-profile run as the control.
+- The github-pages environment only lets the default branch deploy at first; add the release-branch pattern to its branch policy.
+- Order phone checks so one session covers several gates (R0.6 hash and R0.7 airplane mode together).

@@ -50,3 +50,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Intent:** a solver for when a Panchang cycle changes, checked on one tithi end and the lagna changes against golden fixtures within 1 s.
 - **AI output:** `housesEx` adapter method, the pure solver (grid, bisect to 0.1 s, ±1 s verification), tithi and lagna-sign index functions, tests (synthetic, golden, dense sampling), and two solver events on the debug page.
 - **Verification:** golden tithi ≤0.19 s and lagna ≤0.78 s on both fixtures; dense sampling agrees; headless Chrome matches Node.
+
+## 2026-12-20: R0.7 offline service worker (Claude Code)
+- **Intent:** the app computes with no network after one visit.
+- **Steering:** the user moved R0.7 before R0.6 so one phone session checks both. When the AI pointed out that phones need HTTPS for service workers, the user chose GitHub Pages over a local certificate.
+- **AI output:** vite-plugin-pwa config (precaches the shell, WASM and .se1), an offline-status line on the debug page, and a Pages deploy workflow.
+- **Verification:** headless Chrome computes the same hash with the server stopped; a fresh-profile control fails as expected. The phone check is pending.

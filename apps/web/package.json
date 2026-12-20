@@ -15,6 +15,7 @@
     "@kaalora/engine": "workspace:*"
   },
   "devDependencies": {
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "vite-plugin-pwa": "2.0.0"
   }
 }

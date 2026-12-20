@@ -1,6 +1,7 @@
 /**
  * R0 debug page: loads the Swiss Ephemeris WASM, computes the 9 grahas for the golden-fixture
- * instant, sun events and two solver events (R0.4, R0.5), and shows timings, the difference from the golden fixture and an output hash for the
+ * instant, sun events and two solver events (R0.4, R0.5), and shows timings, offline state (R0.7),
+ * the difference from the golden fixture and an output hash for the
  * cross-browser check (R0.6). Rendering only; all numbers come from the engine.
  */
 import { CYCLE_STEP_MINUTES, lagnaSignIndexFn, tithiIndexFn } from "@kaalora/engine/events/cycles";
@@ -45,6 +46,20 @@ function fnv1a(text: string): string {
     h = Math.imul(h, 0x01000193) >>> 0;
   }
   return h.toString(16).padStart(8, "0");
+}
+
+/**
+ * Whether this page load came through the service worker, and the browser's network state.
+ * Service workers need a secure context (HTTPS or localhost); plain LAN http has none.
+ */
+function offlineStatus(): string {
+  const network = navigator.onLine ? "network: online" : "network: offline";
+  if (!window.isSecureContext) return `no service worker (insecure context); ${network}`;
+  if (!("serviceWorker" in navigator)) return `service workers unsupported; ${network}`;
+  const sw = navigator.serviceWorker.controller
+    ? "served by service worker (works offline)"
+    : "service worker installing; reload once to go offline-ready";
+  return `${sw}; ${network}`;
 }
 
 const esc = (s: string): string =>
@@ -128,6 +143,7 @@ async function run(): Promise<void> {
       <dt>Output hash</dt><dd class="mono"><strong>${hash}</strong></dd>
       <dt>Max Δ vs golden</dt><dd class="mono ${pass ? "ok" : "bad"}">${maxArcsec.toFixed(4)}″ (tolerance ${toleranceArcsec}″ ${result.ephemerisUsed}) ${pass ? "PASS" : "FAIL"}</dd>
       <dt>.se1 files loaded</dt><dd class="mono">${esc(swe.ephemerisFiles.join(", ") || "none (Moshier fallback)")}</dd>
+      <dt>Offline (R0.7)</dt><dd class="mono">${esc(offlineStatus())}</dd>
       <dt>User agent</dt><dd class="mono">${esc(navigator.userAgent)}</dd>
     </dl>
     <table>

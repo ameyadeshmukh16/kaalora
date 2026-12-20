@@ -38,5 +38,7 @@ pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a 
 pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)
 ```
 
+The debug build is deployed by `.github/workflows/pages.yml` to https://ameyadeshmukh16.github.io/kaalora/ on every push to `main` or a release branch. Phones need this HTTPS copy for the offline check, because browsers only run service workers on HTTPS or localhost.
+
 ## Licence
 AGPL-3.0 (required by the Swiss Ephemeris licence chosen for this project). Swiss Ephemeris © Astrodienst AG.
