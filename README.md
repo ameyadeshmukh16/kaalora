@@ -24,15 +24,15 @@ Built first for one real user: a practitioner in Mumbai who today relies on the 
 ```
 py -3.12 -m venv reference/.venv                      # or python3.12 -m venv on macOS/Linux
 reference/.venv/Scripts/pip install -r reference/requirements.txt
-# .se1 files: github.com/aloistr/swisseph/tree/master/ephe (sepl_18.se1, semo_18.se1) into ephe/ (gitignored)
-export SE_EPHE_PATH=$PWD/ephe                         # optional; Moshier is used if unset
+export SE_EPHE_PATH=$PWD/packages/engine/ephe        # bundled .se1 files (DE441); Moshier is used if unset
 reference/.venv/Scripts/python reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
 ```
 
 ## Engine
 ```
 pnpm install
-pnpm test        # invariants + 9-graha conformance (the .se1 case runs only if ephe/ has the files)
+pnpm test        # invariants + 9-graha conformance (Moshier and bundled .se1)
+pnpm --filter @kaalora/engine report   # accuracy reports into docs/accuracy/
 pnpm typecheck && pnpm lint
 pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a phone on the same network
 pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)

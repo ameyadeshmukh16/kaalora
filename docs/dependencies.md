@@ -24,8 +24,8 @@ KAALORA is AGPL-3.0. Every dependency must have a licence compatible with that. 
 |---|---|---|---|
 | pyswisseph | 2.10.3.2 | AGPL-3.0 | Golden fixture generator. Verified in a Python 3.12 venv (`reference/.venv`) |
 
-## Data (not committed until R0.3)
-| File | Size | SHA-256 | Source |
+## Data (bundled, decision R0.3)
+| File | Size | Licence | Source |
 |---|---|---|---|
-| sepl_18.se1 | 864,591 B | 9F057B31…A059EB0 | github.com/aloistr/swisseph `master/ephe` (Astrodienst moved downloads there) |
-| semo_18.se1 | 1,304,771 B | 1CA07BD6…582CA4F7 | same |
+| sepl_18.se1 (DE441) | 864,591 B | AGPL-3.0 (Swiss Ephemeris) | aloistr/swisseph `bab4682`; details and SHA-256 in `packages/engine/ephe/SOURCE.md` |
+| semo_18.se1 (DE441) | 1,304,771 B | AGPL-3.0 (Swiss Ephemeris) | aloistr/swisseph `cae9ecd` |

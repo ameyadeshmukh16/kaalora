@@ -6,7 +6,8 @@ __pycache__/
 *.pyc
 .env
 .env.*
-ephe/
+# local scratch ephemeris folder (bundled files live in packages/engine/ephe/)
+/ephe/
 .DS_Store
 reference/.venv/
 .emsdk/

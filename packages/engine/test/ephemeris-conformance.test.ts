@@ -8,7 +8,7 @@ import { siderealGrahas } from "../src/ephemeris/grahas.ts";
 import type { SwissEph } from "../src/ephemeris/swe.ts";
 import { jdUtFromInstant } from "../src/time/julian.ts";
 import { goldenNames, loadGolden } from "./helpers/fixtures.ts";
-import { hasSe1Files, loadMoshier, loadWithSe1 } from "./helpers/swe.ts";
+import { loadMoshier, loadWithSe1 } from "./helpers/swe.ts";
 
 const ARCSEC_PER_DEG = 3600;
 // Fixture values are rounded to 6 decimals (0.0018″ max rounding error), well inside both tolerances.
@@ -26,7 +26,8 @@ const cases = [
     ephemeris: "SWIEPH" as const,
     toleranceArcsec: 1,
     load: loadWithSe1,
-    skip: !hasSe1Files,
+    // The .se1 files are bundled (R0.3), so this case must run everywhere, including CI.
+    skip: false,
   },
 ];
 

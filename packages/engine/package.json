@@ -9,11 +9,13 @@
     "./ephemeris/swe": "./src/ephemeris/swe.ts",
     "./ephemeris/grahas": "./src/ephemeris/grahas.ts",
     "./time/julian": "./src/time/julian.ts",
-    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm"
+    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm",
+    "./ephe/*": "./ephe/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
-    "build:wasm": "node native/build-wasm.mjs"
+    "build:wasm": "node native/build-wasm.mjs",
+    "report": "vitest run --config vitest.report.config.ts"
   }
 }

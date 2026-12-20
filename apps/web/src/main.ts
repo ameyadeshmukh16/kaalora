@@ -7,7 +7,28 @@ import { siderealGrahas } from "@kaalora/engine/ephemeris/grahas";
 import { SwissEph } from "@kaalora/engine/ephemeris/swe";
 import { jdUtFromInstant } from "@kaalora/engine/time/julian";
 import wasmUrl from "@kaalora/engine/wasm/swisseph.wasm?url";
+import semoUrl from "@kaalora/engine/ephe/semo_18.se1?url";
+import seplUrl from "@kaalora/engine/ephe/sepl_18.se1?url";
 import golden from "../../../fixtures/golden/mumbai_2026-12-18.json";
+
+/** Fetches the bundled .se1 files; returns {} (Moshier fallback) if any is unavailable. */
+async function fetchEphemerisFiles(): Promise<Record<string, Uint8Array>> {
+  try {
+    const entries = await Promise.all(
+      [
+        ["sepl_18.se1", seplUrl],
+        ["semo_18.se1", semoUrl],
+      ].map(async ([name, url]) => {
+        const res = await fetch(url as string);
+        if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
+        return [name as string, new Uint8Array(await res.arrayBuffer())] as const;
+      }),
+    );
+    return Object.fromEntries(entries);
+  } catch {
+    return {};
+  }
+}
 
 const INSTANT = "2026-12-18T14:30:00+05:30";
 const out = document.getElementById("out") as HTMLElement;
@@ -27,14 +48,15 @@ const esc = (s: string): string =>
 
 async function run(): Promise<void> {
   const t0 = performance.now();
-  const swe = await SwissEph.load({ locateFile: () => wasmUrl });
+  const ephemerisFiles = await fetchEphemerisFiles();
+  const swe = await SwissEph.load({ locateFile: () => wasmUrl, ephemerisFiles });
   const loadMs = performance.now() - t0;
 
   const t1 = performance.now();
   const result = siderealGrahas(swe, jdUtFromInstant(INSTANT), {
     ayanamsha: "LAHIRI",
     node: "MEAN",
-    ephemeris: "MOSHIER",
+    ephemeris: "SWIEPH",
   });
   const computeMs = performance.now() - t1;
 
@@ -53,7 +75,9 @@ async function run(): Promise<void> {
     })
     .join("");
 
-  const pass = maxArcsec <= 5;
+  // Tolerance follows the ephemeris actually used (R0.2): 1″ with .se1 files, 5″ with Moshier.
+  const toleranceArcsec = result.ephemerisUsed === "SWIEPH" ? 1 : 5;
+  const pass = maxArcsec <= toleranceArcsec;
   out.innerHTML = `
     <dl>
       <dt>Swiss Ephemeris</dt><dd class="mono">${esc(swe.version())}</dd>
@@ -61,7 +85,8 @@ async function run(): Promise<void> {
       <dt>WASM load + init</dt><dd class="mono">${loadMs.toFixed(1)} ms</dd>
       <dt>9 grahas compute</dt><dd class="mono">${computeMs.toFixed(2)} ms</dd>
       <dt>Output hash</dt><dd class="mono"><strong>${hash}</strong></dd>
-      <dt>Max Δ vs golden</dt><dd class="mono ${pass ? "ok" : "bad"}">${maxArcsec.toFixed(3)}″ (tolerance 5″ Moshier) ${pass ? "PASS" : "FAIL"}</dd>
+      <dt>Max Δ vs golden</dt><dd class="mono ${pass ? "ok" : "bad"}">${maxArcsec.toFixed(4)}″ (tolerance ${toleranceArcsec}″ ${result.ephemerisUsed}) ${pass ? "PASS" : "FAIL"}</dd>
+      <dt>.se1 files loaded</dt><dd class="mono">${esc(swe.ephemerisFiles.join(", ") || "none (Moshier fallback)")}</dd>
       <dt>User agent</dt><dd class="mono">${esc(navigator.userAgent)}</dd>
     </dl>
     <table>

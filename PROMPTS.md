@@ -33,3 +33,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** `swe.ts` adapter, `siderealGrahas()`, Julian-day helpers, a conformance test over both golden fixtures (Moshier always; `.se1` when present), and a vanilla-TS debug page with timings and an output hash.
 - **Changed during the step:** the adapter reports the ephemeris actually used (Swiss Ephemeris falls back silently), and a test covers that case; the debug page hash uses FNV-1a because `crypto.subtle` is missing on insecure LAN origins.
 - **Verification:** max difference 0.0015″ with `.se1` (fixture rounding), 0.745″ with Moshier; the same numbers in headless Chrome; lint, typecheck and format clean.
+
+## 2026-12-20: R0.3 ephemeris data strategy (Claude Code)
+- **Intent:** decide between Moshier only and bundled `.se1` files with evidence, not by assumption.
+- **AI output:** two reproducible reports (`packages/engine/report/`): Moshier vs `.se1` (1900-2100 plus Kalnirnay end times plus sizes), and DE431 vs DE441 `.se1` builds.
+- **Course correction:** before committing the data, the file headers showed DE441-based format-3 files. Instead of assuming DE431, both builds were measured and the golden fixtures were traced to DE441. The brief's DE431 note is logged as revised.
+- **Verification:** reports in `docs/accuracy/`; the `.se1` conformance case now runs in CI; the browser loads the bundled files (SWIEPH, 0.0015″).

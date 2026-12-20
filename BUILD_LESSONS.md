@@ -27,3 +27,9 @@ Appended during and after each build session: what broke, what took longer than 
 - `crypto.subtle` is unavailable on plain-http LAN pages (phones in R0.6); use a tiny FNV-1a hash for the cross-browser output check.
 - Headless Edge hands off to an already-running Edge and prints nothing; headless Chrome with its own `--user-data-dir` and `--dump-dom` works for a quick render check.
 - The Emscripten glue built with `ENVIRONMENT=web,worker,node` makes Vite warn about externalising `node:module`; harmless (Node-only branch), but a web-only build would drop it if size matters.
+
+## 2026-12-20 (R0.3: data strategy)
+- Read the data file headers before committing them: the `.se1` files on upstream master were rebuilt in 2026 from DE441 (format 3), not the DE431 files of the 2.10 line. The library version pin does not pin the data.
+- Fixture rounding is a useful detector: 6-decimal fixtures (±0.0018″) told DE441 (0.0015″) apart from DE431 (0.0028″) and so revealed which files made the golden fixtures.
+- `.se1` files are already compressed: gzip saves under 7%. Budget about 2 MB for offline data.
+- Vitest with a separate config (`vitest.report.config.ts`) is an easy way to run TS reports; plain Node type stripping cannot run TS parameter properties.
