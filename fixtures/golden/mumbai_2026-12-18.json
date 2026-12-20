@@ -1,0 +1,928 @@
+{
+  "dayReport": {
+    "query": {
+      "localDate": "2026-12-18",
+      "place": {
+        "name": "Mumbai",
+        "latitude": 18.975,
+        "longitude": 72.826,
+        "elevationM": 0,
+        "timeZone": "Asia/Kolkata",
+        "source": "gazetteer"
+      }
+    },
+    "sun": {
+      "sunrise": "2026-12-18T07:08:00+05:30",
+      "sunset": "2026-12-18T18:02:19+05:30",
+      "nextSunrise": "2026-12-19T07:08:32+05:30",
+      "model": "SUN-LIMB-NOREFR"
+    },
+    "panchang": {
+      "vara": {
+        "index": 6,
+        "id": "SHUKRAVAR",
+        "label": {
+          "en": "Friday",
+          "mr": "शुक्रवार"
+        }
+      },
+      "tithi": [
+        {
+          "value": {
+            "index": 9,
+            "id": "SHUKLA_NAVAMI",
+            "label": {
+              "en": "Shukla Navami",
+              "mr": "शु. नवमी"
+            },
+            "paksha": "SHUKLA"
+          },
+          "start": "2026-12-17T23:26:30+05:30",
+          "end": "2026-12-18T23:14:43+05:30",
+          "classification": "CALCULATED"
+        },
+        {
+          "value": {
+            "index": 10,
+            "id": "SHUKLA_DASHAMI",
+            "label": {
+              "en": "Shukla Dashami",
+              "mr": "शु. दशमी"
+            },
+            "paksha": "SHUKLA"
+          },
+          "start": "2026-12-18T23:14:43+05:30",
+          "end": "2026-12-19T22:09:53+05:30",
+          "classification": "CALCULATED"
+        }
+      ],
+      "nakshatra": [
+        {
+          "value": {
+            "index": 26,
+            "id": "UTTARA_BHADRAPADA",
+            "label": {
+              "en": "Uttara Bhadrapada",
+              "mr": "उत्तरा भाद्रपदा"
+            }
+          },
+          "start": "2026-12-17T15:30:56+05:30",
+          "end": "2026-12-18T16:10:23+05:30",
+          "classification": "CALCULATED"
+        },
+        {
+          "value": {
+            "index": 27,
+            "id": "REVATI",
+            "label": {
+              "en": "Revati",
+              "mr": "रेवती"
+            }
+          },
+          "start": "2026-12-18T16:10:23+05:30",
+          "end": "2026-12-19T15:58:14+05:30",
+          "classification": "CALCULATED"
+        }
+      ],
+      "yoga": [
+        {
+          "value": {
+            "index": 17,
+            "id": "VYATIPATA",
+            "label": {
+              "en": "Vyatipata",
+              "mr": "व्यतिपात"
+            }
+          },
+          "start": "2026-12-17T13:21:50+05:30",
+          "end": "2026-12-18T12:19:04+05:30",
+          "classification": "CALCULATED"
+        },
+        {
+          "value": {
+            "index": 18,
+            "id": "VARIYAN",
+            "label": {
+              "en": "Variyan",
+              "mr": "वरियान"
+            }
+          },
+          "start": "2026-12-18T12:19:04+05:30",
+          "end": "2026-12-19T10:35:07+05:30",
+          "classification": "CALCULATED"
+        }
+      ],
+      "karana": [
+        {
+          "value": {
+            "index": 17,
+            "id": "BALAVA",
+            "label": {
+              "en": "Balava",
+              "mr": "बालव"
+            }
+          },
+          "start": "2026-12-17T23:26:30+05:30",
+          "end": "2026-12-18T11:27:16+05:30",
+          "classification": "CALCULATED"
+        },
+        {
+          "value": {
+            "index": 18,
+            "id": "KAULAVA",
+            "label": {
+              "en": "Kaulava",
+              "mr": "कौलव"
+            }
+          },
+          "start": "2026-12-18T11:27:16+05:30",
+          "end": "2026-12-18T23:14:43+05:30",
+          "classification": "CALCULATED"
+        },
+        {
+          "value": {
+            "index": 19,
+            "id": "TAITILA",
+            "label": {
+              "en": "Taitila",
+              "mr": "तैतिल"
+            }
+          },
+          "start": "2026-12-18T23:14:43+05:30",
+          "end": "2026-12-19T10:48:50+05:30",
+          "classification": "CALCULATED"
+        }
+      ],
+      "moonSign": [
+        {
+          "value": {
+            "index": 12,
+            "id": "MEENA",
+            "label": {
+              "en": "Pisces (Meena)",
+              "mr": "मीन"
+            }
+          },
+          "start": "2026-12-17T09:13:15+05:30",
+          "end": "2026-12-19T15:58:14+05:30",
+          "classification": "CALCULATED"
+        }
+      ],
+      "sunSign": {
+        "index": 9,
+        "id": "DHANU",
+        "label": {
+          "en": "Sagittarius (Dhanu)",
+          "mr": "धनु"
+        }
+      }
+    },
+    "horas": [
+      {
+        "number": 1,
+        "lord": "VENUS",
+        "start": "2026-12-18T07:08:00+05:30",
+        "end": "2026-12-18T08:02:32+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 2,
+        "lord": "MERCURY",
+        "start": "2026-12-18T08:02:32+05:30",
+        "end": "2026-12-18T08:57:03+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 3,
+        "lord": "MOON",
+        "start": "2026-12-18T08:57:03+05:30",
+        "end": "2026-12-18T09:51:35+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 4,
+        "lord": "SATURN",
+        "start": "2026-12-18T09:51:35+05:30",
+        "end": "2026-12-18T10:46:07+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 5,
+        "lord": "JUPITER",
+        "start": "2026-12-18T10:46:07+05:30",
+        "end": "2026-12-18T11:40:38+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 6,
+        "lord": "MARS",
+        "start": "2026-12-18T11:40:38+05:30",
+        "end": "2026-12-18T12:35:10+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 7,
+        "lord": "SUN",
+        "start": "2026-12-18T12:35:10+05:30",
+        "end": "2026-12-18T13:29:41+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 8,
+        "lord": "VENUS",
+        "start": "2026-12-18T13:29:41+05:30",
+        "end": "2026-12-18T14:24:13+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 9,
+        "lord": "MERCURY",
+        "start": "2026-12-18T14:24:13+05:30",
+        "end": "2026-12-18T15:18:44+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 10,
+        "lord": "MOON",
+        "start": "2026-12-18T15:18:44+05:30",
+        "end": "2026-12-18T16:13:16+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 11,
+        "lord": "SATURN",
+        "start": "2026-12-18T16:13:16+05:30",
+        "end": "2026-12-18T17:07:47+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 12,
+        "lord": "JUPITER",
+        "start": "2026-12-18T17:07:47+05:30",
+        "end": "2026-12-18T18:02:19+05:30",
+        "period": "DAY",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 13,
+        "lord": "MARS",
+        "start": "2026-12-18T18:02:19+05:30",
+        "end": "2026-12-18T19:07:50+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 14,
+        "lord": "SUN",
+        "start": "2026-12-18T19:07:50+05:30",
+        "end": "2026-12-18T20:13:21+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 15,
+        "lord": "VENUS",
+        "start": "2026-12-18T20:13:21+05:30",
+        "end": "2026-12-18T21:18:52+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 16,
+        "lord": "MERCURY",
+        "start": "2026-12-18T21:18:52+05:30",
+        "end": "2026-12-18T22:24:23+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 17,
+        "lord": "MOON",
+        "start": "2026-12-18T22:24:23+05:30",
+        "end": "2026-12-18T23:29:55+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 18,
+        "lord": "SATURN",
+        "start": "2026-12-18T23:29:55+05:30",
+        "end": "2026-12-19T00:35:26+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 19,
+        "lord": "JUPITER",
+        "start": "2026-12-19T00:35:26+05:30",
+        "end": "2026-12-19T01:40:57+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 20,
+        "lord": "MARS",
+        "start": "2026-12-19T01:40:57+05:30",
+        "end": "2026-12-19T02:46:28+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 21,
+        "lord": "SUN",
+        "start": "2026-12-19T02:46:28+05:30",
+        "end": "2026-12-19T03:51:59+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 22,
+        "lord": "VENUS",
+        "start": "2026-12-19T03:51:59+05:30",
+        "end": "2026-12-19T04:57:30+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 23,
+        "lord": "MERCURY",
+        "start": "2026-12-19T04:57:30+05:30",
+        "end": "2026-12-19T06:03:01+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "number": 24,
+        "lord": "MOON",
+        "start": "2026-12-19T06:03:01+05:30",
+        "end": "2026-12-19T07:08:32+05:30",
+        "period": "NIGHT",
+        "classification": "TRADITIONAL_RULE"
+      }
+    ],
+    "kalams": [
+      {
+        "kind": "RAHU_KALAM",
+        "start": "2026-12-18T11:13:22+05:30",
+        "end": "2026-12-18T12:35:10+05:30",
+        "segment": 4,
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "kind": "YAMAGANDA",
+        "start": "2026-12-18T15:18:44+05:30",
+        "end": "2026-12-18T16:40:32+05:30",
+        "segment": 7,
+        "classification": "TRADITIONAL_RULE"
+      },
+      {
+        "kind": "GULIKA_KALAM",
+        "start": "2026-12-18T08:29:48+05:30",
+        "end": "2026-12-18T09:51:35+05:30",
+        "segment": 2,
+        "classification": "TRADITIONAL_RULE"
+      }
+    ],
+    "lagnaSpans": [
+      {
+        "sign": {
+          "index": 9,
+          "id": "DHANU",
+          "label": {
+            "en": "Sagittarius (Dhanu)",
+            "mr": "धनु"
+          }
+        },
+        "lord": "JUPITER",
+        "start": "2026-12-18T07:00:55+05:30",
+        "end": "2026-12-18T09:06:54+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 10,
+          "id": "MAKARA",
+          "label": {
+            "en": "Capricorn (Makara)",
+            "mr": "मकर"
+          }
+        },
+        "lord": "SATURN",
+        "start": "2026-12-18T09:06:54+05:30",
+        "end": "2026-12-18T10:56:19+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 11,
+          "id": "KUMBHA",
+          "label": {
+            "en": "Aquarius (Kumbha)",
+            "mr": "कुंभ"
+          }
+        },
+        "lord": "SATURN",
+        "start": "2026-12-18T10:56:19+05:30",
+        "end": "2026-12-18T12:33:01+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 12,
+          "id": "MEENA",
+          "label": {
+            "en": "Pisces (Meena)",
+            "mr": "मीन"
+          }
+        },
+        "lord": "JUPITER",
+        "start": "2026-12-18T12:33:01+05:30",
+        "end": "2026-12-18T14:07:30+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 1,
+          "id": "MESHA",
+          "label": {
+            "en": "Aries (Mesha)",
+            "mr": "मेष"
+          }
+        },
+        "lord": "MARS",
+        "start": "2026-12-18T14:07:30+05:30",
+        "end": "2026-12-18T15:51:01+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 2,
+          "id": "VRISHABHA",
+          "label": {
+            "en": "Taurus (Vrishabha)",
+            "mr": "वृषभ"
+          }
+        },
+        "lord": "VENUS",
+        "start": "2026-12-18T15:51:01+05:30",
+        "end": "2026-12-18T17:50:58+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 3,
+          "id": "MITHUNA",
+          "label": {
+            "en": "Gemini (Mithuna)",
+            "mr": "मिथुन"
+          }
+        },
+        "lord": "MERCURY",
+        "start": "2026-12-18T17:50:58+05:30",
+        "end": "2026-12-18T20:03:35+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 4,
+          "id": "KARKA",
+          "label": {
+            "en": "Cancer (Karka)",
+            "mr": "कर्क"
+          }
+        },
+        "lord": "MOON",
+        "start": "2026-12-18T20:03:35+05:30",
+        "end": "2026-12-18T22:16:45+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 5,
+          "id": "SIMHA",
+          "label": {
+            "en": "Leo (Simha)",
+            "mr": "सिंह"
+          }
+        },
+        "lord": "SUN",
+        "start": "2026-12-18T22:16:45+05:30",
+        "end": "2026-12-19T00:24:46+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 6,
+          "id": "KANYA",
+          "label": {
+            "en": "Virgo (Kanya)",
+            "mr": "कन्या"
+          }
+        },
+        "lord": "MERCURY",
+        "start": "2026-12-19T00:24:46+05:30",
+        "end": "2026-12-19T02:31:34+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 7,
+          "id": "TULA",
+          "label": {
+            "en": "Libra (Tula)",
+            "mr": "तूळ"
+          }
+        },
+        "lord": "VENUS",
+        "start": "2026-12-19T02:31:34+05:30",
+        "end": "2026-12-19T04:42:47+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 8,
+          "id": "VRISHCHIKA",
+          "label": {
+            "en": "Scorpio (Vrishchika)",
+            "mr": "वृश्चिक"
+          }
+        },
+        "lord": "MARS",
+        "start": "2026-12-19T04:42:47+05:30",
+        "end": "2026-12-19T06:56:59+05:30",
+        "classification": "CALCULATED"
+      },
+      {
+        "sign": {
+          "index": 9,
+          "id": "DHANU",
+          "label": {
+            "en": "Sagittarius (Dhanu)",
+            "mr": "धनु"
+          }
+        },
+        "lord": "JUPITER",
+        "start": "2026-12-19T06:56:59+05:30",
+        "end": "2026-12-19T09:02:58+05:30",
+        "classification": "CALCULATED"
+      }
+    ],
+    "record": {
+      "engineVersion": "reference-py-0.1",
+      "swissEphVersion": "2.10.03",
+      "ephemeris": "SWIEPH",
+      "tzdbVersion": "n/a (fixed IST offset in reference script)",
+      "conventions": {
+        "ayanamsha": "LAHIRI",
+        "node": "MEAN",
+        "sunrise": "SUN-LIMB-NOREFR",
+        "ruleSetVersion": "rules-2026.12.0"
+      },
+      "place": {
+        "name": "Mumbai",
+        "latitude": 18.975,
+        "longitude": 72.826,
+        "elevationM": 0,
+        "timeZone": "Asia/Kolkata",
+        "source": "gazetteer"
+      },
+      "computedAt": "2026-12-20T13:10:09+05:30"
+    }
+  },
+  "momentReport": {
+    "query": {
+      "localDateTime": "2026-12-18T14:30:00",
+      "place": {
+        "name": "Mumbai",
+        "latitude": 18.975,
+        "longitude": 72.826,
+        "elevationM": 0,
+        "timeZone": "Asia/Kolkata",
+        "source": "gazetteer"
+      }
+    },
+    "grahas": [
+      {
+        "graha": "SUN",
+        "longitude": 242.208109,
+        "sign": {
+          "index": 9,
+          "id": "DHANU",
+          "label": {
+            "en": "Sagittarius (Dhanu)",
+            "mr": "धनु"
+          }
+        },
+        "degreeInSign": 2.208109,
+        "nakshatra": {
+          "index": 19,
+          "id": "MULA",
+          "label": {
+            "en": "Mula",
+            "mr": "मूळ"
+          }
+        },
+        "pada": 1,
+        "speedDegPerDay": 1.01762,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "MOON",
+        "longitude": 345.747027,
+        "sign": {
+          "index": 12,
+          "id": "MEENA",
+          "label": {
+            "en": "Pisces (Meena)",
+            "mr": "मीन"
+          }
+        },
+        "degreeInSign": 15.747027,
+        "nakshatra": {
+          "index": 26,
+          "id": "UTTARA_BHADRAPADA",
+          "label": {
+            "en": "Uttara Bhadrapada",
+            "mr": "उत्तरा भाद्रपदा"
+          }
+        },
+        "pada": 4,
+        "speedDegPerDay": 13.174593,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "MARS",
+        "longitude": 133.132186,
+        "sign": {
+          "index": 5,
+          "id": "SIMHA",
+          "label": {
+            "en": "Leo (Simha)",
+            "mr": "सिंह"
+          }
+        },
+        "degreeInSign": 13.132186,
+        "nakshatra": {
+          "index": 10,
+          "id": "MAGHA",
+          "label": {
+            "en": "Magha",
+            "mr": "मघा"
+          }
+        },
+        "pada": 4,
+        "speedDegPerDay": 0.246756,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "MERCURY",
+        "longitude": 234.216613,
+        "sign": {
+          "index": 8,
+          "id": "VRISHCHIKA",
+          "label": {
+            "en": "Scorpio (Vrishchika)",
+            "mr": "वृश्चिक"
+          }
+        },
+        "degreeInSign": 24.216613,
+        "nakshatra": {
+          "index": 18,
+          "id": "JYESHTHA",
+          "label": {
+            "en": "Jyeshtha",
+            "mr": "ज्येष्ठा"
+          }
+        },
+        "pada": 3,
+        "speedDegPerDay": 1.551924,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "JUPITER",
+        "longitude": 122.74142,
+        "sign": {
+          "index": 5,
+          "id": "SIMHA",
+          "label": {
+            "en": "Leo (Simha)",
+            "mr": "सिंह"
+          }
+        },
+        "degreeInSign": 2.74142,
+        "nakshatra": {
+          "index": 10,
+          "id": "MAGHA",
+          "label": {
+            "en": "Magha",
+            "mr": "मघा"
+          }
+        },
+        "pada": 1,
+        "speedDegPerDay": -0.017526,
+        "motion": "RETROGRADE",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "VENUS",
+        "longitude": 196.460959,
+        "sign": {
+          "index": 7,
+          "id": "TULA",
+          "label": {
+            "en": "Libra (Tula)",
+            "mr": "तूळ"
+          }
+        },
+        "degreeInSign": 16.460959,
+        "nakshatra": {
+          "index": 15,
+          "id": "SWATI",
+          "label": {
+            "en": "Swati",
+            "mr": "स्वाती"
+          }
+        },
+        "pada": 3,
+        "speedDegPerDay": 0.866862,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "SATURN",
+        "longitude": 343.744594,
+        "sign": {
+          "index": 12,
+          "id": "MEENA",
+          "label": {
+            "en": "Pisces (Meena)",
+            "mr": "मीन"
+          }
+        },
+        "degreeInSign": 13.744594,
+        "nakshatra": {
+          "index": 26,
+          "id": "UTTARA_BHADRAPADA",
+          "label": {
+            "en": "Uttara Bhadrapada",
+            "mr": "उत्तरा भाद्रपदा"
+          }
+        },
+        "pada": 4,
+        "speedDegPerDay": 0.013485,
+        "motion": "DIRECT",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "RAHU",
+        "longitude": 299.328848,
+        "sign": {
+          "index": 10,
+          "id": "MAKARA",
+          "label": {
+            "en": "Capricorn (Makara)",
+            "mr": "मकर"
+          }
+        },
+        "degreeInSign": 29.328848,
+        "nakshatra": {
+          "index": 23,
+          "id": "DHANISHTHA",
+          "label": {
+            "en": "Dhanishtha",
+            "mr": "धनिष्ठा"
+          }
+        },
+        "pada": 2,
+        "speedDegPerDay": -0.052992,
+        "motion": "RETROGRADE",
+        "classification": "CALCULATED"
+      },
+      {
+        "graha": "KETU",
+        "longitude": 119.328848,
+        "sign": {
+          "index": 4,
+          "id": "KARKA",
+          "label": {
+            "en": "Cancer (Karka)",
+            "mr": "कर्क"
+          }
+        },
+        "degreeInSign": 29.328848,
+        "nakshatra": {
+          "index": 9,
+          "id": "ASHLESHA",
+          "label": {
+            "en": "Ashlesha",
+            "mr": "आश्लेषा"
+          }
+        },
+        "pada": 4,
+        "speedDegPerDay": -0.052992,
+        "motion": "RETROGRADE",
+        "classification": "CALCULATED"
+      }
+    ],
+    "lagna": {
+      "longitude": 6.860451,
+      "sign": {
+        "index": 1,
+        "id": "MESHA",
+        "label": {
+          "en": "Aries (Mesha)",
+          "mr": "मेष"
+        }
+      },
+      "lord": "MARS",
+      "degreeInSign": 6.860451
+    },
+    "hora": {
+      "number": 9,
+      "lord": "MERCURY",
+      "start": "2026-12-18T14:24:13+05:30",
+      "end": "2026-12-18T15:18:44+05:30",
+      "period": "DAY",
+      "classification": "TRADITIONAL_RULE"
+    },
+    "tithi": {
+      "index": 9,
+      "id": "SHUKLA_NAVAMI",
+      "label": {
+        "en": "Shukla Navami",
+        "mr": "शु. नवमी"
+      },
+      "paksha": "SHUKLA"
+    },
+    "nakshatra": {
+      "index": 26,
+      "id": "UTTARA_BHADRAPADA",
+      "label": {
+        "en": "Uttara Bhadrapada",
+        "mr": "उत्तरा भाद्रपदा"
+      }
+    },
+    "yoga": {
+      "index": 18,
+      "id": "VARIYAN",
+      "label": {
+        "en": "Variyan",
+        "mr": "वरियान"
+      }
+    },
+    "karana": {
+      "index": 18,
+      "id": "KAULAVA",
+      "label": {
+        "en": "Kaulava",
+        "mr": "कौलव"
+      }
+    },
+    "moonSign": {
+      "index": 12,
+      "id": "MEENA",
+      "label": {
+        "en": "Pisces (Meena)",
+        "mr": "मीन"
+      }
+    },
+    "record": {
+      "engineVersion": "reference-py-0.1",
+      "swissEphVersion": "2.10.03",
+      "ephemeris": "SWIEPH",
+      "tzdbVersion": "n/a (fixed IST offset in reference script)",
+      "conventions": {
+        "ayanamsha": "LAHIRI",
+        "node": "MEAN",
+        "sunrise": "SUN-LIMB-NOREFR",
+        "ruleSetVersion": "rules-2026.12.0"
+      },
+      "place": {
+        "name": "Mumbai",
+        "latitude": 18.975,
+        "longitude": 72.826,
+        "elevationM": 0,
+        "timeZone": "Asia/Kolkata",
+        "source": "gazetteer"
+      },
+      "computedAt": "2026-12-20T13:10:09+05:30",
+      "utcInstant": "2026-12-18T09:00:00+00:00",
+      "deltaTSeconds": 68.8
+    }
+  }
+}

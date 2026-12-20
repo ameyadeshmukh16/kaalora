@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+coverage/
+__pycache__/
+*.pyc
+.env
+.env.*
+ephe/
+.DS_Store
+
+# Discovery documents stay local (never pushed)
+discovery/
