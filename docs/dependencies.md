@@ -11,6 +11,7 @@ KAALORA is AGPL-3.0. Every dependency must have a licence compatible with that. 
 | Package | Version | Licence | Why |
 |---|---|---|---|
 | emscripten/emsdk (Docker image, digest-pinned in `native/build-wasm.mjs`) | 7.0.5 | MIT / University of Illinois NCSA (Emscripten); compiler output is not encumbered | Compiles Swiss Ephemeris to WASM |
+| vite | 8.4.4 | MIT | Debug page and later the PWA build (`apps/web`) |
 | typescript | 6.0.3 | Apache-2.0 | Type checking. Pinned below 6.1 because typescript-eslint 8.76 supports `<6.1.0` |
 | vitest | 5.1.2 | MIT | Tests |
 | eslint, @eslint/js | 10.17.0, 10.0.1 | MIT | Lint |

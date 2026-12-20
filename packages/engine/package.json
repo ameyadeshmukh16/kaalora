@@ -5,10 +5,15 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "exports": {
-    "./types": "./src/types.ts"
+    "./types": "./src/types.ts",
+    "./ephemeris/swe": "./src/ephemeris/swe.ts",
+    "./ephemeris/grahas": "./src/ephemeris/grahas.ts",
+    "./time/julian": "./src/time/julian.ts",
+    "./wasm/swisseph.wasm": "./wasm/swisseph.wasm"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:wasm": "node native/build-wasm.mjs"
   }
 }

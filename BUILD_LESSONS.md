@@ -19,3 +19,11 @@ Appended during and after each build session: what broke, what took longer than 
 - Swiss Ephemeris compiled cleanly with emcc 7.0.5 on the first attempt using the upstream `SWEOBJ` file list; a flat shim (scalars in, caller-owned buffers out) kept the JS side trivial.
 - Pin the toolchain image by digest, not just tag; with that, the rebuild is byte-identical, which makes "the shipped WASM is this source" checkable in CI.
 - PowerShell 5.1 does not pipe a here-string into `git commit -F -`; write the message to a file.
+
+## 2026-12-20 (R0.2: graha longitudes, debug page)
+- Swiss Ephemeris silently falls back to Moshier when `.se1` files are missing; the returned flags say what was really used. The adapter reports that, and a test pins it, so the calculation record cannot claim SWIEPH falsely.
+- Re-read `HEAPF64` after every call: with `ALLOW_MEMORY_GROWTH` the heap buffer can be replaced.
+- A conformance test that skips when local-only data is missing keeps CI honest (Moshier always runs) without committing data before its decision step.
+- `crypto.subtle` is unavailable on plain-http LAN pages (phones in R0.6); use a tiny FNV-1a hash for the cross-browser output check.
+- Headless Edge hands off to an already-running Edge and prints nothing; headless Chrome with its own `--user-data-dir` and `--dump-dom` works for a quick render check.
+- The Emscripten glue built with `ENVIRONMENT=web,worker,node` makes Vite warn about externalising `node:module`; harmless (Node-only branch), but a web-only build would drop it if size matters.

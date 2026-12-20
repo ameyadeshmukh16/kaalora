@@ -27,3 +27,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output (AI Studio):** React + Tailwind app with 4 screens, 13 components, an interactive day dial and scrubber, plus City Compare, Morning Card and four themes.
 - **Review (Claude Code):** contract and fixtures unchanged; no network or Gemini calls; all names come from the data. Found 4 principle issues (AI Studio server template and Apache header, hardcoded IST, "clean windows" derived in the UI, approximate lunar-phase icon) and 4 bugs. Full list: `docs/handoff/AI_STUDIO_REVIEW.md`.
 - **Changed:** nothing yet. The export stays outside the repo until R1.6, then gets integrated with the fixes.
+
+## 2026-12-20: R0.2 typed ephemeris adapter and conformance test (Claude Code)
+- **Intent:** prove the WASM build returns the same 9 graha positions as the reference implementation.
+- **AI output:** `swe.ts` adapter, `siderealGrahas()`, Julian-day helpers, a conformance test over both golden fixtures (Moshier always; `.se1` when present), and a vanilla-TS debug page with timings and an output hash.
+- **Changed during the step:** the adapter reports the ephemeris actually used (Swiss Ephemeris falls back silently), and a test covers that case; the debug page hash uses FNV-1a because `crypto.subtle` is missing on insecure LAN origins.
+- **Verification:** max difference 0.0015″ with `.se1` (fixture rounding), 0.745″ with Moshier; the same numbers in headless Chrome; lint, typecheck and format clean.

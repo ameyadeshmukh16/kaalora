@@ -32,8 +32,10 @@ reference/.venv/Scripts/python reference/generate_fixture.py 2026-12-18 14:30 > 
 ## Engine
 ```
 pnpm install
-pnpm test        # golden-fixture invariants (and, from R0.2, conformance)
+pnpm test        # invariants + 9-graha conformance (the .se1 case runs only if ephe/ has the files)
 pnpm typecheck && pnpm lint
+pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a phone on the same network
+pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)
 ```
 
 ## Licence
