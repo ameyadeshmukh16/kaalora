@@ -22,9 +22,18 @@ Built first for one real user: a practitioner in Mumbai who today relies on the 
 
 ## Reference scripts
 ```
-pip install -r reference/requirements.txt
-export SE_EPHE_PATH=/path/to/swisseph/ephe   # optional; Moshier is used if unset
-python3 reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
+py -3.12 -m venv reference/.venv                      # or python3.12 -m venv on macOS/Linux
+reference/.venv/Scripts/pip install -r reference/requirements.txt
+# .se1 files: github.com/aloistr/swisseph/tree/master/ephe (sepl_18.se1, semo_18.se1) into ephe/ (gitignored)
+export SE_EPHE_PATH=$PWD/ephe                         # optional; Moshier is used if unset
+reference/.venv/Scripts/python reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
+```
+
+## Engine
+```
+pnpm install
+pnpm test        # golden-fixture invariants (and, from R0.2, conformance)
+pnpm typecheck && pnpm lint
 ```
 
 ## Licence

@@ -1,0 +1,9 @@
+discovery/
+reference/
+fixtures/
+pnpm-lock.yaml
+**/wasm/
+**/native/
+*.md
+# contract file keeps its hand-aligned comments
+packages/engine/src/types.ts
