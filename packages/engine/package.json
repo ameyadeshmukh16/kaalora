@@ -9,6 +9,7 @@
     "./ephemeris/swe": "./src/ephemeris/swe.ts",
     "./ephemeris/grahas": "./src/ephemeris/grahas.ts",
     "./time/julian": "./src/time/julian.ts",
+    "./panchang/sun": "./src/panchang/sun.ts",
     "./wasm/swisseph.wasm": "./wasm/swisseph.wasm",
     "./ephe/*": "./ephe/*"
   },

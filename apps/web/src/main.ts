@@ -5,7 +5,9 @@
  */
 import { siderealGrahas } from "@kaalora/engine/ephemeris/grahas";
 import { SwissEph } from "@kaalora/engine/ephemeris/swe";
-import { jdUtFromInstant } from "@kaalora/engine/time/julian";
+import { sunEvents } from "@kaalora/engine/panchang/sun";
+import { instantFromJdUt, jdUtFromInstant } from "@kaalora/engine/time/julian";
+import type { Place } from "@kaalora/engine/types";
 import wasmUrl from "@kaalora/engine/wasm/swisseph.wasm?url";
 import semoUrl from "@kaalora/engine/ephe/semo_18.se1?url";
 import seplUrl from "@kaalora/engine/ephe/sepl_18.se1?url";
@@ -60,10 +62,33 @@ async function run(): Promise<void> {
   });
   const computeMs = performance.now() - t1;
 
-  const exact = result.grahas.map(
-    (g) => `${g.graha}:${g.lonDeg.toPrecision(17)}:${g.lonSpeedDegPerDay.toPrecision(17)}`,
+  // R0.4: sun events for the fixture day (search from local midnight, Mumbai, SUN-LIMB-NOREFR).
+  const place = golden.dayReport.query.place as Place;
+  const sun = sunEvents(
+    swe,
+    jdUtFromInstant(`${golden.dayReport.query.localDate}T00:00:00+05:30`),
+    place,
+    "SUN-LIMB-NOREFR",
   );
+  const sunRows: Array<[string, number | null, string | null]> = [
+    ["Sunrise", sun.sunriseJdUt, golden.dayReport.sun.sunrise],
+    ["Sunset", sun.sunsetJdUt, golden.dayReport.sun.sunset],
+    ["Next sunrise", sun.nextSunriseJdUt, golden.dayReport.sun.nextSunrise],
+  ];
+
+  const exact = [
+    ...result.grahas.map(
+      (g) => `${g.graha}:${g.lonDeg.toPrecision(17)}:${g.lonSpeedDegPerDay.toPrecision(17)}`,
+    ),
+    ...sunRows.map(([label, jd]) => `${label}:${jd === null ? "null" : jd.toPrecision(17)}`),
+  ];
   const hash = fnv1a(exact.join("|"));
+  const sunHtml = sunRows
+    .map(([label, jd, ref]) => {
+      const d = jd === null || ref === null ? Number.NaN : (jd - jdUtFromInstant(ref)) * 86400;
+      return `<tr><td>${label}</td><td>${jd === null ? "none" : esc(instantFromJdUt(jd))}</td><td>${d.toFixed(2)}</td></tr>`;
+    })
+    .join("");
 
   let maxArcsec = 0;
   const rows = result.grahas
@@ -92,6 +117,10 @@ async function run(): Promise<void> {
     <table>
       <thead><tr><th>Graha</th><th>Sidereal lon °</th><th>Speed °/day</th><th>Δ golden ″</th></tr></thead>
       <tbody>${rows}</tbody>
+    </table>
+    <table>
+      <thead><tr><th>Sun (SUN-LIMB-NOREFR)</th><th>UTC</th><th>Δ golden s</th></tr></thead>
+      <tbody>${sunHtml}</tbody>
     </table>`;
 }
 

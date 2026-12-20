@@ -33,3 +33,9 @@ Appended during and after each build session: what broke, what took longer than 
 - Fixture rounding is a useful detector: 6-decimal fixtures (±0.0018″) told DE441 (0.0015″) apart from DE431 (0.0028″) and so revealed which files made the golden fixtures.
 - `.se1` files are already compressed: gzip saves under 7%. Budget about 2 MB for offline data.
 - Vitest with a separate config (`vitest.report.config.ts`) is an easy way to run TS reports; plain Node type stripping cannot run TS parameter properties.
+
+## 2026-12-20 (R0.4: sunrise)
+- Compare against fixtures knowing how they were rounded: the Python generator truncates to the second (`replace(microsecond=0)`), so the expected difference is [0, 1) s, not ±0.5 s.
+- Measuring both rounding and truncation against a printed almanac (58.0% vs 51.7% exact) tells you how the source rounds. Record it before writing a compare view.
+- Keep the convention flags in one table (`SUNRISE_MODELS`) so the calculation record, the tests and the UI cannot drift apart.
+- Write logs that must survive into a later release (open decisions) as numbered items with a "revisit at" step, and point to them from the handoff row for that step.

@@ -23,6 +23,17 @@ export const SEFLG = {
   SIDEREAL: 64 * 1024,
 } as const;
 
+/** swe_rise_trans event selectors and modifier bits. */
+export const SE_RISE_TRANS = {
+  CALC_RISE: 1,
+  CALC_SET: 2,
+  BIT_GEOCTR_NO_ECL_LAT: 128,
+  BIT_DISC_CENTER: 256,
+  BIT_NO_REFRACTION: 512,
+  /** SE_BIT_DISC_CENTER | SE_BIT_NO_REFRACTION | SE_BIT_GEOCTR_NO_ECL_LAT */
+  BIT_HINDU_RISING: 256 | 512 | 128,
+} as const;
+
 export const SEFLG_EPHMASK = SEFLG.JPLEPH | SEFLG.SWIEPH | SEFLG.MOSEPH;
 
 /** Ayanamsha convention ID -> SE_SIDM_* mode. */

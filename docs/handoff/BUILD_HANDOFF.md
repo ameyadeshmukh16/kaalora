@@ -55,7 +55,7 @@ Tooling: pnpm workspaces, TypeScript strict, Vitest, ESLint + Prettier, GitHub A
 ### R1: Daily Panchang and planets
 | Step | Work | Done when |
 |---|---|---|
-| R1.1 | `engine.moment()` full `MomentReport` | Golden fixtures pass (Mumbai, Sangamner) |
+| R1.1 | `engine.moment()` full `MomentReport`. **First resolve open decision OD-1** (in STATUS.md): should `CalculationRecord` identify the ephemeris data files (DE441 `.se1`, see `packages/engine/ephe/SOURCE.md`)? | Golden fixtures pass (Mumbai, Sangamner); OD-1 decided and logged |
 | R1.2 | Panchang spans with half-open intervals; karana fixed-karana mapping | Golden fixtures pass; Kalnirnay Jan/Apr CSVs within 2.5 min (documented ~1.2 min offset) |
 | R1.3 | Invariant tests | Ketu = Rahu + 180; tithi advances by 1 at each boundary; spans contiguous; 24 horas contiguous from sunrise to next sunrise |
 | R1.4 | Conformance test vs JPL Horizons per the contract in brief section 9 (TT, geocentric, apparent ecliptic of date; versions recorded) | Report with error distribution per body committed to `docs/accuracy/` |

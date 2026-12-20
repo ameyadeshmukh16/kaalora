@@ -39,3 +39,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** two reproducible reports (`packages/engine/report/`): Moshier vs `.se1` (1900-2100 plus Kalnirnay end times plus sizes), and DE431 vs DE441 `.se1` builds.
 - **Course correction:** before committing the data, the file headers showed DE441-based format-3 files. Instead of assuming DE431, both builds were measured and the golden fixtures were traced to DE441. The brief's DE431 note is logged as revised.
 - **Verification:** reports in `docs/accuracy/`; the `.se1` conformance case now runs in CI; the browser loads the bundled files (SWIEPH, 0.0015″).
+
+## 2026-12-20: R0.4 sunrise and sunset (Claude Code)
+- **Intent:** the Kalnirnay-compatible sunrise model (SUN-LIMB-NOREFR) as an engine function, checked against the printed Mumbai edition.
+- **Steering:** the user asked for the open contract question (ephemeris data identity) to be logged so it is not lost; it became OD-1 with a "revisit at R1.1" pointer in the build handoff.
+- **AI output:** `riseTrans` adapter method, the sunrise-model table, `sunEvents()`, tests (golden, 176 Kalnirnay values, model order, polar null), and sun times on the debug page.
+- **Verification:** 176/176 within 1 minute (58% exact); golden within truncation; headless Chrome matches.

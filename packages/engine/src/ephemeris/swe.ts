@@ -91,6 +91,36 @@ export class SwissEph {
     return this.readPosition(this.m._k_calc_tt(jdTt, body, flags, this.xxPtr, this.serrPtr), flags);
   }
 
+  /**
+   * Next rise or set of a body after `jdUt` (`swe_rise_trans`). Returns the UT Julian day, or
+   * null when the body does not rise/set (circumpolar, return code -2): an explicit state, never guessed.
+   */
+  riseTrans(
+    jdUt: number,
+    body: number,
+    epheFlags: number,
+    rsmi: number,
+    geo: { lonDeg: number; latDeg: number; altM: number },
+    atmosphere: { pressureHpa: number; temperatureC: number },
+  ): number | null {
+    const rc = this.m._k_rise_trans(
+      jdUt,
+      body,
+      epheFlags,
+      rsmi,
+      geo.lonDeg,
+      geo.latDeg,
+      geo.altM,
+      atmosphere.pressureHpa,
+      atmosphere.temperatureC,
+      this.xxPtr,
+      this.serrPtr,
+    );
+    if (rc === -2) return null;
+    if (rc < 0) throw new SwissEphError(this.m.UTF8ToString(this.serrPtr));
+    return this.m.HEAPF64[this.xxPtr / 8] ?? Number.NaN;
+  }
+
   /** Delta T (TT - UT) in seconds, consistent with the ephemeris selected by `flags`. */
   deltaTSeconds(jdUt: number, flags: number): number {
     return this.m._k_deltat_ex(jdUt, flags & SEFLG_EPHMASK, this.serrPtr) * 86400;
