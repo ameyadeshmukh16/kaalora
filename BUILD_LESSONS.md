@@ -53,3 +53,4 @@ Appended during and after each build session: what broke, what took longer than 
 - An offline test without DevTools: load twice in a headless Chrome profile, stop the server, load again. Add a fresh-profile run as the control.
 - The github-pages environment only lets the default branch deploy at first; add the release-branch pattern to its branch policy.
 - Order phone checks so one session covers several gates (R0.6 hash and R0.7 airplane mode together).
+- `--dump-dom` with a virtual-time budget can exit before a 2.5 MB precache finishes, and a static host's `max-age` can then fake an offline pass from the HTTP cache. For a real check, drive Chrome over the DevTools protocol: wait for `serviceWorker.ready` and a controller, disable the cache, emulate offline, reload.
