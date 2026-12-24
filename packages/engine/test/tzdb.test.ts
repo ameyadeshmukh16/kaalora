@@ -211,7 +211,9 @@ describe("cross-check against Node's ICU tz data (independent build of the IANA 
     const icu = process.versions.tz;
     // Outside 2026b..ours the change list below does not cover the gap, so only log.
     if (!icu || icu < "2026b" || icu > tzdb.version) {
-      console.info(`[R0.8] ICU tz ${icu ?? "unknown"} outside 2026b..${tzdb.version}; differences only logged`);
+      console.info(
+        `[R0.8] ICU tz ${icu ?? "unknown"} outside 2026b..${tzdb.version}; differences only logged`,
+      );
       return;
     }
     const expected = Object.entries(CHANGED_SINCE_2026B)
