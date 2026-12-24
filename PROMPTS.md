@@ -55,4 +55,8 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Intent:** the app computes with no network after one visit.
 - **Steering:** the user moved R0.7 before R0.6 so one phone session checks both. When the AI pointed out that phones need HTTPS for service workers, the user chose GitHub Pages over a local certificate.
 - **AI output:** vite-plugin-pwa config (precaches the shell, WASM and .se1), an offline-status line on the debug page, and a Pages deploy workflow.
-- **Verification:** headless Chrome computes the same hash with the server stopped; a fresh-profile control fails as expected. The phone check is pending.
+- **Verification:** headless Chrome computes the same hash with the server stopped; a fresh-profile control fails as expected. On 2026-12-24 the user checked on the phone: an airplane-mode reload on Chrome Android still gives `5bd875cd`.
+
+## 2026-12-24: R0.6 browser matrix, first round (user-run)
+- **Method:** the user opened the Pages URL and reported hash, load time and user agent per browser; the AI logged them. Only matching hashes count as a pass.
+- **Result:** Chrome desktop (Windows) and Chrome Android match `5bd875cd` (load 17.3 ms and 25.1 ms). Safari iOS and Safari desktop are not yet checked.
