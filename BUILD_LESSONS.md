@@ -62,3 +62,5 @@ Appended during and after each build session: what broke, what took longer than 
 - Format times from whole milliseconds: a Julian day has about 40 µs of float noise, and rounding the fraction separately printed "04.1000" instead of "05".
 - Asia/Kolkata had +06:30 war time from 1942 to 1945. Birth times from that period would be an hour off with a fixed IST offset; a real reason to use the tzdb even for India.
 - Pre-1906 offsets have seconds (+05:21:10), which ISO offsets cannot express; give those instants in UTC.
+- An oracle's version can differ between machines: local Node had ICU tz 2026b, CI 2026e. Key each expected difference to the IANA release that caused it, and derive the expected set from the running ICU version.
+- Run the format check before every commit, not only before the big one; a one-line edit after the check cost a red CI run.
