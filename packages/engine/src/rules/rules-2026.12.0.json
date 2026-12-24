@@ -1,0 +1,853 @@
+{
+  "ruleSetVersion": "rules-2026.12.0",
+  "source": "reference/names.py (Marathi labels to be reviewed by the primary user)",
+  "rashi": [
+    {
+      "id": "MESHA",
+      "en": "Aries (Mesha)",
+      "mr": "मेष"
+    },
+    {
+      "id": "VRISHABHA",
+      "en": "Taurus (Vrishabha)",
+      "mr": "वृषभ"
+    },
+    {
+      "id": "MITHUNA",
+      "en": "Gemini (Mithuna)",
+      "mr": "मिथुन"
+    },
+    {
+      "id": "KARKA",
+      "en": "Cancer (Karka)",
+      "mr": "कर्क"
+    },
+    {
+      "id": "SIMHA",
+      "en": "Leo (Simha)",
+      "mr": "सिंह"
+    },
+    {
+      "id": "KANYA",
+      "en": "Virgo (Kanya)",
+      "mr": "कन्या"
+    },
+    {
+      "id": "TULA",
+      "en": "Libra (Tula)",
+      "mr": "तूळ"
+    },
+    {
+      "id": "VRISHCHIKA",
+      "en": "Scorpio (Vrishchika)",
+      "mr": "वृश्चिक"
+    },
+    {
+      "id": "DHANU",
+      "en": "Sagittarius (Dhanu)",
+      "mr": "धनु"
+    },
+    {
+      "id": "MAKARA",
+      "en": "Capricorn (Makara)",
+      "mr": "मकर"
+    },
+    {
+      "id": "KUMBHA",
+      "en": "Aquarius (Kumbha)",
+      "mr": "कुंभ"
+    },
+    {
+      "id": "MEENA",
+      "en": "Pisces (Meena)",
+      "mr": "मीन"
+    }
+  ],
+  "rashiLord": [
+    "MARS",
+    "VENUS",
+    "MERCURY",
+    "MOON",
+    "SUN",
+    "MERCURY",
+    "VENUS",
+    "MARS",
+    "JUPITER",
+    "SATURN",
+    "SATURN",
+    "JUPITER"
+  ],
+  "nakshatra": [
+    {
+      "id": "ASHWINI",
+      "en": "Ashwini",
+      "mr": "अश्विनी"
+    },
+    {
+      "id": "BHARANI",
+      "en": "Bharani",
+      "mr": "भरणी"
+    },
+    {
+      "id": "KRITTIKA",
+      "en": "Krittika",
+      "mr": "कृत्तिका"
+    },
+    {
+      "id": "ROHINI",
+      "en": "Rohini",
+      "mr": "रोहिणी"
+    },
+    {
+      "id": "MRIGASHIRA",
+      "en": "Mrigashira",
+      "mr": "मृगशीर्ष"
+    },
+    {
+      "id": "ARDRA",
+      "en": "Ardra",
+      "mr": "आर्द्रा"
+    },
+    {
+      "id": "PUNARVASU",
+      "en": "Punarvasu",
+      "mr": "पुनर्वसू"
+    },
+    {
+      "id": "PUSHYA",
+      "en": "Pushya",
+      "mr": "पुष्य"
+    },
+    {
+      "id": "ASHLESHA",
+      "en": "Ashlesha",
+      "mr": "आश्लेषा"
+    },
+    {
+      "id": "MAGHA",
+      "en": "Magha",
+      "mr": "मघा"
+    },
+    {
+      "id": "PURVA_PHALGUNI",
+      "en": "Purva Phalguni",
+      "mr": "पूर्वा फाल्गुनी"
+    },
+    {
+      "id": "UTTARA_PHALGUNI",
+      "en": "Uttara Phalguni",
+      "mr": "उत्तरा फाल्गुनी"
+    },
+    {
+      "id": "HASTA",
+      "en": "Hasta",
+      "mr": "हस्त"
+    },
+    {
+      "id": "CHITRA",
+      "en": "Chitra",
+      "mr": "चित्रा"
+    },
+    {
+      "id": "SWATI",
+      "en": "Swati",
+      "mr": "स्वाती"
+    },
+    {
+      "id": "VISHAKHA",
+      "en": "Vishakha",
+      "mr": "विशाखा"
+    },
+    {
+      "id": "ANURADHA",
+      "en": "Anuradha",
+      "mr": "अनुराधा"
+    },
+    {
+      "id": "JYESHTHA",
+      "en": "Jyeshtha",
+      "mr": "ज्येष्ठा"
+    },
+    {
+      "id": "MULA",
+      "en": "Mula",
+      "mr": "मूळ"
+    },
+    {
+      "id": "PURVA_ASHADHA",
+      "en": "Purva Ashadha",
+      "mr": "पूर्वाषाढा"
+    },
+    {
+      "id": "UTTARA_ASHADHA",
+      "en": "Uttara Ashadha",
+      "mr": "उत्तराषाढा"
+    },
+    {
+      "id": "SHRAVANA",
+      "en": "Shravana",
+      "mr": "श्रवण"
+    },
+    {
+      "id": "DHANISHTHA",
+      "en": "Dhanishtha",
+      "mr": "धनिष्ठा"
+    },
+    {
+      "id": "SHATABHISHA",
+      "en": "Shatabhisha",
+      "mr": "शततारका"
+    },
+    {
+      "id": "PURVA_BHADRAPADA",
+      "en": "Purva Bhadrapada",
+      "mr": "पूर्वा भाद्रपदा"
+    },
+    {
+      "id": "UTTARA_BHADRAPADA",
+      "en": "Uttara Bhadrapada",
+      "mr": "उत्तरा भाद्रपदा"
+    },
+    {
+      "id": "REVATI",
+      "en": "Revati",
+      "mr": "रेवती"
+    }
+  ],
+  "tithi": [
+    {
+      "id": "SHUKLA_PRATIPADA",
+      "en": "Shukla Pratipada",
+      "mr": "शु. प्रतिपदा"
+    },
+    {
+      "id": "SHUKLA_DWITIYA",
+      "en": "Shukla Dwitiya",
+      "mr": "शु. द्वितीया"
+    },
+    {
+      "id": "SHUKLA_TRITIYA",
+      "en": "Shukla Tritiya",
+      "mr": "शु. तृतीया"
+    },
+    {
+      "id": "SHUKLA_CHATURTHI",
+      "en": "Shukla Chaturthi",
+      "mr": "शु. चतुर्थी"
+    },
+    {
+      "id": "SHUKLA_PANCHAMI",
+      "en": "Shukla Panchami",
+      "mr": "शु. पंचमी"
+    },
+    {
+      "id": "SHUKLA_SHASHTHI",
+      "en": "Shukla Shashthi",
+      "mr": "शु. षष्ठी"
+    },
+    {
+      "id": "SHUKLA_SAPTAMI",
+      "en": "Shukla Saptami",
+      "mr": "शु. सप्तमी"
+    },
+    {
+      "id": "SHUKLA_ASHTAMI",
+      "en": "Shukla Ashtami",
+      "mr": "शु. अष्टमी"
+    },
+    {
+      "id": "SHUKLA_NAVAMI",
+      "en": "Shukla Navami",
+      "mr": "शु. नवमी"
+    },
+    {
+      "id": "SHUKLA_DASHAMI",
+      "en": "Shukla Dashami",
+      "mr": "शु. दशमी"
+    },
+    {
+      "id": "SHUKLA_EKADASHI",
+      "en": "Shukla Ekadashi",
+      "mr": "शु. एकादशी"
+    },
+    {
+      "id": "SHUKLA_DWADASHI",
+      "en": "Shukla Dwadashi",
+      "mr": "शु. द्वादशी"
+    },
+    {
+      "id": "SHUKLA_TRAYODASHI",
+      "en": "Shukla Trayodashi",
+      "mr": "शु. त्रयोदशी"
+    },
+    {
+      "id": "SHUKLA_CHATURDASHI",
+      "en": "Shukla Chaturdashi",
+      "mr": "शु. चतुर्दशी"
+    },
+    {
+      "id": "PURNIMA",
+      "en": "Purnima",
+      "mr": "पौर्णिमा"
+    },
+    {
+      "id": "KRISHNA_PRATIPADA",
+      "en": "Krishna Pratipada",
+      "mr": "कृ. प्रतिपदा"
+    },
+    {
+      "id": "KRISHNA_DWITIYA",
+      "en": "Krishna Dwitiya",
+      "mr": "कृ. द्वितीया"
+    },
+    {
+      "id": "KRISHNA_TRITIYA",
+      "en": "Krishna Tritiya",
+      "mr": "कृ. तृतीया"
+    },
+    {
+      "id": "KRISHNA_CHATURTHI",
+      "en": "Krishna Chaturthi",
+      "mr": "कृ. चतुर्थी"
+    },
+    {
+      "id": "KRISHNA_PANCHAMI",
+      "en": "Krishna Panchami",
+      "mr": "कृ. पंचमी"
+    },
+    {
+      "id": "KRISHNA_SHASHTHI",
+      "en": "Krishna Shashthi",
+      "mr": "कृ. षष्ठी"
+    },
+    {
+      "id": "KRISHNA_SAPTAMI",
+      "en": "Krishna Saptami",
+      "mr": "कृ. सप्तमी"
+    },
+    {
+      "id": "KRISHNA_ASHTAMI",
+      "en": "Krishna Ashtami",
+      "mr": "कृ. अष्टमी"
+    },
+    {
+      "id": "KRISHNA_NAVAMI",
+      "en": "Krishna Navami",
+      "mr": "कृ. नवमी"
+    },
+    {
+      "id": "KRISHNA_DASHAMI",
+      "en": "Krishna Dashami",
+      "mr": "कृ. दशमी"
+    },
+    {
+      "id": "KRISHNA_EKADASHI",
+      "en": "Krishna Ekadashi",
+      "mr": "कृ. एकादशी"
+    },
+    {
+      "id": "KRISHNA_DWADASHI",
+      "en": "Krishna Dwadashi",
+      "mr": "कृ. द्वादशी"
+    },
+    {
+      "id": "KRISHNA_TRAYODASHI",
+      "en": "Krishna Trayodashi",
+      "mr": "कृ. त्रयोदशी"
+    },
+    {
+      "id": "KRISHNA_CHATURDASHI",
+      "en": "Krishna Chaturdashi",
+      "mr": "कृ. चतुर्दशी"
+    },
+    {
+      "id": "AMAVASYA",
+      "en": "Amavasya",
+      "mr": "अमावास्या"
+    }
+  ],
+  "yoga": [
+    {
+      "id": "VISHKAMBHA",
+      "en": "Vishkambha",
+      "mr": "विष्कंभ"
+    },
+    {
+      "id": "PRITI",
+      "en": "Priti",
+      "mr": "प्रीति"
+    },
+    {
+      "id": "AYUSHMAN",
+      "en": "Ayushman",
+      "mr": "आयुष्मान"
+    },
+    {
+      "id": "SAUBHAGYA",
+      "en": "Saubhagya",
+      "mr": "सौभाग्य"
+    },
+    {
+      "id": "SHOBHANA",
+      "en": "Shobhana",
+      "mr": "शोभन"
+    },
+    {
+      "id": "ATIGANDA",
+      "en": "Atiganda",
+      "mr": "अतिगंड"
+    },
+    {
+      "id": "SUKARMA",
+      "en": "Sukarma",
+      "mr": "सुकर्मा"
+    },
+    {
+      "id": "DHRITI",
+      "en": "Dhriti",
+      "mr": "धृती"
+    },
+    {
+      "id": "SHULA",
+      "en": "Shula",
+      "mr": "शूल"
+    },
+    {
+      "id": "GANDA",
+      "en": "Ganda",
+      "mr": "गंड"
+    },
+    {
+      "id": "VRIDDHI",
+      "en": "Vriddhi",
+      "mr": "वृद्धी"
+    },
+    {
+      "id": "DHRUVA",
+      "en": "Dhruva",
+      "mr": "ध्रुव"
+    },
+    {
+      "id": "VYAGHATA",
+      "en": "Vyaghata",
+      "mr": "व्याघात"
+    },
+    {
+      "id": "HARSHANA",
+      "en": "Harshana",
+      "mr": "हर्षण"
+    },
+    {
+      "id": "VAJRA",
+      "en": "Vajra",
+      "mr": "वज्र"
+    },
+    {
+      "id": "SIDDHI",
+      "en": "Siddhi",
+      "mr": "सिद्धी"
+    },
+    {
+      "id": "VYATIPATA",
+      "en": "Vyatipata",
+      "mr": "व्यतिपात"
+    },
+    {
+      "id": "VARIYAN",
+      "en": "Variyan",
+      "mr": "वरियान"
+    },
+    {
+      "id": "PARIGHA",
+      "en": "Parigha",
+      "mr": "परिघ"
+    },
+    {
+      "id": "SHIVA",
+      "en": "Shiva",
+      "mr": "शिव"
+    },
+    {
+      "id": "SIDDHA",
+      "en": "Siddha",
+      "mr": "सिद्ध"
+    },
+    {
+      "id": "SADHYA",
+      "en": "Sadhya",
+      "mr": "साध्य"
+    },
+    {
+      "id": "SHUBHA",
+      "en": "Shubha",
+      "mr": "शुभ"
+    },
+    {
+      "id": "SHUKLA",
+      "en": "Shukla",
+      "mr": "शुक्ल"
+    },
+    {
+      "id": "BRAHMA",
+      "en": "Brahma",
+      "mr": "ब्रह्मा"
+    },
+    {
+      "id": "AINDRA",
+      "en": "Aindra",
+      "mr": "ऐंद्र"
+    },
+    {
+      "id": "VAIDHRITI",
+      "en": "Vaidhriti",
+      "mr": "वैधृती"
+    }
+  ],
+  "karana": [
+    {
+      "id": "KIMSTUGHNA",
+      "en": "Kimstughna",
+      "mr": "किंस्तुघ्न"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "BAVA",
+      "en": "Bava",
+      "mr": "बव"
+    },
+    {
+      "id": "BALAVA",
+      "en": "Balava",
+      "mr": "बालव"
+    },
+    {
+      "id": "KAULAVA",
+      "en": "Kaulava",
+      "mr": "कौलव"
+    },
+    {
+      "id": "TAITILA",
+      "en": "Taitila",
+      "mr": "तैतिल"
+    },
+    {
+      "id": "GARAJA",
+      "en": "Garaja",
+      "mr": "गरज"
+    },
+    {
+      "id": "VANIJA",
+      "en": "Vanija",
+      "mr": "वणिज"
+    },
+    {
+      "id": "VISHTI",
+      "en": "Vishti",
+      "mr": "विष्टी"
+    },
+    {
+      "id": "SHAKUNI",
+      "en": "Shakuni",
+      "mr": "शकुनी"
+    },
+    {
+      "id": "CHATUSHPADA",
+      "en": "Chatushpada",
+      "mr": "चतुष्पाद"
+    },
+    {
+      "id": "NAGA",
+      "en": "Naga",
+      "mr": "नाग"
+    }
+  ],
+  "vara": [
+    {
+      "id": "RAVIVAR",
+      "en": "Sunday",
+      "mr": "रविवार"
+    },
+    {
+      "id": "SOMVAR",
+      "en": "Monday",
+      "mr": "सोमवार"
+    },
+    {
+      "id": "MANGALVAR",
+      "en": "Tuesday",
+      "mr": "मंगळवार"
+    },
+    {
+      "id": "BUDHVAR",
+      "en": "Wednesday",
+      "mr": "बुधवार"
+    },
+    {
+      "id": "GURUVAR",
+      "en": "Thursday",
+      "mr": "गुरुवार"
+    },
+    {
+      "id": "SHUKRAVAR",
+      "en": "Friday",
+      "mr": "शुक्रवार"
+    },
+    {
+      "id": "SHANIVAR",
+      "en": "Saturday",
+      "mr": "शनिवार"
+    }
+  ],
+  "varaLord": ["SUN", "MOON", "MARS", "MERCURY", "JUPITER", "VENUS", "SATURN"],
+  "horaSequence": ["SUN", "VENUS", "MERCURY", "MOON", "SATURN", "JUPITER", "MARS"],
+  "kalamSegment": {
+    "RAHU_KALAM": [8, 2, 7, 5, 6, 4, 3],
+    "YAMAGANDA": [5, 4, 3, 2, 1, 7, 6],
+    "GULIKA_KALAM": [7, 6, 5, 4, 3, 2, 1]
+  },
+  "stationarySpeedDegPerDay": 0.01
+}

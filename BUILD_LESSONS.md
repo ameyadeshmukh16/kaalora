@@ -64,3 +64,9 @@ Appended during and after each build session: what broke, what took longer than 
 - Pre-1906 offsets have seconds (+05:21:10), which ISO offsets cannot express; give those instants in UTC.
 - An oracle's version can differ between machines: local Node had ICU tz 2026b, CI 2026e. Key each expected difference to the IANA release that caused it, and derive the expected set from the running ICU version.
 - Run the format check before every commit, not only before the big one; a one-line edit after the check cost a red CI run.
+
+## 2026-12-25 (R1.1: moment report)
+- `git pull` on a local `main` without an upstream does nothing, and the next branch then starts from the old commit. After a merge on GitHub, `git fetch` and fast-forward `main` to `origin/main`, then check `git log` before branching.
+- Generate rule tables from the reference's own tables (`reference/export_rules.py`) instead of retyping them: the Marathi labels then match the fixtures byte for byte, and a later review changes one source.
+- Pull the Panchang element formulas into one pure module (`panchang/elements.ts`). The solver, the moment report and the coming day report then cannot drift apart on a boundary rule.
+- Identify data by hashing the bytes actually loaded, not by trusting a manifest. A synchronous pure SHA-256 hashes 2.2 MB in milliseconds and also works where Web Crypto does not.

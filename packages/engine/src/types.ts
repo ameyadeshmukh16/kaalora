@@ -1,5 +1,5 @@
 /**
- * KAALORA engine API contract (v0.1, R0/R1/R2 scope).
+ * KAALORA engine API contract (v0.2, R0/R1/R2 scope). v0.2: CalculationRecord.ephemerisFiles (OD-1).
  *
  * This file is the single interface between the calculation engine and every consumer:
  * the web UI (including components generated in Google AI Studio), tests, and any later MCP server.
@@ -64,10 +64,18 @@ export interface Span<T> {
   classification: Classification;
 }
 
+/** An ephemeris data file the calculation actually used (v0.2, decision OD-1). */
+export interface EphemerisFile {
+  name: string;                       // e.g. "sepl_18.se1"
+  sha256: string;                     // of the bytes loaded, computed by the engine at load time
+  source: string;                     // e.g. "Swiss Ephemeris se1 from JPL DE441 (aloistr/swisseph bab4682)"; "unknown" if not in the engine's manifest
+}
+
 export interface CalculationRecord {
   engineVersion: string;              // KAALORA engine version
   swissEphVersion: string;            // e.g. "2.10.03"
   ephemeris: "SWIEPH" | "MOSHIER";
+  ephemerisFiles: EphemerisFile[];    // data files behind `ephemeris`; empty for MOSHIER (v0.2, OD-1)
   tzdbVersion: string;                // from the bundled tzdb, e.g. "2026a"
   utcInstant?: string;                // for moment queries
   deltaTSeconds?: number;

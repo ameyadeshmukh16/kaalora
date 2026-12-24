@@ -26,6 +26,7 @@ py -3.12 -m venv reference/.venv                      # or python3.12 -m venv on
 reference/.venv/Scripts/pip install -r reference/requirements.txt
 export SE_EPHE_PATH=$PWD/packages/engine/ephe        # bundled .se1 files (DE441); Moshier is used if unset
 reference/.venv/Scripts/python reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
+reference/.venv/Scripts/python reference/export_rules.py > packages/engine/src/rules/rules-2026.12.0.json   # engine rule tables from names.py
 ```
 
 ## Engine

@@ -67,3 +67,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** a reproducible build (pinned tarballs, zic built from the same tzcode in the pinned image, TZif to JSON); the runtime (zone lookup, POSIX footer rules, integer calendar math, local-time resolution with gap and overlap results); tests; the debug page converting through the tzdb.
 - **Course correction:** the AI first took the IANA signing-key fingerprint from memory. It then checked the signatures, found that the release does not print the fingerprint, and recorded that limitation instead of claiming a full cross-check.
 - **Verification:** gap and overlap tests; an ICU cross-check of every zone where all 6 differing zones trace to IANA 2026c-f NEWS; `--check` rebuild is byte-identical; the debug page hash is unchanged.
+
+## 2026-12-25: R1.1 engine.moment() and OD-1 (Claude Code)
+- **Steering:** the user approved OD-1 ("yes"). The AI chose the structured form (name, SHA-256, source per file) and made the engine hash the loaded bytes.
+- **AI output:** contract v0.2; a rule-set JSON exported from `reference/names.py`; shared Panchang element functions; Hindu day and hora; the `Engine` class with `moment()`; tests covering golden fields, file identity and edge cases.
+- **Course correction:** the AI first branched from a stale local `main` (no upstream), noticed it from the log output, and recreated the branch from `origin/main` before writing anything.
+- **Verification:** both golden moment reports match on every field, and the differences that remain are explained (tzdb version, new fields). 66 tests pass.
