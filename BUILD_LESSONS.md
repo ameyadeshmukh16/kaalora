@@ -70,3 +70,9 @@ Appended during and after each build session: what broke, what took longer than 
 - Generate rule tables from the reference's own tables (`reference/export_rules.py`) instead of retyping them: the Marathi labels then match the fixtures byte for byte, and a later review changes one source.
 - Pull the Panchang element formulas into one pure module (`panchang/elements.ts`). The solver, the moment report and the coming day report then cannot drift apart on a boundary rule.
 - Identify data by hashing the bytes actually loaded, not by trusting a manifest. A synchronous pure SHA-256 hashes 2.2 MB in milliseconds and also works where Web Crypto does not.
+
+## 2026-12-25 (R1.2: Panchang spans)
+- A span list needs a backward search too: the span running at sunrise started earlier, and searching back from sunrise (with the same ±1 s verification) gives its true start.
+- Filter out a change that falls exactly at the window end, or the day gets an empty extra span starting at the next sunrise.
+- The contract can require more than the current step delivers (DayReport needs horas, kalams and lagna spans before R2). Fill it from the same rule tables and check it against golden now; leave the step-specific tests and features to their steps.
+- Comparing against printed tables: report the mean offset per element, not only the worst case. A steady +1.2 min shows something systematic; random scatter would not.

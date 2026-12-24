@@ -9,7 +9,7 @@ import { entryAt, RULES } from "../rules/ruleSet.ts";
 import { civilFromDays, daysFromCivil, weekdayOfDays } from "../time/civil.ts";
 import { localFromJdUt, resolveLocalDateTime } from "../time/local.ts";
 import type { Tzdb } from "../time/tzdb.ts";
-import type { Hora, Place, SunriseModel } from "../types.ts";
+import type { Hora, Kalam, Place, SunriseModel } from "../types.ts";
 import { sunEvents } from "./sun.ts";
 
 export class NoSunriseError extends Error {
@@ -103,6 +103,27 @@ export function horaOf(tzdb: Tzdb, place: Place, day: HinduDay, n: number): Hora
     period: isDay ? "DAY" : "NIGHT",
     classification: "TRADITIONAL_RULE",
   };
+}
+
+const KALAM_KINDS = ["RAHU_KALAM", "YAMAGANDA", "GULIKA_KALAM"] as const;
+
+/**
+ * Rahu Kalam, Yamaganda and Gulika (TRADITIONAL_RULE): daytime in 8 equal segments, the segment
+ * by weekday from the rule set.
+ */
+export function kalamsOf(tzdb: Tzdb, place: Place, day: HinduDay): Kalam[] {
+  const segmentDays = (day.sunsetJdUt - day.sunriseJdUt) / 8;
+  const iso = (jd: number): string => localFromJdUt(tzdb, place.timeZone, jd).instant;
+  return KALAM_KINDS.map((kind) => {
+    const segment = entryAt(RULES.kalamSegment[kind], day.weekday);
+    return {
+      kind,
+      start: iso(day.sunriseJdUt + (segment - 1) * segmentDays),
+      end: iso(day.sunriseJdUt + segment * segmentDays),
+      segment,
+      classification: "TRADITIONAL_RULE",
+    };
+  });
 }
 
 /** The hora containing a UT instant within its Hindu day. */

@@ -6,7 +6,7 @@
  */
 import { type Ephemeris, siderealAscendantDeg, siderealSunMoon } from "../ephemeris/sidereal.ts";
 import type { SwissEph } from "../ephemeris/swe.ts";
-import { signIndex, tithiIndex } from "../panchang/elements.ts";
+import { karanaIndex, nakshatraIndex, signIndex, tithiIndex, yogaIndex } from "../panchang/elements.ts";
 import type { AyanamshaId, Place } from "../types.ts";
 import type { IndexFn } from "./solver.ts";
 
@@ -20,7 +20,33 @@ export type { Ephemeris } from "../ephemeris/sidereal.ts";
 export const CYCLE_STEP_MINUTES = {
   tithi: 10,
   lagnaSign: 5,
+  /** Shortest spans: karana ~9.5 h, tithi ~19 h, nakshatra and yoga ~20 h, Moon sign ~2 days. */
+  element: 10,
 } as const;
+
+/** Panchang elements that run as spans over the day (Moon-driven). */
+export type PanchangElement = "tithi" | "karana" | "nakshatra" | "yoga" | "moonSign";
+
+const ELEMENT_INDEX: Record<PanchangElement, (sunDeg: number, moonDeg: number) => number> = {
+  tithi: tithiIndex,
+  karana: karanaIndex,
+  nakshatra: (_sun, moon) => nakshatraIndex(moon),
+  yoga: yogaIndex,
+  moonSign: (_sun, moon) => signIndex(moon),
+};
+
+export function elementIndexFn(
+  swe: SwissEph,
+  element: PanchangElement,
+  ayanamsha: AyanamshaId,
+  ephemeris: Ephemeris = "SWIEPH",
+): IndexFn {
+  const index = ELEMENT_INDEX[element];
+  return (jdUt) => {
+    const { sunDeg, moonDeg } = siderealSunMoon(swe, jdUt, ayanamsha, ephemeris);
+    return index(sunDeg, moonDeg);
+  };
+}
 
 export function tithiIndexFn(
   swe: SwissEph,

@@ -1,5 +1,5 @@
 /**
- * The KAALORA engine (contract `KaaloraEngine`, types.ts). R1.1: `moment()`; `day()` arrives in R1.2.
+ * The KAALORA engine (contract `KaaloraEngine`, types.ts): `moment()` (R1.1) and `day()` (R1.2).
  * Every report carries a CalculationRecord naming the library, the ephemeris files actually used
  * (OD-1), the tzdb release, the conventions and the instant.
  */
@@ -23,10 +23,17 @@ import {
   tithiIndex,
   yogaIndex,
 } from "./panchang/elements.ts";
-import { hinduDayAt, horaAt } from "./panchang/hinduDay.ts";
+import {
+  CYCLE_STEP_MINUTES,
+  elementIndexFn,
+  lagnaSignIndexFn,
+  type PanchangElement,
+} from "./events/cycles.ts";
+import { spansCovering } from "./events/spans.ts";
+import { hinduDayAt, hinduDayFor, horaAt, horaOf, kalamsOf } from "./panchang/hinduDay.ts";
 import { entryAt, named, RULES } from "./rules/ruleSet.ts";
 import { BUNDLED_TZDB } from "./time/bundledTzdb.ts";
-import { jdUtFromLocal } from "./time/local.ts";
+import { jdUtFromLocal, localFromJdUt } from "./time/local.ts";
 import type { Tzdb } from "./time/tzdb.ts";
 import type {
   CalculationRecord,
@@ -39,6 +46,7 @@ import type {
   MomentQuery,
   MomentReport,
   Place,
+  Span,
 } from "./types.ts";
 
 export const ENGINE_VERSION: string = packageJson.version;
@@ -144,9 +152,79 @@ export class Engine implements KaaloraEngine {
     };
   }
 
+  /**
+   * The Hindu day of `q.localDate` (its sunrise to the next sunrise): every Panchang span touching it,
+   * extended to its true start and end, plus horas, kalams and lagna spans. Throws NoSunriseError
+   * where the Sun does not rise and set (polar day or night).
+   */
   day(q: DayQuery): DayReport {
-    this.ready();
-    throw new Error(`engine.day() arrives in R1.2 (query ${q.localDate})`);
+    const swe = this.ready();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(q.localDate))
+      throw new Error(`localDate must be YYYY-MM-DD, got "${q.localDate}"`);
+    const conventions = this.conventionsFor(q.conventions);
+    const ephemeris: Ephemeris = this.files.length > 0 ? "SWIEPH" : "MOSHIER";
+    const { place } = q;
+    const day = hinduDayFor(swe, this.tzdb, place, q.localDate, conventions.sunrise, ephemeris);
+    const iso = (jd: number): string => localFromJdUt(this.tzdb, place.timeZone, jd).instant;
+    const from = day.sunriseJdUt;
+    const until = day.nextSunriseJdUt;
+
+    const spansOf = <T>(element: PanchangElement, value: (index: number) => T): Span<T>[] =>
+      spansCovering(
+        elementIndexFn(swe, element, conventions.ayanamsha, ephemeris),
+        from,
+        until,
+        CYCLE_STEP_MINUTES.element,
+      ).map((s) => ({
+        value: value(s.index),
+        start: iso(s.startJdUt),
+        end: iso(s.endJdUt),
+        classification: "CALCULATED",
+      }));
+
+    const atSunrise = siderealSunMoon(swe, from, conventions.ayanamsha, ephemeris);
+    const atNextSunrise = siderealSunMoon(swe, until, conventions.ayanamsha, ephemeris);
+    const lagnaSpans = spansCovering(
+      lagnaSignIndexFn(swe, place, conventions.ayanamsha),
+      from,
+      until,
+      CYCLE_STEP_MINUTES.lagnaSign,
+    ).map((s) => ({
+      sign: named(RULES.rashi, s.index),
+      lord: entryAt(RULES.rashiLord, s.index),
+      start: iso(s.startJdUt),
+      end: iso(s.endJdUt),
+      classification: "CALCULATED" as const,
+    }));
+
+    return {
+      query: q,
+      sun: {
+        sunrise: iso(day.sunriseJdUt),
+        sunset: iso(day.sunsetJdUt),
+        nextSunrise: iso(day.nextSunriseJdUt),
+        model: conventions.sunrise,
+      },
+      panchang: {
+        vara: named(RULES.vara, day.weekday),
+        tithi: spansOf("tithi", (i) => ({ ...named(RULES.tithi, i), paksha: pakshaOf(i) })),
+        nakshatra: spansOf("nakshatra", (i) => named(RULES.nakshatra, i)),
+        yoga: spansOf("yoga", (i) => named(RULES.yoga, i)),
+        karana: spansOf("karana", (i) => named(RULES.karana, i)),
+        moonSign: spansOf("moonSign", (i) => named(RULES.rashi, i)),
+        sunSign: named(RULES.rashi, signIndex(atSunrise.sunDeg)),
+      },
+      horas: Array.from({ length: 24 }, (_, i) => horaOf(this.tzdb, place, day, i + 1)),
+      kalams: kalamsOf(this.tzdb, place, day),
+      lagnaSpans,
+      record: this.record(
+        swe,
+        conventions,
+        place,
+        worst([atSunrise.ephemerisUsed, atNextSunrise.ephemerisUsed]),
+        {},
+      ),
+    };
   }
 
   private ready(): SwissEph {

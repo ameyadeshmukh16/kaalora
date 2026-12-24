@@ -80,6 +80,34 @@ export function nextChange(
   return null;
 }
 
+/**
+ * Last change of f at or before `fromJdUt` and after `sinceJdUt`: the start of the span that contains
+ * `fromJdUt`. Null if f is constant over the window.
+ */
+export function previousChange(
+  f: IndexFn,
+  fromJdUt: number,
+  sinceJdUt: number,
+  options: SearchOptions,
+): IndexChange | null {
+  if (!(options.stepMinutes > 0)) throw new SolverError("stepMinutes must be > 0");
+  const stepDays = options.stepMinutes / MINUTES_PER_DAY;
+  const precisionSeconds = options.precisionSeconds ?? DEFAULT_PRECISION_SECONDS;
+  const current = f(fromJdUt);
+  let hi = fromJdUt;
+  while (hi > sinceJdUt) {
+    const lo = Math.max(hi - stepDays, sinceJdUt);
+    const atLo = f(lo);
+    if (atLo !== current) {
+      const change = verified(f, bisectChange(f, lo, hi, precisionSeconds), atLo);
+      if (change.after !== current) throw new SolverError(`two changes within one step before jdUt ${hi}`);
+      return change;
+    }
+    hi = lo;
+  }
+  return null;
+}
+
 /** Every change of f in (fromJdUt, untilJdUt], in time order. */
 export function changesBetween(
   f: IndexFn,

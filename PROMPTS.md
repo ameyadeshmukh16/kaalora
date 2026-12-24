@@ -73,3 +73,8 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** contract v0.2; a rule-set JSON exported from `reference/names.py`; shared Panchang element functions; Hindu day and hora; the `Engine` class with `moment()`; tests covering golden fields, file identity and edge cases.
 - **Course correction:** the AI first branched from a stale local `main` (no upstream), noticed it from the log output, and recreated the branch from `origin/main` before writing anything.
 - **Verification:** both golden moment reports match on every field, and the differences that remain are explained (tzdb version, new fields). 66 tests pass.
+
+## 2026-12-25: R1.2 engine.day() and Panchang spans (Claude Code)
+- **AI output:** a backward solver search, a span builder, element index functions, `engine.day()` (spans, vara, sun sign, horas, kalams, lagna spans) and tests: golden, span structure over 30 days, karana mapping, and 100 Kalnirnay end times.
+- **Decision noted for the user:** horas, kalams and lagna spans are filled now because the contract's DayReport requires them; R2.1-R2.3 keep their own tests.
+- **Verification:** golden span times within 0.66 s. Kalnirnay is within 2.5 min, with a +1.05 to +1.30 min mean offset logged as UNRESOLVED (`docs/accuracy/R1.2_kalnirnay_end_times.md`), not tuned.
