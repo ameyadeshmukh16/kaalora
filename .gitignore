@@ -17,3 +17,6 @@ packages/engine/wasm/.emcc-version
 
 # Discovery documents stay local (never pushed)
 discovery/
+# tzdb build: downloaded IANA tarballs and check dirs
+packages/engine/tzdb/.cache/
+.tzdb-check-*/

@@ -54,3 +54,11 @@ Appended during and after each build session: what broke, what took longer than 
 - The github-pages environment only lets the default branch deploy at first; add the release-branch pattern to its branch policy.
 - Order phone checks so one session covers several gates (R0.6 hash and R0.7 airplane mode together).
 - `--dump-dom` with a virtual-time budget can exit before a 2.5 MB precache finishes, and a static host's `max-age` can then fake an offline pass from the HTTP cache. For a real check, drive Chrome over the DevTools protocol: wait for `serviceWorker.ready` and a controller, disable the cache, emulate offline, reload.
+
+## 2026-12-24 (R0.8: tzdb)
+- Compiling IANA data ourselves (zic from the same release's tzcode, in the pinned image) cost less than vetting a third-party tz package, and gives provenance we can state: pinned hashes, signature, byte-reproducible output.
+- `zic -b slim` keeps the data small (244 KB for every zone), but then the POSIX footer rule is part of the data: implement and test it, including angle-bracket names, week-5 rules and Julian days.
+- Node's ICU tz data makes a good independent oracle in tests, as long as the expected differences are listed zone by zone and each is matched to an entry in IANA NEWS. Here 6 of 344 zones differed, all from 2026c-f changes.
+- Format times from whole milliseconds: a Julian day has about 40 µs of float noise, and rounding the fraction separately printed "04.1000" instead of "05".
+- Asia/Kolkata had +06:30 war time from 1942 to 1945. Birth times from that period would be an hour off with a fixed IST offset; a real reason to use the tzdb even for India.
+- Pre-1906 offsets have seconds (+05:21:10), which ISO offsets cannot express; give those instants in UTC.

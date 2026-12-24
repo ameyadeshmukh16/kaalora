@@ -9,7 +9,9 @@ import { nextChange } from "@kaalora/engine/events/solver";
 import { siderealGrahas } from "@kaalora/engine/ephemeris/grahas";
 import { SwissEph } from "@kaalora/engine/ephemeris/swe";
 import { sunEvents } from "@kaalora/engine/panchang/sun";
+import { BUNDLED_TZDB } from "@kaalora/engine/time/bundledTzdb";
 import { instantFromJdUt, jdUtFromInstant } from "@kaalora/engine/time/julian";
+import { jdUtFromLocal } from "@kaalora/engine/time/local";
 import type { Place } from "@kaalora/engine/types";
 import wasmUrl from "@kaalora/engine/wasm/swisseph.wasm?url";
 import semoUrl from "@kaalora/engine/ephe/semo_18.se1?url";
@@ -35,7 +37,8 @@ async function fetchEphemerisFiles(): Promise<Record<string, Uint8Array>> {
   }
 }
 
-const INSTANT = "2026-12-18T14:30:00+05:30";
+/** The golden moment as a user would enter it: wall time in the place's zone (R0.8 tzdb). */
+const LOCAL_DATE_TIME = "2026-12-18T14:30";
 const out = document.getElementById("out") as HTMLElement;
 
 /** FNV-1a 32-bit over the exact doubles; works in insecure (LAN http) contexts, unlike crypto.subtle. */
@@ -72,7 +75,9 @@ async function run(): Promise<void> {
   const loadMs = performance.now() - t0;
 
   const t1 = performance.now();
-  const result = siderealGrahas(swe, jdUtFromInstant(INSTANT), {
+  const place = golden.dayReport.query.place as Place;
+  const moment = jdUtFromLocal(BUNDLED_TZDB, place.timeZone, LOCAL_DATE_TIME);
+  const result = siderealGrahas(swe, moment.jdUt, {
     ayanamsha: "LAHIRI",
     node: "MEAN",
     ephemeris: "SWIEPH",
@@ -80,10 +85,9 @@ async function run(): Promise<void> {
   const computeMs = performance.now() - t1;
 
   // R0.4: sun events for the fixture day (search from local midnight, Mumbai, SUN-LIMB-NOREFR).
-  const place = golden.dayReport.query.place as Place;
   const sun = sunEvents(
     swe,
-    jdUtFromInstant(`${golden.dayReport.query.localDate}T00:00:00+05:30`),
+    jdUtFromLocal(BUNDLED_TZDB, place.timeZone, `${golden.dayReport.query.localDate}T00:00`).jdUt,
     place,
     "SUN-LIMB-NOREFR",
   );
@@ -94,7 +98,7 @@ async function run(): Promise<void> {
   ];
 
   // R0.5: first tithi change and first lagna-sign change after sunrise, searched for up to 2 days.
-  const from = sun.sunriseJdUt ?? jdUtFromInstant(INSTANT);
+  const from = sun.sunriseJdUt ?? moment.jdUt;
   const tithiEnd = nextChange(tithiIndexFn(swe, "LAHIRI"), from, from + 2, {
     stepMinutes: CYCLE_STEP_MINUTES.tithi,
   });
@@ -136,6 +140,7 @@ async function run(): Promise<void> {
   const pass = maxArcsec <= toleranceArcsec;
   out.innerHTML = `
     <dl>
+      <dt>tzdb (bundled)</dt><dd class="mono">${esc(BUNDLED_TZDB.version)}: ${esc(LOCAL_DATE_TIME)} ${esc(place.timeZone)} = ${esc(moment.instant)} (${esc(moment.utcInstant)})</dd>
       <dt>Swiss Ephemeris</dt><dd class="mono">${esc(swe.version())}</dd>
       <dt>Ephemeris used</dt><dd class="mono">${result.ephemerisUsed}</dd>
       <dt>WASM load + init</dt><dd class="mono">${loadMs.toFixed(1)} ms</dd>

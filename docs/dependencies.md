@@ -32,3 +32,4 @@ KAALORA is AGPL-3.0. Every dependency must have a licence compatible with that. 
 |---|---|---|---|
 | sepl_18.se1 (DE441) | 864,591 B | AGPL-3.0 (Swiss Ephemeris) | aloistr/swisseph `bab4682`; details and SHA-256 in `packages/engine/ephe/SOURCE.md` |
 | semo_18.se1 (DE441) | 1,304,771 B | AGPL-3.0 (Swiss Ephemeris) | aloistr/swisseph `cae9ecd` |
+| tzdb.json (IANA tzdb 2026f, decision R0.8) | 244,050 B | Public domain (IANA tz code and data) | Built from tzdata/tzcode 2026f by `packages/engine/tzdb/build-tzdb.mjs`; see `tzdb/SOURCE.md` |

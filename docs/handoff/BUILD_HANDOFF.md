@@ -60,7 +60,7 @@ Tooling: pnpm workspaces, TypeScript strict, Vitest, ESLint + Prettier, GitHub A
 | R1.3 | Invariant tests | Ketu = Rahu + 180; tithi advances by 1 at each boundary; spans contiguous; 24 horas contiguous from sunrise to next sunrise |
 | R1.4 | Conformance test vs JPL Horizons per the contract in brief section 9 (TT, geocentric, apparent ecliptic of date; versions recorded) | Report with error distribution per body committed to `docs/accuracy/` |
 | R1.5 | Independent cross-check vs Astronomy Engine (MIT, npm `astronomy-engine`) | All bodies within 1.5 arc-minutes over 1900-2100 sample |
-| R1.6 | Web: Daily Panchang screen + Planet table from AI Studio UI, wired to the engine | Primary user reviews the daily view for Mumbai |
+| R1.6 | First close open decision OD-2 (Safari iOS check of the R0 debug build, deferred from R0.6; see `discovery/STATUS.md`). Then: Web: Daily Panchang screen + Planet table from AI Studio UI, wired to the engine | OD-2 checked and logged; primary user reviews the daily view for Mumbai |
 
 ### R2: Time intelligence
 | Step | Work | Done when |

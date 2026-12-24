@@ -60,3 +60,10 @@ How AI tools were steered, what they produced, what was changed and how it was v
 ## 2026-12-24: R0.6 browser matrix, first round (user-run)
 - **Method:** the user opened the Pages URL and reported hash, load time and user agent per browser; the AI logged them. Only matching hashes count as a pass.
 - **Result:** Chrome desktop (Windows) and Chrome Android match `5bd875cd` (load 17.3 ms and 25.1 ms). Safari iOS and Safari desktop are not yet checked.
+- **Steering:** no Apple device was available, so the user deferred Safari to a later to-do. It was logged as OD-2 with a "revisit before R1.6" pointer in the build handoff.
+
+## 2026-12-24: R0.8 bundled tzdb (Claude Code)
+- **Intent:** local time to UT through a bundled IANA tzdb whose version can be read at runtime, without the browser's Intl data, rejecting DST gaps and overlaps.
+- **AI output:** a reproducible build (pinned tarballs, zic built from the same tzcode in the pinned image, TZif to JSON); the runtime (zone lookup, POSIX footer rules, integer calendar math, local-time resolution with gap and overlap results); tests; the debug page converting through the tzdb.
+- **Course correction:** the AI first took the IANA signing-key fingerprint from memory. It then checked the signatures, found that the release does not print the fingerprint, and recorded that limitation instead of claiming a full cross-check.
+- **Verification:** gap and overlap tests; an ICU cross-check of every zone where all 6 differing zones trace to IANA 2026c-f NEWS; `--check` rebuild is byte-identical; the debug page hash is unchanged.

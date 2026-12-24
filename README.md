@@ -36,6 +36,7 @@ pnpm --filter @kaalora/engine report   # accuracy reports into docs/accuracy/
 pnpm typecheck && pnpm lint
 pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a phone on the same network
 pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)
+node packages/engine/tzdb/build-tzdb.mjs   # rebuild the bundled IANA tzdb (needs Docker; --check to verify)
 ```
 
 The debug build is deployed by `.github/workflows/pages.yml` to https://ameyadeshmukh16.github.io/kaalora/ on every push to `main` or a release branch. Phones need this HTTPS copy for the offline check, because browsers only run service workers on HTTPS or localhost.
