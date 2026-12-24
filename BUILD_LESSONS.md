@@ -5,3 +5,62 @@ Appended during and after each build session: what broke, what took longer than 
 ## 2026-12-20 (pre-build)
 - Printed panchangs are edition-specific: the first copy analysed ("UM" code) computed sunrise for about Nagpur, not the user's city. Always record the edition code and reference city before reconciling.
 - Moshier and `.se1` Swiss Ephemeris files agreed to 0.02 min on Panchang end times; offline Moshier may be enough for R1-R2.
+
+## 2026-12-20 (Phase 0: scaffolding)
+- `corepack enable` fails without admin on Windows (it writes to Program Files). Fix: `corepack enable --install-directory "$env:APPDATA\npm" pnpm`, after creating that folder (it was on PATH but missing).
+- TypeScript 7 is "latest" on npm but typescript-eslint 8.76 only accepts `<6.1.0`; pinned 6.0.3. Check peer ranges before taking "latest".
+- Astrodienst's FTP `ephe/` page now only points to GitHub; `.se1` files live in aloistr/swisseph `master/ephe`, not in the `v2.10.03` tag.
+- Do the reference parity check first: regenerating the golden fixtures in a fresh venv (0 differences) proves the local setup before any engine comparison is trusted.
+- Contract invariant checks are written against `types.ts` and run on the golden fixtures now, so the same helpers can test engine output in R1.
+
+## 2026-12-20 (R0.1: own WASM build)
+- Docker Desktop was installed per-user (`%LOCALAPPDATA%\Programs\DockerDesktop`), not in Program Files.
+- Docker Hub pulls failed with TLS handshake timeouts several times in a row, then succeeded on retry; the host network was fine. Retry loops beat diagnosing a flaky VM network.
+- Swiss Ephemeris compiled cleanly with emcc 7.0.5 on the first attempt using the upstream `SWEOBJ` file list; a flat shim (scalars in, caller-owned buffers out) kept the JS side trivial.
+- Pin the toolchain image by digest, not just tag; with that, the rebuild is byte-identical, which makes "the shipped WASM is this source" checkable in CI.
+- PowerShell 5.1 does not pipe a here-string into `git commit -F -`; write the message to a file.
+
+## 2026-12-20 (R0.2: graha longitudes, debug page)
+- Swiss Ephemeris silently falls back to Moshier when `.se1` files are missing; the returned flags say what was really used. The adapter reports that, and a test pins it, so the calculation record cannot claim SWIEPH falsely.
+- Re-read `HEAPF64` after every call: with `ALLOW_MEMORY_GROWTH` the heap buffer can be replaced.
+- A conformance test that skips when local-only data is missing keeps CI honest (Moshier always runs) without committing data before its decision step.
+- `crypto.subtle` is unavailable on plain-http LAN pages (phones in R0.6); use a tiny FNV-1a hash for the cross-browser output check.
+- Headless Edge hands off to an already-running Edge and prints nothing; headless Chrome with its own `--user-data-dir` and `--dump-dom` works for a quick render check.
+- The Emscripten glue built with `ENVIRONMENT=web,worker,node` makes Vite warn about externalising `node:module`; harmless (Node-only branch), but a web-only build would drop it if size matters.
+
+## 2026-12-20 (R0.3: data strategy)
+- Read the data file headers before committing them: the `.se1` files on upstream master were rebuilt in 2026 from DE441 (format 3), not the DE431 files of the 2.10 line. The library version pin does not pin the data.
+- Fixture rounding is a useful detector: 6-decimal fixtures (±0.0018″) told DE441 (0.0015″) apart from DE431 (0.0028″) and so revealed which files made the golden fixtures.
+- `.se1` files are already compressed: gzip saves under 7%. Budget about 2 MB for offline data.
+- Vitest with a separate config (`vitest.report.config.ts`) is an easy way to run TS reports; plain Node type stripping cannot run TS parameter properties.
+
+## 2026-12-20 (R0.4: sunrise)
+- Compare against fixtures knowing how they were rounded: the Python generator truncates to the second (`replace(microsecond=0)`), so the expected difference is [0, 1) s, not ±0.5 s.
+- Measuring both rounding and truncation against a printed almanac (58.0% vs 51.7% exact) tells you how the source rounds. Record it before writing a compare view.
+- Keep the convention flags in one table (`SUNRISE_MODELS`) so the calculation record, the tests and the UI cannot drift apart.
+- Write logs that must survive into a later release (open decisions) as numbered items with a "revisit at" step, and point to them from the handoff row for that step.
+
+## 2026-12-20 (R0.5: event solver)
+- Keep the solver pure (an index function of `jdUt`), so its edge cases (no change, a spike shorter than the verify window) are tested with exact synthetic answers and no ephemeris.
+- Check the contract's index base before comparing: `types.ts` cycle indices are 1-based, the math is 0-based. The first test run would have failed on that alone.
+- `swe_set_sid_mode` clears the library's position cache; skip repeat calls in the adapter, because solvers call index functions hundreds of times.
+- A fixture time that was truncated from an upper bound can be up to 1 s from the true change either way. Bisect tighter (0.1 s) than the fixture so the test tolerance says something.
+- Vitest hides `console.info` from PowerShell pipes; use `--silent=false --reporter=verbose` through Bash to read the logged numbers.
+
+## 2026-12-20 (R0.7: offline)
+- Service workers need a secure context. A plain-http LAN preview cannot test offline on a phone; plan HTTPS (here GitHub Pages) before the phone round.
+- Workbox's default precache limit is 2 MiB per file; set `maximumFileSizeToCacheInBytes` explicitly so a larger ephemeris file is not dropped silently.
+- An offline test without DevTools: load twice in a headless Chrome profile, stop the server, load again. Add a fresh-profile run as the control.
+- The github-pages environment only lets the default branch deploy at first; add the release-branch pattern to its branch policy.
+- Order phone checks so one session covers several gates (R0.6 hash and R0.7 airplane mode together).
+- `--dump-dom` with a virtual-time budget can exit before a 2.5 MB precache finishes, and a static host's `max-age` can then fake an offline pass from the HTTP cache. For a real check, drive Chrome over the DevTools protocol: wait for `serviceWorker.ready` and a controller, disable the cache, emulate offline, reload.
+
+## 2026-12-24 (R0.8: tzdb)
+- Compiling IANA data ourselves (zic from the same release's tzcode, in the pinned image) cost less than vetting a third-party tz package, and gives provenance we can state: pinned hashes, signature, byte-reproducible output.
+- `zic -b slim` keeps the data small (244 KB for every zone), but then the POSIX footer rule is part of the data: implement and test it, including angle-bracket names, week-5 rules and Julian days.
+- Node's ICU tz data makes a good independent oracle in tests, as long as the expected differences are listed zone by zone and each is matched to an entry in IANA NEWS. Here 6 of 344 zones differed, all from 2026c-f changes.
+- Format times from whole milliseconds: a Julian day has about 40 µs of float noise, and rounding the fraction separately printed "04.1000" instead of "05".
+- Asia/Kolkata had +06:30 war time from 1942 to 1945. Birth times from that period would be an hour off with a fixed IST offset; a real reason to use the tzdb even for India.
+- Pre-1906 offsets have seconds (+05:21:10), which ISO offsets cannot express; give those instants in UTC.
+- An oracle's version can differ between machines: local Node had ICU tz 2026b, CI 2026e. Key each expected difference to the IANA release that caused it, and derive the expected set from the running ICU version.
+- Run the format check before every commit, not only before the big one; a one-line edit after the check cost a red CI run.

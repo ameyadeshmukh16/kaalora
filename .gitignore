@@ -6,8 +6,17 @@ __pycache__/
 *.pyc
 .env
 .env.*
-ephe/
+# local scratch ephemeris folder (bundled files live in packages/engine/ephe/)
+/ephe/
 .DS_Store
+reference/.venv/
+.emsdk/
+.wasm-check-*/
+packages/engine/wasm/.emcc-version
+.eslintcache
 
 # Discovery documents stay local (never pushed)
 discovery/
+# tzdb build: downloaded IANA tarballs and check dirs
+packages/engine/tzdb/.cache/
+.tzdb-check-*/

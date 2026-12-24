@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAALORA engine debug</title>
+    <style>
+      body {
+        font:
+          16px/1.4 system-ui,
+          sans-serif;
+        margin: 1rem;
+        color: #1a1a1a;
+        background: #fbf8f1;
+      }
+      table {
+        border-collapse: collapse;
+        margin: 0.75rem 0;
+      }
+      th,
+      td {
+        padding: 0.25rem 0.6rem;
+        border-bottom: 1px solid #ddd;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      code,
+      .mono {
+        font-family: ui-monospace, monospace;
+      }
+      .ok {
+        color: #0a6b2d;
+      }
+      .bad {
+        color: #b00020;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.2rem 1rem;
+      }
+      dt {
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>KAALORA engine debug (R0)</h1>
+    <p>Mumbai, 2026-12-18 14:30 IST. Sidereal (Lahiri), mean node, bundled .se1 files (DE441).</p>
+    <div id="out">Loading WebAssembly…</div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

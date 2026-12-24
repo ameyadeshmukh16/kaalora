@@ -55,12 +55,12 @@ Tooling: pnpm workspaces, TypeScript strict, Vitest, ESLint + Prettier, GitHub A
 ### R1: Daily Panchang and planets
 | Step | Work | Done when |
 |---|---|---|
-| R1.1 | `engine.moment()` full `MomentReport` | Golden fixtures pass (Mumbai, Sangamner) |
+| R1.1 | `engine.moment()` full `MomentReport`. **First resolve open decision OD-1** (in STATUS.md): should `CalculationRecord` identify the ephemeris data files (DE441 `.se1`, see `packages/engine/ephe/SOURCE.md`)? | Golden fixtures pass (Mumbai, Sangamner); OD-1 decided and logged |
 | R1.2 | Panchang spans with half-open intervals; karana fixed-karana mapping | Golden fixtures pass; Kalnirnay Jan/Apr CSVs within 2.5 min (documented ~1.2 min offset) |
 | R1.3 | Invariant tests | Ketu = Rahu + 180; tithi advances by 1 at each boundary; spans contiguous; 24 horas contiguous from sunrise to next sunrise |
 | R1.4 | Conformance test vs JPL Horizons per the contract in brief section 9 (TT, geocentric, apparent ecliptic of date; versions recorded) | Report with error distribution per body committed to `docs/accuracy/` |
 | R1.5 | Independent cross-check vs Astronomy Engine (MIT, npm `astronomy-engine`) | All bodies within 1.5 arc-minutes over 1900-2100 sample |
-| R1.6 | Web: Daily Panchang screen + Planet table from AI Studio UI, wired to the engine | Primary user reviews the daily view for Mumbai |
+| R1.6 | First close open decision OD-2 (Safari iOS check of the R0 debug build, deferred from R0.6; see `discovery/STATUS.md`). Then: Web: Daily Panchang screen + Planet table from AI Studio UI, wired to the engine | OD-2 checked and logged; primary user reviews the daily view for Mumbai |
 
 ### R2: Time intelligence
 | Step | Work | Done when |

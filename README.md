@@ -22,10 +22,24 @@ Built first for one real user: a practitioner in Mumbai who today relies on the 
 
 ## Reference scripts
 ```
-pip install -r reference/requirements.txt
-export SE_EPHE_PATH=/path/to/swisseph/ephe   # optional; Moshier is used if unset
-python3 reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
+py -3.12 -m venv reference/.venv                      # or python3.12 -m venv on macOS/Linux
+reference/.venv/Scripts/pip install -r reference/requirements.txt
+export SE_EPHE_PATH=$PWD/packages/engine/ephe        # bundled .se1 files (DE441); Moshier is used if unset
+reference/.venv/Scripts/python reference/generate_fixture.py 2026-12-18 14:30 > fixtures/golden/mumbai_2026-12-18.json
 ```
+
+## Engine
+```
+pnpm install
+pnpm test        # invariants + 9-graha conformance (Moshier and bundled .se1)
+pnpm --filter @kaalora/engine report   # accuracy reports into docs/accuracy/
+pnpm typecheck && pnpm lint
+pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a phone on the same network
+pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)
+node packages/engine/tzdb/build-tzdb.mjs   # rebuild the bundled IANA tzdb (needs Docker; --check to verify)
+```
+
+The debug build is deployed by `.github/workflows/pages.yml` to https://ameyadeshmukh16.github.io/kaalora/ on every push to `main` or a release branch. Phones need this HTTPS copy for the offline check, because browsers only run service workers on HTTPS or localhost.
 
 ## Licence
 AGPL-3.0 (required by the Swiss Ephemeris licence chosen for this project). Swiss Ephemeris © Astrodienst AG.

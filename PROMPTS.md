@@ -8,3 +8,62 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **External critique:** two ChatGPT review rounds. Round 1: 28 points triaged (26 accepted, 2 adapted). Round 2: 5 corrections (4 accepted, 1 adapted: the reviewer misread how Tithi was used in the ayanamsha test; wording clarified instead of conclusion dropped). Triage tables in `discovery/brief/history/`.
 - **Evidence over assertion:** transcribed Kalnirnay pages and ran them through Swiss Ephemeris. Sunrise predictions for the Mumbai edition were recorded before seeing the pages, then checked: 9 of 10 exact.
 - **Verification:** reconciliation scripts and data committed in `reference/` and `fixtures/kalnirnay/`.
+
+## 2026-12-20: Build plan and Phase 0 scaffolding (Claude Code)
+- **Intent:** turn the build handoff into an executable, gated plan, then set up the workspace.
+- **Steering:** chose to compile Swiss Ephemeris ourselves instead of using an npm wrapper (pinned version, full control over the exported functions); asked for a commit and push per step on a release branch.
+- **AI output:** a plan for Phase 0 and R0.1-R0.8 with concrete "done when" checks; workspace config; contract-invariant test helpers.
+- **Changed:** TypeScript pinned to 6.0.3 instead of the latest 7.x (lint peer range); `types.ts` excluded from Prettier so the contract is not reformatted; an unverified claim about Python 3.14 wheels removed from the docs.
+- **Verification:** reference fixtures regenerated with 0 differences; 4 invariant tests pass on both golden fixtures; lint, typecheck and format check clean.
+
+## 2026-12-20: R0.1 Swiss Ephemeris to WebAssembly (Claude Code)
+- **Intent:** a WASM build of a pinned Swiss Ephemeris version that we control end to end.
+- **AI output:** C shim with only the needed functions (calc UT/TT, rise/transit, houses, Delta T, ayanamsha), emcc build script, Docker wrapper that records BUILD_INFO.json and checks reproducibility.
+- **Changed:** image pinned by digest after the first build; vendored only the library files from the upstream Makefile, not the CLI tools.
+- **Verification:** byte-identical rebuild; Node smoke test returns version 2.10.03 and a Sun longitude 0.005″ from the golden fixture.
+
+## 2026-12-20: UI generated in Google AI Studio, reviewed by Claude Code
+- **Intent:** generate the four screens against the fixed contract and fixtures (prompt in `docs/handoff/AI_STUDIO_HANDOFF.md`).
+- **AI output (AI Studio):** React + Tailwind app with 4 screens, 13 components, an interactive day dial and scrubber, plus City Compare, Morning Card and four themes.
+- **Review (Claude Code):** contract and fixtures unchanged; no network or Gemini calls; all names come from the data. Found 4 principle issues (AI Studio server template and Apache header, hardcoded IST, "clean windows" derived in the UI, approximate lunar-phase icon) and 4 bugs. Full list: `docs/handoff/AI_STUDIO_REVIEW.md`.
+- **Changed:** nothing yet. The export stays outside the repo until R1.6, then gets integrated with the fixes.
+
+## 2026-12-20: R0.2 typed ephemeris adapter and conformance test (Claude Code)
+- **Intent:** prove the WASM build returns the same 9 graha positions as the reference implementation.
+- **AI output:** `swe.ts` adapter, `siderealGrahas()`, Julian-day helpers, a conformance test over both golden fixtures (Moshier always; `.se1` when present), and a vanilla-TS debug page with timings and an output hash.
+- **Changed during the step:** the adapter reports the ephemeris actually used (Swiss Ephemeris falls back silently), and a test covers that case; the debug page hash uses FNV-1a because `crypto.subtle` is missing on insecure LAN origins.
+- **Verification:** max difference 0.0015″ with `.se1` (fixture rounding), 0.745″ with Moshier; the same numbers in headless Chrome; lint, typecheck and format clean.
+
+## 2026-12-20: R0.3 ephemeris data strategy (Claude Code)
+- **Intent:** decide between Moshier only and bundled `.se1` files with evidence, not by assumption.
+- **AI output:** two reproducible reports (`packages/engine/report/`): Moshier vs `.se1` (1900-2100 plus Kalnirnay end times plus sizes), and DE431 vs DE441 `.se1` builds.
+- **Course correction:** before committing the data, the file headers showed DE441-based format-3 files. Instead of assuming DE431, both builds were measured and the golden fixtures were traced to DE441. The brief's DE431 note is logged as revised.
+- **Verification:** reports in `docs/accuracy/`; the `.se1` conformance case now runs in CI; the browser loads the bundled files (SWIEPH, 0.0015″).
+
+## 2026-12-20: R0.4 sunrise and sunset (Claude Code)
+- **Intent:** the Kalnirnay-compatible sunrise model (SUN-LIMB-NOREFR) as an engine function, checked against the printed Mumbai edition.
+- **Steering:** the user asked for the open contract question (ephemeris data identity) to be logged so it is not lost; it became OD-1 with a "revisit at R1.1" pointer in the build handoff.
+- **AI output:** `riseTrans` adapter method, the sunrise-model table, `sunEvents()`, tests (golden, 176 Kalnirnay values, model order, polar null), and sun times on the debug page.
+- **Verification:** 176/176 within 1 minute (58% exact); golden within truncation; headless Chrome matches.
+
+## 2026-12-20: R0.5 event solver (Claude Code)
+- **Intent:** a solver for when a Panchang cycle changes, checked on one tithi end and the lagna changes against golden fixtures within 1 s.
+- **AI output:** `housesEx` adapter method, the pure solver (grid, bisect to 0.1 s, ±1 s verification), tithi and lagna-sign index functions, tests (synthetic, golden, dense sampling), and two solver events on the debug page.
+- **Verification:** golden tithi ≤0.19 s and lagna ≤0.78 s on both fixtures; dense sampling agrees; headless Chrome matches Node.
+
+## 2026-12-20: R0.7 offline service worker (Claude Code)
+- **Intent:** the app computes with no network after one visit.
+- **Steering:** the user moved R0.7 before R0.6 so one phone session checks both. When the AI pointed out that phones need HTTPS for service workers, the user chose GitHub Pages over a local certificate.
+- **AI output:** vite-plugin-pwa config (precaches the shell, WASM and .se1), an offline-status line on the debug page, and a Pages deploy workflow.
+- **Verification:** headless Chrome computes the same hash with the server stopped; a fresh-profile control fails as expected. On 2026-12-24 the user checked on the phone: an airplane-mode reload on Chrome Android still gives `5bd875cd`.
+
+## 2026-12-24: R0.6 browser matrix, first round (user-run)
+- **Method:** the user opened the Pages URL and reported hash, load time and user agent per browser; the AI logged them. Only matching hashes count as a pass.
+- **Result:** Chrome desktop (Windows) and Chrome Android match `5bd875cd` (load 17.3 ms and 25.1 ms). Safari iOS and Safari desktop are not yet checked.
+- **Steering:** no Apple device was available, so the user deferred Safari to a later to-do. It was logged as OD-2 with a "revisit before R1.6" pointer in the build handoff.
+
+## 2026-12-24: R0.8 bundled tzdb (Claude Code)
+- **Intent:** local time to UT through a bundled IANA tzdb whose version can be read at runtime, without the browser's Intl data, rejecting DST gaps and overlaps.
+- **AI output:** a reproducible build (pinned tarballs, zic built from the same tzcode in the pinned image, TZif to JSON); the runtime (zone lookup, POSIX footer rules, integer calendar math, local-time resolution with gap and overlap results); tests; the debug page converting through the tzdb.
+- **Course correction:** the AI first took the IANA signing-key fingerprint from memory. It then checked the signatures, found that the release does not print the fingerprint, and recorded that limitation instead of claiming a full cross-check.
+- **Verification:** gap and overlap tests; an ICU cross-check of every zone where all 6 differing zones trace to IANA 2026c-f NEWS; `--check` rebuild is byte-identical; the debug page hash is unchanged.

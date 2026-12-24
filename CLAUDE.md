@@ -11,7 +11,7 @@ Start every session by reading `discovery/STATUS.md` and `docs/handoff/BUILD_HAN
 - Every result carries a `CalculationRecord`.
 - No LLM calls in R0-R2. No network calls needed for calculation; the app must compute offline.
 - AGPL-3.0 for the whole project; check every new dependency's licence.
-- Do not commit ephemeris data files until R0.3 decides the data strategy.
+- Ephemeris data (R0.3): only `packages/engine/ephe/sepl_18.se1` and `semo_18.se1` (DE441, see `ephe/SOURCE.md`) are committed. Adding or replacing data files is a logged decision. The same applies to the bundled tzdb (R0.8, `packages/engine/tzdb/tzdb.json`, IANA 2026f, see `tzdb/SOURCE.md`): regenerate it only with `build-tzdb.mjs`.
 
 ## Workflow
 - Follow the release order R0 -> R1 -> R2; do not start a release before the previous exit gate passes.

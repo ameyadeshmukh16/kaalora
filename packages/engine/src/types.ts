@@ -3,7 +3,7 @@
  *
  * This file is the single interface between the calculation engine and every consumer:
  * the web UI (including components generated in Google AI Studio), tests, and any later MCP server.
- * Changing it is a logged decision (docs/STATUS.md). The UI must never compute astrology itself.
+ * Changing it is a logged decision (discovery/STATUS.md). The UI must never compute astrology itself.
  *
  * Conventions:
  * - All instants are ISO 8601 strings with an explicit offset, e.g. "2026-12-18T14:30:00+05:30".

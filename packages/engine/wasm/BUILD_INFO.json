@@ -1,0 +1,21 @@
+{
+  "swissEph": {
+    "version": "2.10.03",
+    "tag": "v2.10.03",
+    "commit": "175e1fcb3108bcd5c0d146c803f51dcf23508012",
+    "licence": "AGPL-3.0"
+  },
+  "emsdkImage": "emscripten/emsdk:7.0.5",
+  "emcc": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 7.0.5 (8a4769663e53a3b44b1da03809cb079b45e032a4)",
+  "buildScript": "packages/engine/native/build.sh",
+  "outputs": {
+    "swisseph.mjs": {
+      "sha256": "bed39ce0cbcd061059b3373b20fd4fbd2eb945ff0abd7de1ff9c58a32ca867a4",
+      "bytes": 58409
+    },
+    "swisseph.wasm": {
+      "sha256": "1ab85c00a7f8e2f3cf181f7787498cc9bd055179f3886897f9244a57db90c0e1",
+      "bytes": 398751
+    }
+  }
+}

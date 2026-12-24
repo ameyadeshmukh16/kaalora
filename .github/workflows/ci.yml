@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "r*-*"]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @kaalora/web build
+
+  wasm-reproducible:
+    # Rebuilds Swiss Ephemeris WASM in the digest-pinned emsdk image and compares sha256 with BUILD_INFO.json.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node packages/engine/native/build-wasm.mjs --check
+
+  tzdb-reproducible:
+    # Downloads the pinned IANA tzcode/tzdata (SHA-256 checked), rebuilds zic and tzdb.json in the
+    # pinned image, and compares bytes with the committed tzdb.json.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node packages/engine/tzdb/build-tzdb.mjs --check
