@@ -206,20 +206,31 @@ describe("cross-check against Node's ICU tz data (independent build of the IANA 
       `[R0.8] ICU ${process.versions.tz ?? "?"} vs tzdb ${tzdb.version}: ${samples} samples, ` +
         `${diffs.size} zones differ${report.length ? `: ${report.join("; ")}` : ""}`,
     );
-    // Each zone listed here must be explained by a change in IANA releases after ICU's (see STATUS).
-    expect([...diffs.keys()].sort()).toEqual(EXPECTED_DIFF_ZONES);
+    // A zone may differ only if IANA changed it in a release newer than ICU's and not newer than
+    // ours. IANA release names ("2026b" < "2026f") sort as strings.
+    const icu = process.versions.tz;
+    // Outside 2026b..ours the change list below does not cover the gap, so only log.
+    if (!icu || icu < "2026b" || icu > tzdb.version) {
+      console.info(`[R0.8] ICU tz ${icu ?? "unknown"} outside 2026b..${tzdb.version}; differences only logged`);
+      return;
+    }
+    const expected = Object.entries(CHANGED_SINCE_2026B)
+      .filter(([, release]) => release > icu && release <= tzdb.version)
+      .map(([zone]) => zone)
+      .sort();
+    expect([...diffs.keys()].sort()).toEqual(expected);
   });
 });
 
 /**
- * Zones whose offsets changed in IANA releases newer than Node's ICU data (2026b), each checked
- * against the 2026f NEWS file. Update this list when either side's release changes.
+ * Zones whose UTC offsets changed in IANA releases after 2026b, with the release that changed them,
+ * each checked against the 2026f NEWS file. Extend this when the bundled release is updated.
  */
-const EXPECTED_DIFF_ZONES: string[] = [
-  "Africa/Casablanca", // 2026c: Morocco permanent +00 from 2026-09-20
-  "Africa/El_Aaiun", // 2026c: same change (Western Sahara follows Morocco)
-  "America/Edmonton", // 2026c: Alberta permanent -06
-  "America/Havana", // 2026f: Cuba does not fall back on 2026-11-01; stays -04 to 2027-11-07
-  "America/Inuvik", // 2026d: Northwest Territories permanent -06
-  "America/Winnipeg", // 2026e: Manitoba permanent -05
-];
+const CHANGED_SINCE_2026B: Record<string, string> = {
+  "Africa/Casablanca": "2026c", // Morocco permanent +00 from 2026-09-20
+  "Africa/El_Aaiun": "2026c", // same change (Western Sahara follows Morocco)
+  "America/Edmonton": "2026c", // Alberta permanent -06
+  "America/Inuvik": "2026d", // Northwest Territories permanent -06
+  "America/Winnipeg": "2026e", // Manitoba permanent -05
+  "America/Havana": "2026f", // Cuba does not fall back on 2026-11-01; stays -04 to 2027-11-07
+};
