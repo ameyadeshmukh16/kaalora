@@ -64,3 +64,59 @@ Appended during and after each build session: what broke, what took longer than 
 - Pre-1906 offsets have seconds (+05:21:10), which ISO offsets cannot express; give those instants in UTC.
 - An oracle's version can differ between machines: local Node had ICU tz 2026b, CI 2026e. Key each expected difference to the IANA release that caused it, and derive the expected set from the running ICU version.
 - Run the format check before every commit, not only before the big one; a one-line edit after the check cost a red CI run.
+
+## 2026-12-25 (R1.1: moment report)
+- `git pull` on a local `main` without an upstream does nothing, and the next branch then starts from the old commit. After a merge on GitHub, `git fetch` and fast-forward `main` to `origin/main`, then check `git log` before branching.
+- Generate rule tables from the reference's own tables (`reference/export_rules.py`) instead of retyping them: the Marathi labels then match the fixtures byte for byte, and a later review changes one source.
+- Pull the Panchang element formulas into one pure module (`panchang/elements.ts`). The solver, the moment report and the coming day report then cannot drift apart on a boundary rule.
+- Identify data by hashing the bytes actually loaded, not by trusting a manifest. A synchronous pure SHA-256 hashes 2.2 MB in milliseconds and also works where Web Crypto does not.
+
+## 2026-12-25 (R1.2: Panchang spans)
+- A span list needs a backward search too: the span running at sunrise started earlier, and searching back from sunrise (with the same ±1 s verification) gives its true start.
+- Filter out a change that falls exactly at the window end, or the day gets an empty extra span starting at the next sunrise.
+- The contract can require more than the current step delivers (DayReport needs horas, kalams and lagna spans before R2). Fill it from the same rule tables and check it against golden now; leave the step-specific tests and features to their steps.
+- Comparing against printed tables: report the mean offset per element, not only the worst case. A steady +1.2 min shows something systematic; random scatter would not.
+
+## 2026-12-25 (R1.3: invariant tests)
+- Two values solved separately are not byte-identical even when they describe the same instant: tithi and karana boundaries agree only to the solver's precision (33 ms here, under the 0.1 s bisection). Compare such instants within the solver tolerance, never as strings.
+- Invariant helpers need a tolerance option: engine output carries milliseconds, but the golden fixtures are truncated to the second.
+- Use a seeded generator for "random" samples, so a failure names a date and place that reproduces on every run.
+- Coverage can be cheap: one lunar month of days already contains all 30 tithis and 60 karanas; a full year only cost time.
+- When a log edit seems done, read the file back: a STATUS row went missing in an earlier session, and a heading got joined to the previous line.
+
+## 2026-12-25 (R1.4: JPL Horizons conformance)
+- Horizons rejects a long time list in one GET (HTTP 502 at 151 instants); 30 per request works. Test with a one-instant query first to tell a server problem from a request problem.
+- Read the reference's own column definition before comparing. Horizons quantity 31 is "IAU76/80 ecliptic-of-date"; Swiss Ephemeris 2.10 uses Vondrák 2011 and IAU 2000B. Same words ("apparent ecliptic of date"), different frames.
+- When every body is off by the same amount at the same instant, the cause is the frame, not the ephemeris. A frame-free check (astrometric ICRF positions) separates the two: here 0.002″ against 1.2″.
+- Fit a line before explaining: a slope of −0.28″ per century through zero at J2000 points to one known cause (the IAU 1976 precession rate) and rules out others.
+- A Swiss Ephemeris "Horizons mode" flag is not a switch to the IAU 1976 models in 2.10's default mode; check what a flag does before citing it as the explanation.
+- Check units in prose by hand: "1/3000 of an arc-minute" was wrong by a factor of 60.
+
+## 2026-12-25 (R1.5: Astronomy Engine cross-check)
+- Cross-check the pipeline, not only the library call: going through `engine.moment()` from wall time tests the tzdb, UT, Delta T, ayanamsha application and the lagna, which a raw `swe_calc` comparison cannot.
+- Turn sidereal output back to tropical with the ayanamsha the engine actually applied (tropical − sidereal Sun at the same UT); then an independent tropical library can check it without implementing Lahiri.
+- An end-to-end difference can hide a time-scale difference: the Moon was 67″ off only because the two libraries predict Delta T differently after 2025 (up to 109 s by 2099). Removing speed × ΔT difference left 3.5″. Compare on TT to test positions; compare on UT to test the time pipeline; report both.
+- Future dates have a real, unavoidable uncertainty from predicted Delta T (about 1′ for the Moon by 2100). It belongs in the product notes, not only in the test.
+
+## 2026-12-25 (R1.6: AI Studio UI integration)
+- Integrate a generated UI by keeping its components and replacing its data layer: copy screens and components, drop its own types and snapshots, and import the contract types from the engine. The type checker then lists every place that relied on the old shapes.
+- Fixed-offset time helpers hide in small utilities (`addMinutesToIstIso`). Route every wall-time conversion through one module backed by the engine's tzdb, and add a test that fails on a `+05:30` literal in `src`.
+- `Date.UTC` treats years 0-99 as 1900-1999; use the engine's civil-day arithmetic for date shifts.
+- A boundary test (allowed engine imports, no `fetch` outside the loader, no URLs, no template dependencies) keeps "UI only renders engine output" checkable, not only a rule in a document.
+- Headless Chrome on Windows will not make a window narrower than about 500 px, so `--window-size=390,...` screenshots look like horizontal overflow. Use DevTools-protocol device emulation for true phone widths before "fixing" layout.
+- Read every screen in a real render, not only the tests: the record timestamp showed "07 .066Z" because the formatter split milliseconds off with the offset.
+
+## 2026-12-25 (R1.6 revision: primary-user review)
+- The real user's review cut more than it added: the dial, Play day and City Compare looked good in a demo but answered no question he asks. Show the generated UI to the actual user before polishing it.
+- When a value moves from the UI to the engine, compute its edges with the same formula as its neighbours (clean windows reuse the kalam segment edges), so the two can be compared as exact strings, and test that together they cover the period once.
+- Write an expected rule table out by hand in the test instead of reading the engine's own table; otherwise the test only checks that the code agrees with itself.
+- A native `<select>` is the right first step for a list that will grow (all Indian cities): the phone's own picker, keyboard and screen-reader support come free.
+- A popover inside a transformed or sticky-header layout gets clipped or covered on phones. Render it as a bottom sheet in a portal on small screens, and do not autofocus a text field there: the keyboard would hide the wheels.
+- Remove a toggle when a rule answers it: a clock before sunrise is always after midnight within the Hindu day, so "Next day" no longer needs asking.
+
+## 2026-12-25 (R1.6 revision 3: Mandir gold)
+- Choose the look on a mockup the real user can open on his phone, then apply it once: two rounds of feedback on the mockup cost minutes; two rounds on the app would have touched every screen.
+- Keep colours in CSS variables behind Tailwind tokens: swapping four themes for one palette changed one file, and no component had a hard-coded colour.
+- Draw ornaments as SVG `<symbol>`s and patterns defined once and reused with `<use>`; the toran, vines and bands cost a few KB, scale cleanly, need no network, and are hidden when printing.
+- Check the longest real label in every container that holds it: "Maharashtra" fitted on Today but was cut off on Hora & Lagna, where the picker had a narrower column.
+- When a preview server suddenly serves a blank page, ask it for one asset by hand before touching the app: here `vite preview` answered 404 to requests carrying `Sec-Fetch-Dest: script` while the build itself was fine.

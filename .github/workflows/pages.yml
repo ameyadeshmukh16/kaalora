@@ -1,6 +1,6 @@
 name: Pages
 
-# Deploys the debug build of apps/web over HTTPS, which phones need for service workers
+# Deploys the apps/web build (app plus the R0 debug page) over HTTPS, which phones need for service workers
 # (R0.6 browser matrix, R0.7 offline). Repository is public, so this exposes nothing new.
 on:
   push:

@@ -1,9 +1,10 @@
 /**
- * Contract invariants (brief section 9). Written against types.ts so the same checks run on
- * golden fixtures now and on engine output from R1 onwards.
+ * Contract invariants (brief section 9). Written against types.ts so the same checks run on the
+ * golden fixtures and on engine output (R1.3). Tolerances allow the fixtures' 6-decimal rounding.
  */
 import { expect } from "vitest";
-import type { DayReport, GrahaId, MomentReport, Span } from "../../src/types.ts";
+import { RULES } from "../../src/rules/ruleSet.ts";
+import type { DayReport, GrahaId, MomentReport, Named, Span } from "../../src/types.ts";
 
 const GRAHA_ORDER: GrahaId[] = [
   "SUN",
@@ -16,6 +17,7 @@ const GRAHA_ORDER: GrahaId[] = [
   "RAHU",
   "KETU",
 ];
+const DEG_TOLERANCE = 1e-5;
 
 const ms = (iso: string): number => Date.parse(iso);
 
@@ -29,12 +31,39 @@ export function expectMomentInvariants(report: MomentReport): void {
   const ketu = report.grahas[8];
   if (!rahu || !ketu) throw new Error("missing nodes");
   expect(Math.abs(angleDiffDeg(ketu.longitude, rahu.longitude + 180))).toBeLessThan(1e-6);
+  expect(ketu.speedDegPerDay).toBe(rahu.speedDegPerDay);
   for (const g of report.grahas) {
     expect(g.longitude).toBeGreaterThanOrEqual(0);
     expect(g.longitude).toBeLessThan(360);
     expect(g.sign.index).toBe(Math.floor(g.longitude / 30) + 1);
     expect(g.nakshatra.index).toBe(Math.floor(g.longitude / (360 / 27)) + 1);
+    expect(g.pada).toBe((Math.floor(g.longitude / (360 / 108)) % 4) + 1);
+    expect(Math.abs(g.degreeInSign - (g.longitude % 30))).toBeLessThan(DEG_TOLERANCE);
+    const expectedMotion =
+      Math.abs(g.speedDegPerDay) < RULES.stationarySpeedDegPerDay
+        ? "STATIONARY"
+        : g.speedDegPerDay < 0
+          ? "RETROGRADE"
+          : "DIRECT";
+    expect(g.motion, g.graha).toBe(expectedMotion);
   }
+  // Mean node always moves backwards; Sun and Moon never do.
+  expect(rahu.motion).toBe("RETROGRADE");
+  expect(report.grahas[0]?.motion).toBe("DIRECT");
+  expect(report.grahas[1]?.motion).toBe("DIRECT");
+
+  const { lagna } = report;
+  expect(lagna.sign.index).toBe(Math.floor(lagna.longitude / 30) + 1);
+  expect(lagna.lord).toBe(RULES.rashiLord[lagna.sign.index - 1]);
+  expect(Math.abs(lagna.degreeInSign - (lagna.longitude % 30))).toBeLessThan(DEG_TOLERANCE);
+
+  const moon = report.grahas[1];
+  expect(report.nakshatra).toEqual(moon?.nakshatra);
+  expect(report.moonSign).toEqual(moon?.sign);
+  expect(report.tithi.paksha).toBe(report.tithi.index <= 15 ? "SHUKLA" : "KRISHNA");
+  // Each tithi holds two karanas: half-tithi k belongs to tithi floor(k / 2).
+  expect(Math.floor((report.karana.index - 1) / 2)).toBe(report.tithi.index - 1);
+
   const utcInstant = report.record.utcInstant;
   if (!utcInstant) throw new Error("moment record must carry utcInstant");
   expect(ms(report.hora.start)).toBeLessThanOrEqual(ms(utcInstant));
@@ -51,32 +80,137 @@ export function expectContiguous<T>(spans: Span<T>[], coverFrom: string, coverTo
   for (let i = 1; i < spans.length; i++) {
     expect(spans[i]?.start).toBe(spans[i - 1]?.end);
   }
+  for (const s of spans) expect(ms(s.end)).toBeGreaterThan(ms(s.start));
 }
 
-export function expectDayInvariants(report: DayReport): void {
-  const { sunrise, sunset, nextSunrise } = report.sun;
-  if (!sunrise || !sunset || !nextSunrise) throw new Error("polar day not expected in fixtures");
+/** Each span's index is the previous one's plus one, wrapping after `cycle`. */
+export function expectAdvancesByOne(spans: Span<Named>[], cycle: number, label: string): void {
+  for (let i = 1; i < spans.length; i++) {
+    const prev = spans[i - 1]?.value.index ?? 0;
+    expect(spans[i]?.value.index, `${label} after index ${prev}`).toBe((prev % cycle) + 1);
+  }
+}
 
-  expect(report.horas).toHaveLength(24);
-  expect(report.horas[0]?.start).toBe(sunrise);
-  expect(report.horas[11]?.end).toBe(sunset);
-  expect(report.horas[23]?.end).toBe(nextSunrise);
-  for (let i = 1; i < 24; i++) expect(report.horas[i]?.start).toBe(report.horas[i - 1]?.end);
+/** The event solver bisects to 0.1 s (src/events/solver.ts). */
+const SOLVER_PRECISION_MS = 100;
+
+export interface DayInvariantOptions {
+  /** Allowed error of derived instants: 2 ms for engine output (millisecond ISO), 1000 for fixtures truncated to the second. */
+  timeToleranceMs?: number;
+}
+
+/** Equal-length parts, within the time tolerance. */
+function expectEqualLengths(starts: string[], ends: string[], label: string, toleranceMs: number): void {
+  const lengths = starts.map((s, i) => ms(ends[i] ?? "") - ms(s));
+  const first = lengths[0] ?? 0;
+  for (const l of lengths) expect(Math.abs(l - first), label).toBeLessThanOrEqual(toleranceMs);
+}
+
+function expectCleanWindowTiling(report: DayReport, sunrise: string, sunset: string): void {
+  const kalamSegments = new Set(report.kalams.map((k) => k.segment));
+  const pieces = [
+    ...report.kalams.map((k) => ({ start: k.start, end: k.end, segments: [k.segment] })),
+    ...report.cleanWindows.map((w) => ({ start: w.start, end: w.end, segments: w.segments })),
+  ].sort((a, b) => ms(a.start) - ms(b.start));
+  expect(pieces[0]?.start).toBe(sunrise);
+  expect(pieces[pieces.length - 1]?.end).toBe(sunset);
+  for (let i = 1; i < pieces.length; i++) expect(pieces[i]?.start).toBe(pieces[i - 1]?.end);
+  expect(pieces.flatMap((p) => p.segments).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  for (const w of report.cleanWindows) {
+    expect(w.classification).toBe("TRADITIONAL_RULE");
+    expect(w.segments.length).toBeGreaterThan(0);
+    for (const s of w.segments) expect(kalamSegments.has(s), `clean segment ${s}`).toBe(false);
+    w.segments.forEach((s, i) => {
+      if (i > 0) expect(s).toBe((w.segments[i - 1] ?? 0) + 1);
+    });
+  }
+  for (let i = 1; i < report.cleanWindows.length; i++) {
+    expect(ms(report.cleanWindows[i]?.start ?? "")).toBeGreaterThan(
+      ms(report.cleanWindows[i - 1]?.end ?? ""),
+    );
+  }
+}
+
+export function expectDayInvariants(report: DayReport, options: DayInvariantOptions = {}): void {
+  const tol = options.timeToleranceMs ?? 2;
+  const { sunrise, sunset, nextSunrise } = report.sun;
+  if (!sunrise || !sunset || !nextSunrise) throw new Error("polar day not expected here");
+  expect(ms(sunrise)).toBeLessThan(ms(sunset));
+  expect(ms(sunset)).toBeLessThan(ms(nextSunrise));
+
+  const h = report.horas;
+  expect(h).toHaveLength(24);
+  expect(h[0]?.start).toBe(sunrise);
+  expect(h[11]?.end).toBe(sunset);
+  expect(h[12]?.start).toBe(sunset);
+  expect(h[23]?.end).toBe(nextSunrise);
+  for (let i = 1; i < 24; i++) expect(h[i]?.start).toBe(h[i - 1]?.end);
+  expectEqualLengths(
+    h.slice(0, 12).map((x) => x.start),
+    h.slice(0, 12).map((x) => x.end),
+    "day horas",
+    tol,
+  );
+  expectEqualLengths(
+    h.slice(12).map((x) => x.start),
+    h.slice(12).map((x) => x.end),
+    "night horas",
+    tol,
+  );
+  // First lord = weekday lord; then the Chaldean sequence without a break, across sunset too.
+  expect(h[0]?.lord).toBe(RULES.varaLord[report.panchang.vara.index - 1]);
+  for (let i = 1; i < 24; i++) {
+    const prev = RULES.horaSequence.indexOf(h[i - 1]?.lord ?? "SUN");
+    expect(h[i]?.lord).toBe(RULES.horaSequence[(prev + 1) % 7]);
+  }
+  h.forEach((x, i) => expect(x.period).toBe(i < 12 ? "DAY" : "NIGHT"));
+
+  const daytimeMs = ms(sunset) - ms(sunrise);
+  for (const k of report.kalams) {
+    expect(Math.abs(ms(k.end) - ms(k.start) - daytimeMs / 8), k.kind).toBeLessThanOrEqual(tol);
+    expect(
+      Math.abs(ms(k.start) - ms(sunrise) - ((k.segment - 1) * daytimeMs) / 8),
+      k.kind,
+    ).toBeLessThanOrEqual(tol);
+  }
+  expect(report.kalams.map((k) => k.kind)).toEqual(["RAHU_KALAM", "YAMAGANDA", "GULIKA_KALAM"]);
+  // Clean windows (contract v0.3; the golden fixtures predate them): with the kalams they tile
+  // sunrise to sunset exactly, without overlap, and never touch a kalam segment.
+  if ("cleanWindows" in report) expectCleanWindowTiling(report, sunrise, sunset);
 
   const p = report.panchang;
   for (const spans of [p.tithi, p.nakshatra, p.yoga, p.karana, p.moonSign]) {
     expectContiguous(spans, sunrise, nextSunrise);
   }
-  for (let i = 1; i < p.tithi.length; i++) {
-    const prev = p.tithi[i - 1]?.value.index ?? 0;
-    expect(p.tithi[i]?.value.index).toBe((prev % 30) + 1);
+  expectAdvancesByOne(p.tithi, 30, "tithi");
+  expectAdvancesByOne(p.nakshatra, 27, "nakshatra");
+  expectAdvancesByOne(p.yoga, 27, "yoga");
+  expectAdvancesByOne(p.karana, 60, "karana");
+  expectAdvancesByOne(p.moonSign, 12, "moonSign");
+  for (const t of p.tithi) expect(t.value.paksha).toBe(t.value.index <= 15 ? "SHUKLA" : "KRISHNA");
+  // Every tithi boundary is also a karana boundary. The two are solved separately, each to
+  // SOLVER_PRECISION_MS, so the same instant may differ by that much.
+  const karanaStartsMs = p.karana.map((k) => ms(k.start));
+  for (const t of p.tithi.slice(1)) {
+    const gapMs = Math.min(...karanaStartsMs.map((k) => Math.abs(k - ms(t.start))));
+    expect(gapMs, `karana boundary at ${t.start}`).toBeLessThanOrEqual(Math.max(tol, SOLVER_PRECISION_MS));
   }
 
+  expectContiguous(
+    report.lagnaSpans.map((s) => ({
+      value: s.sign,
+      start: s.start,
+      end: s.end,
+      classification: s.classification,
+    })),
+    sunrise,
+    nextSunrise,
+  );
   for (let i = 1; i < report.lagnaSpans.length; i++) {
     const prev = report.lagnaSpans[i - 1];
     const cur = report.lagnaSpans[i];
     if (!prev || !cur) throw new Error("gap");
-    expect(cur.start).toBe(prev.end);
     expect(cur.sign.index).toBe((prev.sign.index % 12) + 1);
   }
+  for (const s of report.lagnaSpans) expect(s.lord).toBe(RULES.rashiLord[s.sign.index - 1]);
 }

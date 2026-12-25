@@ -16,7 +16,7 @@ import type { Place } from "@kaalora/engine/types";
 import wasmUrl from "@kaalora/engine/wasm/swisseph.wasm?url";
 import semoUrl from "@kaalora/engine/ephe/semo_18.se1?url";
 import seplUrl from "@kaalora/engine/ephe/sepl_18.se1?url";
-import golden from "../../../fixtures/golden/mumbai_2026-12-18.json";
+import golden from "../../../../fixtures/golden/mumbai_2026-12-18.json";
 
 /** Fetches the bundled .se1 files; returns {} (Moshier fallback) if any is unavailable. */
 async function fetchEphemerisFiles(): Promise<Record<string, Uint8Array>> {

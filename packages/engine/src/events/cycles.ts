@@ -1,14 +1,16 @@
 /**
  * Cycle index functions for the solver (R0.5). Each returns a 0-based index at a UT Julian day.
- * Definitions follow brief section 6 and reference/generate_fixture.py:
+ * Definitions follow brief section 6 and reference/generate_fixture.py (see panchang/elements.ts):
  * - tithi: sidereal Moon - Sun elongation / 12°, 0..29 (0 = Shukla Pratipada)
- * - lagna sign: sidereal ascendant (`swe_houses_ex`, whole-sign) / 30°, 0..11 (0 = Mesha)
+ * - lagna sign: sidereal ascendant (`swe_houses_ex`) / 30°, 0..11 (0 = Mesha)
  */
-import { HOUSE_SYSTEM, SE_BODY, SEFLG, SID_MODE } from "../ephemeris/constants.ts";
-import { normalizeDeg } from "../ephemeris/grahas.ts";
+import { type Ephemeris, siderealAscendantDeg, siderealSunMoon } from "../ephemeris/sidereal.ts";
 import type { SwissEph } from "../ephemeris/swe.ts";
+import { karanaIndex, nakshatraIndex, signIndex, tithiIndex, yogaIndex } from "../panchang/elements.ts";
 import type { AyanamshaId, Place } from "../types.ts";
 import type { IndexFn } from "./solver.ts";
+
+export type { Ephemeris } from "../ephemeris/sidereal.ts";
 
 /**
  * Grid steps for the solver, in minutes. Each is far below the cycle's shortest span:
@@ -18,16 +20,32 @@ import type { IndexFn } from "./solver.ts";
 export const CYCLE_STEP_MINUTES = {
   tithi: 10,
   lagnaSign: 5,
+  /** Shortest spans: karana ~9.5 h, tithi ~19 h, nakshatra and yoga ~20 h, Moon sign ~2 days. */
+  element: 10,
 } as const;
 
-export type Ephemeris = "SWIEPH" | "MOSHIER";
+/** Panchang elements that run as spans over the day (Moon-driven). */
+export type PanchangElement = "tithi" | "karana" | "nakshatra" | "yoga" | "moonSign";
 
-const ephemerisFlag = (ephemeris: Ephemeris): number =>
-  ephemeris === "SWIEPH" ? SEFLG.SWIEPH : SEFLG.MOSEPH;
+const ELEMENT_INDEX: Record<PanchangElement, (sunDeg: number, moonDeg: number) => number> = {
+  tithi: tithiIndex,
+  karana: karanaIndex,
+  nakshatra: (_sun, moon) => nakshatraIndex(moon),
+  yoga: yogaIndex,
+  moonSign: (_sun, moon) => signIndex(moon),
+};
 
-/** Index of the `stepDeg` segment that `deg` (any real) falls in; `% count` guards a rounded 360. */
-function stepIndex(deg: number, stepDeg: number, count: number): number {
-  return Math.floor(normalizeDeg(deg) / stepDeg) % count;
+export function elementIndexFn(
+  swe: SwissEph,
+  element: PanchangElement,
+  ayanamsha: AyanamshaId,
+  ephemeris: Ephemeris = "SWIEPH",
+): IndexFn {
+  const index = ELEMENT_INDEX[element];
+  return (jdUt) => {
+    const { sunDeg, moonDeg } = siderealSunMoon(swe, jdUt, ayanamsha, ephemeris);
+    return index(sunDeg, moonDeg);
+  };
 }
 
 export function tithiIndexFn(
@@ -35,25 +53,12 @@ export function tithiIndexFn(
   ayanamsha: AyanamshaId,
   ephemeris: Ephemeris = "SWIEPH",
 ): IndexFn {
-  const flags = ephemerisFlag(ephemeris) | SEFLG.SIDEREAL;
   return (jdUt) => {
-    swe.setSiderealMode(SID_MODE[ayanamsha]);
-    const sunDeg = swe.calcUt(jdUt, SE_BODY.SUN, flags).lonDeg;
-    const moonDeg = swe.calcUt(jdUt, SE_BODY.MOON, flags).lonDeg;
-    return stepIndex(moonDeg - sunDeg, 12, 30);
+    const { sunDeg, moonDeg } = siderealSunMoon(swe, jdUt, ayanamsha, ephemeris);
+    return tithiIndex(sunDeg, moonDeg);
   };
 }
 
 export function lagnaSignIndexFn(swe: SwissEph, place: Place, ayanamsha: AyanamshaId): IndexFn {
-  return (jdUt) => {
-    swe.setSiderealMode(SID_MODE[ayanamsha]);
-    const { ascendantDeg } = swe.housesEx(
-      jdUt,
-      SEFLG.SIDEREAL,
-      place.latitude,
-      place.longitude,
-      HOUSE_SYSTEM.WHOLE_SIGN,
-    );
-    return stepIndex(ascendantDeg, 30, 12);
-  };
+  return (jdUt) => signIndex(siderealAscendantDeg(swe, jdUt, place, ayanamsha));
 }

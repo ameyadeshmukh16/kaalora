@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic tokens driven by data-theme CSS variables below */
+  --color-paper: var(--k-paper);
+  --color-paper-soft: var(--k-paper-soft);
+  --color-paper-card: var(--k-paper-card);
+  --color-rule: var(--k-rule);
+  --color-rule-strong: var(--k-rule-strong);
+
+  --color-ink: var(--k-ink);
+  --color-ink-muted: var(--k-ink-muted);
+  --color-ink-faint: var(--k-ink-faint);
+
+  --color-saffron: var(--k-accent);
+  --color-saffron-deep: var(--k-accent-deep);
+  --color-saffron-soft: var(--k-accent-soft);
+  --color-saffron-border: var(--k-accent-border);
+  --color-accent-contrast: var(--k-accent-contrast);
+
+  --color-pop: var(--k-pop);
+  --color-pop-ink: var(--k-pop-ink);
+  --color-gold: var(--k-gold);
+
+  --color-calc: var(--k-calc);
+  --color-calc-soft: var(--k-calc-soft);
+  --color-calc-border: var(--k-calc-border);
+
+  --color-trad: var(--k-trad);
+  --color-trad-soft: var(--k-trad-soft);
+  --color-trad-border: var(--k-trad-border);
+
+  --color-clear: var(--k-clear);
+  --color-clear-soft: var(--k-clear-soft);
+
+  /* Typography (bundled locally via @fontsource) */
+  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Tiro Devanagari Marathi", "Mukta", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/*
+ * Mandir gold (chosen by the primary user, 2026-12-25): ivory paper, temple gold, kumkum red,
+ * leaf green. One palette; the ornaments (components/Ornaments.tsx) use the same colours.
+ * Text colours on paper and paper-card meet WCAG AA (4.5:1).
+ */
+:root {
+  --k-paper: #fbf5e6;
+  --k-paper-soft: #f3e3c2;
+  --k-paper-card: #fffdf6;
+  --k-rule: #e2cc93;
+  --k-rule-strong: #c9971c;
+
+  --k-ink: #2a1a10;
+  --k-ink-muted: #5c4630;
+  --k-ink-faint: #6e5843;
+
+  --k-accent: #a3161a;
+  --k-accent-deep: #8e1216;
+  --k-accent-soft: #f6dcd6;
+  --k-accent-border: #a3161a;
+  --k-accent-contrast: #fff6e0;
+
+  --k-pop: #f2c14e;
+  --k-pop-ink: #3a1a00;
+  --k-gold: #c9971c;
+
+  --k-calc: #2f6b3a;
+  --k-calc-soft: #e3eedd;
+  --k-calc-border: #2f6b3a;
+
+  --k-trad: #7a5600;
+  --k-trad-soft: #f3e3c2;
+  --k-trad-border: #c9971c;
+
+  --k-clear: #2f6b3a;
+  --k-clear-soft: #e3eedd;
+
+  --k-sky-dawn: #e8a317;
+  --k-sky-noon: #f2c14e;
+  --k-sky-dusk: #a3161a;
+  --k-sky-night: #3a2410;
+  --k-shadow: rgba(42, 26, 16, 0.12);
+}
+
+@layer base {
+  html {
+    font-size: 18px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.45;
+    transition:
+      background-color 260ms ease,
+      color 260ms ease;
+  }
+
+  /* Tiro Devanagari Marathi has one weight: never fake a bold. */
+  .font-display {
+    font-synthesis-weight: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Freeflow translucent washes (no thick outlines or offset shadows) */
+.flow-surface {
+  background-color: color-mix(in srgb, var(--k-paper-card) 68%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.flow-sheet {
+  background-color: var(--k-paper-card);
+  box-shadow: 0 24px 64px -16px color-mix(in srgb, var(--k-ink) 28%, transparent);
+}
+
+.flow-tint {
+  background-color: color-mix(in srgb, var(--k-paper-soft) 60%, transparent);
+}
+
+.flow-btn {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.flow-btn:active {
+  transform: scale(0.97);
+}
+
+/* Vibrant horizon day gradient used purely behind graphical scrubber track (no text overlay) */
+.sky-track-day {
+  background: linear-gradient(90deg, var(--k-sky-dawn) 0%, var(--k-sky-noon) 48%, var(--k-sky-dusk) 100%);
+}
+
+/* Compositor-only crisp animations */
+@keyframes k-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes k-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes k-pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(1.52);
+  }
+}
+
+.animate-k-enter {
+  animation: k-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-k-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-spin-slow 24s linear infinite;
+}
+
+.animate-k-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-pulse-ring 2.4s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+/* Print stylesheet for Morning Summary Poster Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #kaalora-morning-card,
+  #kaalora-morning-card * {
+    visibility: visible;
+  }
+  #kaalora-morning-card {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+}
+
+/* Scroll wheels (time picker): scroll without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

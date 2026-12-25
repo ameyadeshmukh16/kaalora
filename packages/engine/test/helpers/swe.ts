@@ -20,6 +20,11 @@ export function loadMoshier(): Promise<SwissEph> {
 }
 
 export function loadWithSe1(dir: string = defaultEpheDir): Promise<SwissEph> {
-  const ephemerisFiles = Object.fromEntries(SE1_FILES.map((f) => [f, readFileSync(`${dir}/${f}`)]));
-  return SwissEph.load({ wasmBinary: readFileSync(wasmPath), ephemerisFiles });
+  return SwissEph.load({ wasmBinary: wasmBytes(), ephemerisFiles: se1Bytes(dir) });
+}
+
+export const wasmBytes = (): Uint8Array => readFileSync(wasmPath);
+
+export function se1Bytes(dir: string = defaultEpheDir): Record<string, Uint8Array> {
+  return Object.fromEntries(SE1_FILES.map((f) => [f, readFileSync(`${dir}/${f}`)]));
 }

@@ -67,3 +67,51 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** a reproducible build (pinned tarballs, zic built from the same tzcode in the pinned image, TZif to JSON); the runtime (zone lookup, POSIX footer rules, integer calendar math, local-time resolution with gap and overlap results); tests; the debug page converting through the tzdb.
 - **Course correction:** the AI first took the IANA signing-key fingerprint from memory. It then checked the signatures, found that the release does not print the fingerprint, and recorded that limitation instead of claiming a full cross-check.
 - **Verification:** gap and overlap tests; an ICU cross-check of every zone where all 6 differing zones trace to IANA 2026c-f NEWS; `--check` rebuild is byte-identical; the debug page hash is unchanged.
+
+## 2026-12-25: R1.1 engine.moment() and OD-1 (Claude Code)
+- **Steering:** the user approved OD-1 ("yes"). The AI chose the structured form (name, SHA-256, source per file) and made the engine hash the loaded bytes.
+- **AI output:** contract v0.2; a rule-set JSON exported from `reference/names.py`; shared Panchang element functions; Hindu day and hora; the `Engine` class with `moment()`; tests covering golden fields, file identity and edge cases.
+- **Course correction:** the AI first branched from a stale local `main` (no upstream), noticed it from the log output, and recreated the branch from `origin/main` before writing anything.
+- **Verification:** both golden moment reports match on every field, and the differences that remain are explained (tzdb version, new fields). 66 tests pass.
+
+## 2026-12-25: R1.2 engine.day() and Panchang spans (Claude Code)
+- **AI output:** a backward solver search, a span builder, element index functions, `engine.day()` (spans, vara, sun sign, horas, kalams, lagna spans) and tests: golden, span structure over 30 days, karana mapping, and 100 Kalnirnay end times.
+- **Decision noted for the user:** horas, kalams and lagna spans are filled now because the contract's DayReport requires them; R2.1-R2.3 keep their own tests.
+- **Verification:** golden span times within 0.66 s. Kalnirnay is within 2.5 min, with a +1.05 to +1.30 min mean offset logged as UNRESOLVED (`docs/accuracy/R1.2_kalnirnay_end_times.md`), not tuned.
+
+## 2026-12-25: R1.3 invariant tests (Claude Code)
+- **AI output:** stricter contract invariants (Ketu/Rahu, pada and sign consistency, motion, element advance by one, contiguous spans, hora sequence and lengths, kalam placement, tithi/karana alignment) and a test running them over 1,000 moments and about 320 days at seven places, 1900-2099, including DST-change days and a polar place.
+- **Course correction:** the first run failed the tithi/karana alignment check. The AI measured the gap (at most 33 ms) before changing the check, so it was confirmed as solver precision rather than loosened to hide a bug.
+- **Verification:** 82 tests pass; format, lint and typecheck clean. No engine bug found.
+
+## 2026-12-25: R1.4 JPL Horizons conformance (Claude Code)
+- **AI output:** a one-time Horizons fetch script (TT, geocentric, quantities 1 and 31, 7 bodies, 151 seeded instants 1800-2400), an offline test, and a report with the error distribution per body and century.
+- **Finding:** the contract quantity differed by up to 1.185″ (2399), above the brief's expectation. The AI did not tune anything. It noticed the difference was identical for all bodies, read Horizons' own definition (IAU76/80), fitted a line (−0.279″/century), and added a frame-free ICRF check, which agrees within 0.002″. Status: explained (precession model), defaults kept.
+- **Course corrections:** chunked the Horizons requests after an HTTP 502; a first idea (`SEFLG_JPLHOR_APPROX`) changed nothing and was dropped as an explanation; a unit slip in the report text was fixed before committing.
+- **Verification:** 87 tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R1.5 Astronomy Engine cross-check (Claude Code)
+- **AI output:** `astronomy-engine` as a pinned, MIT, test-only dependency; a raw comparison on TT (7 bodies x 2,000 instants) and a full-pipeline comparison through `engine.moment()` (400 wall times, 7 places, grahas and lagna); a report.
+- **Design choice:** the AI turned the engine's sidereal output back to tropical with the ayanamsha the engine applied, so an independent tropical library checks the whole pipeline; the lagna is checked with the textbook ascendant formula from Astronomy Engine's sidereal time.
+- **Finding:** all within 1.5′ (max 67″). The AI traced the Moon's 67″ to predicted Delta T (up to 109 s apart by 2099) and showed it drops to 3.5″ when that is removed, instead of only citing the reference's 1′ accuracy.
+- **Verification:** 90 tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R1.6 AI Studio UI integration (Claude Code)
+- **Prompt (user):** "Proceed with R1.6 and keep OD-2 open, we will tackle it at the very end as currently I dont have access to either of Safari or an apple device."
+- **AI output:** the AI Studio screens and components moved into `apps/web` (React 19, Tailwind 4), wired to the engine in the browser (WASM plus bundled `.se1` and tzdb), with the R0 debug page kept at `debug.html` for the deferred Safari check. A tzdb-backed time module, a sunrise-based Hindu-day model, a rewritten record sheet (ephemeris files, unrounded values) and City Compare, plus 17 web tests including a boundary test.
+- **Review items:** all four must-fix and all four bugs from `docs/handoff/AI_STUDIO_REVIEW.md` fixed; clean windows dropped pending the primary user; visual direction left to his review.
+- **Course corrections:** what looked like a mobile overflow was a headless-Chrome minimum window width; the AI re-checked with device emulation (no overflow) instead of changing the layout. A record-timestamp formatting bug was found by looking at the rendered sheet.
+- **Verification:** 90 engine and 17 web tests pass; format, lint (with react-hooks rules) and typecheck clean; production build precaches 51 files (4.0 MB).
+
+## 2026-12-25: R1.6 revision after the primary user's review (Claude Code)
+- **Input:** the primary user's review of the Mumbai daily view (clean windows back; dial, Play day and City Compare not useful; Morning Card not up front; dropdown for places; Indian colour scheme with traditional frames; other systems later).
+- **AI output:** contract v0.3 (`DayReport.cleanWindows`, computed in the engine with tests for all weekdays and a tiling invariant); a simpler Today screen; a place dropdown on all screens; Morning Card as a header share icon.
+- **Advice given:** keep the code here rather than regenerate in AI Studio (a new export would bring back the fixed issues); use mockups for the visual choice.
+- **Verification:** 97 engine and 17 web tests pass; format, lint, typecheck clean; screens checked at desktop and phone width.
+- **Second review (same day):** the AI added a time picker (typed time with tested parsing, including Devanagari digits, plus scroll wheels), a State then City picker, and kalams in time order, and checked them at phone and desktop width. That check found and fixed a clipped popover on phones and a cut-off state name.
+
+## 2026-12-25: R1.6 revision 3, Mandir gold across the app (Claude Code)
+- **Prompt (user):** "Father approved A2, apply Mandir Gold across the app."
+- **AI output:** one Mandir gold palette (deep red, gold, leaf green, cream) in place of the four themes and the theme switcher; inline SVG ornaments (toran, side vines, temple arch with kalash and peacocks, lotus divider, lotus and kalash band, kairi and diya motifs); a red bottom bar on phones; Tiro Devanagari Marathi for headings in place of Lora; the same frame on every screen and the Morning Card.
+- **Course corrections:** a cut-off state name on one screen was found in screenshots and fixed; blank screenshots were traced to the preview server, not the app.
+- **Verification:** 97 engine and 38 web tests pass; format, lint and typecheck clean; every screen checked at phone and desktop width.

@@ -4,6 +4,7 @@ import { expectDayInvariants, expectMomentInvariants } from "./helpers/invariant
 
 describe.each(goldenNames)("golden fixture %s satisfies contract invariants", (name) => {
   const golden = loadGolden(name);
-  it("dayReport", () => expectDayInvariants(golden.dayReport));
+  // Fixture instants are truncated to the second.
+  it("dayReport", () => expectDayInvariants(golden.dayReport, { timeToleranceMs: 1000 }));
   it("momentReport", () => expectMomentInvariants(golden.momentReport));
 });
