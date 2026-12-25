@@ -89,3 +89,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Finding:** the contract quantity differed by up to 1.185″ (2399), above the brief's expectation. The AI did not tune anything. It noticed the difference was identical for all bodies, read Horizons' own definition (IAU76/80), fitted a line (−0.279″/century), and added a frame-free ICRF check, which agrees within 0.002″. Status: explained (precession model), defaults kept.
 - **Course corrections:** chunked the Horizons requests after an HTTP 502; a first idea (`SEFLG_JPLHOR_APPROX`) changed nothing and was dropped as an explanation; a unit slip in the report text was fixed before committing.
 - **Verification:** 87 tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R1.5 Astronomy Engine cross-check (Claude Code)
+- **AI output:** `astronomy-engine` as a pinned, MIT, test-only dependency; a raw comparison on TT (7 bodies x 2,000 instants) and a full-pipeline comparison through `engine.moment()` (400 wall times, 7 places, grahas and lagna); a report.
+- **Design choice:** the AI turned the engine's sidereal output back to tropical with the ayanamsha the engine applied, so an independent tropical library checks the whole pipeline; the lagna is checked with the textbook ascendant formula from Astronomy Engine's sidereal time.
+- **Finding:** all within 1.5′ (max 67″). The AI traced the Moon's 67″ to predicted Delta T (up to 109 s apart by 2099) and showed it drops to 3.5″ when that is removed, instead of only citing the reference's 1′ accuracy.
+- **Verification:** 90 tests pass; format, lint and typecheck clean.

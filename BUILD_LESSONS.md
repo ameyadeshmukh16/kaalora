@@ -91,3 +91,9 @@ Appended during and after each build session: what broke, what took longer than 
 - Fit a line before explaining: a slope of −0.28″ per century through zero at J2000 points to one known cause (the IAU 1976 precession rate) and rules out others.
 - A Swiss Ephemeris "Horizons mode" flag is not a switch to the IAU 1976 models in 2.10's default mode; check what a flag does before citing it as the explanation.
 - Check units in prose by hand: "1/3000 of an arc-minute" was wrong by a factor of 60.
+
+## 2026-12-25 (R1.5: Astronomy Engine cross-check)
+- Cross-check the pipeline, not only the library call: going through `engine.moment()` from wall time tests the tzdb, UT, Delta T, ayanamsha application and the lagna, which a raw `swe_calc` comparison cannot.
+- Turn sidereal output back to tropical with the ayanamsha the engine actually applied (tropical − sidereal Sun at the same UT); then an independent tropical library can check it without implementing Lahiri.
+- An end-to-end difference can hide a time-scale difference: the Moon was 67″ off only because the two libraries predict Delta T differently after 2025 (up to 109 s by 2099). Removing speed × ΔT difference left 3.5″. Compare on TT to test positions; compare on UT to test the time pipeline; report both.
+- Future dates have a real, unavoidable uncertainty from predicted Delta T (about 1′ for the Moon by 2100). It belongs in the product notes, not only in the test.

@@ -24,5 +24,8 @@
     "test": "vitest run",
     "build:wasm": "node native/build-wasm.mjs",
     "report": "vitest run --config vitest.report.config.ts"
+  },
+  "devDependencies": {
+    "astronomy-engine": "2.1.19"
   }
 }

@@ -7,35 +7,12 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { Engine } from "../src/engine.ts";
 import { NoSunriseError } from "../src/panchang/hinduDay.ts";
-import { civilFromDays, daysFromCivil } from "../src/time/civil.ts";
+import { daysFromCivil } from "../src/time/civil.ts";
 import { LocalTimeError } from "../src/time/local.ts";
 import type { Place } from "../src/types.ts";
 import { expectDayInvariants, expectMomentInvariants } from "./helpers/invariants.ts";
+import { dateOf, FIRST_DAY, LAST_DAY, PLACES, randomMoments, seeded } from "./helpers/sample.ts";
 import { se1Bytes, wasmBytes } from "./helpers/swe.ts";
-
-const PLACES: Place[] = [
-  { name: "Mumbai", latitude: 18.975, longitude: 72.826, timeZone: "Asia/Kolkata", source: "gazetteer" },
-  { name: "Delhi", latitude: 28.6139, longitude: 77.209, timeZone: "Asia/Kolkata", source: "manual" },
-  { name: "Chennai", latitude: 13.0827, longitude: 80.2707, timeZone: "Asia/Kolkata", source: "manual" },
-  { name: "Kathmandu", latitude: 27.7172, longitude: 85.324, timeZone: "Asia/Kathmandu", source: "manual" },
-  { name: "London", latitude: 51.5074, longitude: -0.1278, timeZone: "Europe/London", source: "manual" },
-  { name: "New York", latitude: 40.7128, longitude: -74.006, timeZone: "America/New_York", source: "manual" },
-  { name: "Sydney", latitude: -33.8688, longitude: 151.2093, timeZone: "Australia/Sydney", source: "manual" },
-];
-
-/** Park-Miller generator: the same sample on every run. */
-function seeded(seed: number): () => number {
-  let s = seed;
-  return () => (s = (s * 48271) % 2147483647) / 2147483647;
-}
-
-const pad = (n: number): string => String(n).padStart(2, "0");
-const dateOf = (days: number): string => {
-  const { year, month, day } = civilFromDays(days);
-  return `${year}-${pad(month)}-${pad(day)}`;
-};
-const FIRST_DAY = daysFromCivil(1900, 1, 1);
-const LAST_DAY = daysFromCivil(2099, 12, 31);
 
 let engine: Engine;
 beforeAll(async () => {
@@ -45,14 +22,8 @@ beforeAll(async () => {
 
 describe("moment invariants", () => {
   it("1,000 random moments, 1900-2099, seven places", { timeout: 60_000 }, () => {
-    const rand = seeded(20261225);
     let checked = 0;
-    for (let i = 0; i < 1000; i++) {
-      const place = PLACES[Math.floor(rand() * PLACES.length)] ?? PLACES[0];
-      const days = FIRST_DAY + Math.floor(rand() * (LAST_DAY - FIRST_DAY));
-      const minuteOfDay = Math.floor(rand() * 1440);
-      const localDateTime = `${dateOf(days)}T${pad(Math.floor(minuteOfDay / 60))}:${pad(minuteOfDay % 60)}`;
-      if (!place) throw new Error("no place");
+    for (const { place, localDateTime } of randomMoments(20261225, 1000)) {
       try {
         expectMomentInvariants(engine.moment({ localDateTime, place }));
         checked++;

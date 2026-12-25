@@ -17,6 +17,7 @@ KAALORA is AGPL-3.0. Every dependency must have a licence compatible with that. 
 | GitHub Actions: configure-pages, upload-pages-artifact, deploy-pages | v6, v5, v5 | MIT | HTTPS debug deployment for phone checks |
 | typescript | 6.0.3 | Apache-2.0 | Type checking. Pinned below 6.1 because typescript-eslint 8.76 supports `<6.1.0` |
 | vitest | 5.1.2 | MIT | Tests |
+| astronomy-engine (`packages/engine` devDependency, no dependencies of its own) | 2.1.19 | MIT | Independent cross-check of the engine (R1.5); tests and reports only, never imported by `src/` |
 | eslint, @eslint/js | 10.17.0, 10.0.1 | MIT | Lint |
 | typescript-eslint | 8.76.0 | MIT | Lint rules for TS |
 | prettier | 3.10.3 | MIT | Formatting |
