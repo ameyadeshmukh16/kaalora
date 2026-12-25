@@ -115,3 +115,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** one Mandir gold palette (deep red, gold, leaf green, cream) in place of the four themes and the theme switcher; inline SVG ornaments (toran, side vines, temple arch with kalash and peacocks, lotus divider, lotus and kalash band, kairi and diya motifs); a red bottom bar on phones; Tiro Devanagari Marathi for headings in place of Lora; the same frame on every screen and the Morning Card.
 - **Course corrections:** a cut-off state name on one screen was found in screenshots and fixed; blank screenshots were traced to the preview server, not the app.
 - **Verification:** 97 engine and 38 web tests pass; format, lint and typecheck clean; every screen checked at phone and desktop width.
+
+## 2026-12-25: R2.1 Hora table (Claude Code)
+- **Prompt (user):** "I merged it, go ahead with R2.1"
+- **AI output:** `packages/engine/test/hora.test.ts` (03:00 belongs to the previous date's table; hand-written first day and night lords per weekday; hora edges at sunrise, sunset and next sunrise; ±2 s around sunrise) at four places including two DST changes.
+- **Course correction:** the exact-equality check between one day's last hora and the next day's first failed by 1 ms. The AI traced it to two separate sunrise searches and fixed the engine so a day's next sunrise is the next date's own sunrise, rather than loosening the test.
+- **Verification:** 113 engine and 38 web tests pass; format, lint and typecheck clean.

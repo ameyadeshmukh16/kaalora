@@ -120,3 +120,8 @@ Appended during and after each build session: what broke, what took longer than 
 - Draw ornaments as SVG `<symbol>`s and patterns defined once and reused with `<use>`; the toran, vines and bands cost a few KB, scale cleanly, need no network, and are hidden when printing.
 - Check the longest real label in every container that holds it: "Maharashtra" fitted on Today but was cut off on Hora & Lagna, where the picker had a narrower column.
 - When a preview server suddenly serves a blank page, ask it for one asset by hand before touching the app: here `vite preview` answered 404 to requests carrying `Sec-Fetch-Dest: script` while the build itself was fine.
+
+## 2026-12-25 (R2.1: Hora table)
+- A step that looks done (the horas were already computed for R1.2) still needs its own "done when" test: writing it found a real boundary bug.
+- Two root searches for the same event from different start points agree only to the solver's tolerance (here ~1 ms). When one value ends a period and the other starts the next, compute it once, the same way, so the boundary is one number; then test adjacent periods with exact equality, not a tolerance.
+- Test the edge from both sides at a small offset (±2 s around sunrise) and against the neighbouring day's table, not only against the day that contains the moment.

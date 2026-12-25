@@ -57,14 +57,38 @@ export function sunEvents(
   model: SunriseModel,
   ephemeris: "SWIEPH" | "MOSHIER" = "SWIEPH",
 ): SunEventsJd {
-  const def = SUNRISE_MODELS[model];
-  const epheFlags = ephemeris === "SWIEPH" ? SEFLG.SWIEPH : SEFLG.MOSEPH;
-  const geo = { lonDeg: place.longitude, latDeg: place.latitude, altM: place.elevationM ?? 0 };
   const find = (fromJd: number, event: number): number | null =>
-    swe.riseTrans(fromJd, SE_BODY.SUN, epheFlags, event | def.bits, geo, def.atmosphere);
-
+    findSunEvent(swe, fromJd, place, model, ephemeris, event);
   const sunriseJdUt = find(searchFromJdUt, SE_RISE_TRANS.CALC_RISE);
   const sunsetJdUt = find(sunriseJdUt ?? searchFromJdUt, SE_RISE_TRANS.CALC_SET);
   const nextSunriseJdUt = find(sunsetJdUt ?? sunriseJdUt ?? searchFromJdUt, SE_RISE_TRANS.CALC_RISE);
   return { sunriseJdUt, sunsetJdUt, nextSunriseJdUt };
+}
+
+/**
+ * First sunrise after `searchFromJdUt`, or null (polar). The Hindu day uses this from local midnight
+ * for both its own sunrise and the next date's, so consecutive days share one exact boundary.
+ */
+export function sunriseAfter(
+  swe: SwissEph,
+  searchFromJdUt: number,
+  place: Place,
+  model: SunriseModel,
+  ephemeris: "SWIEPH" | "MOSHIER" = "SWIEPH",
+): number | null {
+  return findSunEvent(swe, searchFromJdUt, place, model, ephemeris, SE_RISE_TRANS.CALC_RISE);
+}
+
+function findSunEvent(
+  swe: SwissEph,
+  fromJdUt: number,
+  place: Place,
+  model: SunriseModel,
+  ephemeris: "SWIEPH" | "MOSHIER",
+  event: number,
+): number | null {
+  const def = SUNRISE_MODELS[model];
+  const epheFlags = ephemeris === "SWIEPH" ? SEFLG.SWIEPH : SEFLG.MOSEPH;
+  const geo = { lonDeg: place.longitude, latDeg: place.latitude, altM: place.elevationM ?? 0 };
+  return swe.riseTrans(fromJdUt, SE_BODY.SUN, epheFlags, event | def.bits, geo, def.atmosphere);
 }
