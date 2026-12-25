@@ -78,3 +78,8 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** a backward solver search, a span builder, element index functions, `engine.day()` (spans, vara, sun sign, horas, kalams, lagna spans) and tests: golden, span structure over 30 days, karana mapping, and 100 Kalnirnay end times.
 - **Decision noted for the user:** horas, kalams and lagna spans are filled now because the contract's DayReport requires them; R2.1-R2.3 keep their own tests.
 - **Verification:** golden span times within 0.66 s. Kalnirnay is within 2.5 min, with a +1.05 to +1.30 min mean offset logged as UNRESOLVED (`docs/accuracy/R1.2_kalnirnay_end_times.md`), not tuned.
+
+## 2026-12-25: R1.3 invariant tests (Claude Code)
+- **AI output:** stricter contract invariants (Ketu/Rahu, pada and sign consistency, motion, element advance by one, contiguous spans, hora sequence and lengths, kalam placement, tithi/karana alignment) and a test running them over 1,000 moments and about 320 days at seven places, 1900-2099, including DST-change days and a polar place.
+- **Course correction:** the first run failed the tithi/karana alignment check. The AI measured the gap (at most 33 ms) before changing the check, so it was confirmed as solver precision rather than loosened to hide a bug.
+- **Verification:** 82 tests pass; format, lint and typecheck clean. No engine bug found.

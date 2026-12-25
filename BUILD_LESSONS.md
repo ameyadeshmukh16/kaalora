@@ -76,3 +76,10 @@ Appended during and after each build session: what broke, what took longer than 
 - Filter out a change that falls exactly at the window end, or the day gets an empty extra span starting at the next sunrise.
 - The contract can require more than the current step delivers (DayReport needs horas, kalams and lagna spans before R2). Fill it from the same rule tables and check it against golden now; leave the step-specific tests and features to their steps.
 - Comparing against printed tables: report the mean offset per element, not only the worst case. A steady +1.2 min shows something systematic; random scatter would not.
+
+## 2026-12-25 (R1.3: invariant tests)
+- Two values solved separately are not byte-identical even when they describe the same instant: tithi and karana boundaries agree only to the solver's precision (33 ms here, under the 0.1 s bisection). Compare such instants within the solver tolerance, never as strings.
+- Invariant helpers need a tolerance option: engine output carries milliseconds, but the golden fixtures are truncated to the second.
+- Use a seeded generator for "random" samples, so a failure names a date and place that reproduces on every run.
+- Coverage can be cheap: one lunar month of days already contains all 30 tithis and 60 karanas; a full year only cost time.
+- When a log edit seems done, read the file back: a STATUS row went missing in an earlier session, and a heading got joined to the previous line.
