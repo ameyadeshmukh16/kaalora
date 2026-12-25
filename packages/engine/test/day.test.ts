@@ -230,3 +230,35 @@ describe("Kalnirnay end times (January and April 2026, Mumbai edition)", () => {
     expect([...byKind.values()].reduce((n, d) => n + d.length, 0)).toBe(rows.length);
   });
 });
+
+describe("clean windows (contract v0.3)", () => {
+  // Daytime eighths left free by Rahu Kalam, Yamaganda and Gulika, written out by hand from the
+  // traditional weekday table (Sunday first), so the rule table is checked, not only reused.
+  const EXPECTED_SEGMENTS: number[][][] = [
+    [[1, 2, 3, 4], [6]],
+    [[1], [3], [5], [7, 8]],
+    [[1, 2], [4], [6], [8]],
+    [[1], [3], [6, 7, 8]],
+    [[2], [4, 5], [7, 8]],
+    [[1], [3], [5, 6], [8]],
+    [[2], [4, 5], [7, 8]],
+  ];
+  const MUMBAI = loadGolden("mumbai_2026-12-18").dayReport.query.place;
+
+  it.each(EXPECTED_SEGMENTS.map((segs, i) => [i, segs] as const))(
+    "weekday %i: free segments and exact kalam boundaries",
+    (weekday, segs) => {
+      const localDate = `2026-12-${String(20 + weekday)}`; // 2026-12-20 is a Sunday
+      const report = engine.day({ localDate, place: MUMBAI });
+      expect(report.panchang.vara.index - 1).toBe(weekday);
+      expect(report.cleanWindows.map((w) => w.segments)).toEqual(segs);
+      const sunrise = report.sun.sunrise ?? "";
+      const sunset = report.sun.sunset ?? "";
+      const edges = new Set([sunrise, sunset, ...report.kalams.flatMap((k) => [k.start, k.end])]);
+      for (const w of report.cleanWindows) {
+        expect(edges.has(w.start), `${localDate} ${w.start}`).toBe(true);
+        expect(edges.has(w.end), `${localDate} ${w.end}`).toBe(true);
+      }
+    },
+  );
+});

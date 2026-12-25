@@ -89,6 +89,12 @@ export const UI_STRINGS = {
     moonSign: { en: "Moon Sign (Rashi)", mr: "चंद्र राशी" }, // mr: for review
     sunSign: { en: "Sun Sign", mr: "सूर्य राशी" }, // mr: for review
     kalamHeading: { en: "Daily Time Bands", mr: "दैनिक कालविभाग" }, // mr: for review
+    cleanHeading: { en: "Clean windows", mr: "दोषरहित वेळ" }, // mr: for review
+    cleanHelp: {
+      en: "Daytime outside Rahu Kalam, Yamaganda and Gulika",
+      mr: "राहुकाळ, यमगंड आणि गुलिक वगळून दिवसाचा वेळ",
+    }, // mr: for review
+    showingAt: { en: "Showing the day at", mr: "दिवसाची ही वेळ दाखवत आहे" }, // mr: for review
     panchangHeading: { en: "Panchang Elements", mr: "पंचांग अंगे" }, // mr: for review
     signsHeading: { en: "Solar & Lunar Signs", mr: "राशी स्थिती" }, // mr: for review
     refTimeLabel: { en: "Highlight time", mr: "संदर्भ वेळ" }, // mr: for review
@@ -190,9 +196,6 @@ export const UI_STRINGS = {
     scrubHint: { en: "Drag across the Hindu day", mr: "दिवसभर वेळ सरकवा" }, // mr: for review
     dayArc: { en: "Daylight", mr: "दिनमान" }, // mr: for review
     nightArc: { en: "Night", mr: "रात्रमान" }, // mr: for review
-    tabPanchang: { en: "Panchang", mr: "पंचांग" }, // mr: for review
-    tabDial: { en: "Day Dial", mr: "दिनचक्र" }, // mr: for review
-    tabKalams: { en: "Time Bands", mr: "कालविभाग" }, // mr: for review
     tabDayHoras: { en: "Day 12", mr: "दिवस 12" }, // mr: for review
     tabNightHoras: { en: "Night 12", mr: "रात्र 12" }, // mr: for review
     tabLagna: { en: "Lagna", mr: "लग्न" }, // mr: for review
@@ -201,8 +204,6 @@ export const UI_STRINGS = {
     remaining: { en: "left", mr: "उरले" }, // mr: for review
     activeHora: { en: "Hora lord", mr: "होरा स्वामी" }, // mr: for review
     activeLagna: { en: "Rising Lagna", mr: "सध्याचे लग्न" }, // mr: for review
-    playDay: { en: "Play day", mr: "दिवस फिरवा" }, // mr: for review
-    pauseDay: { en: "Pause", mr: "थांबवा" }, // mr: for review
     enterTime: { en: "Enter time", mr: "वेळ टाका" }, // mr: for review
     dayLength: { en: "Daylight span", mr: "दिनमान" }, // mr: for review
   },
@@ -231,21 +232,10 @@ export const UI_STRINGS = {
     },
   },
 
-  // Extra features: City Compare, Morning Card
+  // Extra features: Morning Card
   extras: {
     brandKicker: { en: "SIDEREAL ALMANAC", mr: "निरयन पंचांग" }, // mr: for review
-    compareBtn: { en: "Compare Cities", mr: "शहर तुलना" }, // mr: for review
-    compareTitle: { en: "Mumbai vs. Sangamner", mr: "मुंबई विरुद्ध संगमनेर" }, // mr: for review
-    compareSub: {
-      en: "Sunrise, time bands and Lagna for the same date, and the Hora and Lagna at the selected time.",
-      mr: "त्याच दिवसाचे सूर्योदय, कालविभाग व लग्न, आणि निवडलेल्या वेळेचा होरा व लग्न.",
-    }, // mr: for review
-    horaAtRef: { en: "Hora at selected time", mr: "निवडलेल्या वेळेचा होरा" }, // mr: for review
-    colMetric: { en: "Item", mr: "घटक" }, // mr: for review
-    colDiff: { en: "Delta", mr: "फरक" }, // mr: for review
-    momentLagnaLon: { en: "Lagna at selected time", mr: "निवडलेल्या वेळेचे लग्न" }, // mr: for review
-    lagnaSpansCompare: { en: "Lagna changes (same sign)", mr: "लग्न बदल (त्याच राशीचे)" }, // mr: for review
-    morningCardBtn: { en: "Morning Card", mr: "सकाळचे कार्ड" }, // mr: for review
+    morningCardAria: { en: "Share or print the day", mr: "दिवसाचा सारांश शेअर किंवा प्रिंट करा" }, // mr: for review
     morningCardTitle: { en: "Daily Almanac Card", mr: "दैनंदिन पंचांग कार्ड" }, // mr: for review
     copyText: { en: "Copy summary", mr: "मजकूर कॉपी करा" }, // mr: for review
     copied: { en: "Copied!", mr: "कॉपी झाले!" }, // mr: for review

@@ -30,7 +30,7 @@ import {
   type PanchangElement,
 } from "./events/cycles.ts";
 import { spansCovering } from "./events/spans.ts";
-import { hinduDayAt, hinduDayFor, horaAt, horaOf, kalamsOf } from "./panchang/hinduDay.ts";
+import { cleanWindowsOf, hinduDayAt, hinduDayFor, horaAt, horaOf, kalamsOf } from "./panchang/hinduDay.ts";
 import { entryAt, named, RULES } from "./rules/ruleSet.ts";
 import { BUNDLED_TZDB } from "./time/bundledTzdb.ts";
 import { jdUtFromLocal, localFromJdUt } from "./time/local.ts";
@@ -154,7 +154,7 @@ export class Engine implements KaaloraEngine {
 
   /**
    * The Hindu day of `q.localDate` (its sunrise to the next sunrise): every Panchang span touching it,
-   * extended to its true start and end, plus horas, kalams and lagna spans. Throws NoSunriseError
+   * extended to its true start and end, plus horas, kalams, clean windows and lagna spans. Throws NoSunriseError
    * where the Sun does not rise and set (polar day or night).
    */
   day(q: DayQuery): DayReport {
@@ -216,6 +216,7 @@ export class Engine implements KaaloraEngine {
       },
       horas: Array.from({ length: 24 }, (_, i) => horaOf(this.tzdb, place, day, i + 1)),
       kalams: kalamsOf(this.tzdb, place, day),
+      cleanWindows: cleanWindowsOf(this.tzdb, place, day),
       lagnaSpans,
       record: this.record(
         swe,

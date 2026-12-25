@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import type { Engine } from "@kaalora/engine/engine";
 import { AppShell } from "./components/AppShell";
 import { CalculationRecordSheet } from "./components/CalculationRecordSheet";
-import { CityCompareModal } from "./components/CityCompareModal";
 import { MorningCardModal } from "./components/MorningCardModal";
 import { loadBrowserEngine } from "./engine/browserEngine";
 import { THEME_IDS, useKaalora } from "./hooks/useKaalora";
@@ -96,6 +95,7 @@ function KaaloraApp({ engine }: { engine: Engine }) {
         dayPhase={kaalora.dayPhase}
         onCycleTheme={handleCycleTheme}
         onOpenRecord={handleOpenRecord}
+        onOpenMorningCard={kaalora.openMorningCard}
       >
         {activeTab === "today" && <TodayScreen state={kaalora} />}
         {activeTab === "hora" && <HoraLagnaScreen state={kaalora} />}
@@ -110,8 +110,6 @@ function KaaloraApp({ engine }: { engine: Engine }) {
         state={kaalora}
         onClose={kaalora.closeRecord}
       />
-
-      <CityCompareModal open={kaalora.compareOpen} onClose={kaalora.closeCompare} state={kaalora} />
 
       <MorningCardModal open={kaalora.morningCardOpen} onClose={kaalora.closeMorningCard} state={kaalora} />
     </>

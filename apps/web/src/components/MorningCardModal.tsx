@@ -57,6 +57,7 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
 
   const hm = (iso: string | null): string => (iso ? wallTime(iso, timeZone) : "—");
   const until = (iso: string): string => timeWithDayText(iso, baseDate, timeZone, language);
+  const cleanText = dayReport.cleanWindows.map((w) => `${hm(w.start)}–${hm(w.end)}`).join(", ");
   const summaryText = [
     `KAALORA — ${UI_STRINGS.places[placeId][language]} · ${formatLocalDate(baseDate, language)} (${dayReport.panchang.vara.label[language]})`,
     `${t.sunrise[language]}: ${hm(dayReport.sun.sunrise)} | ${t.sunset[language]}: ${hm(dayReport.sun.sunset)}`,
@@ -78,6 +79,7 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
     rahu ? `${UI_STRINGS.kalams.RAHU_KALAM[language]}: ${hm(rahu.start)}–${hm(rahu.end)}` : "",
     yama ? `${UI_STRINGS.kalams.YAMAGANDA[language]}: ${hm(yama.start)}–${hm(yama.end)}` : "",
     guli ? `${UI_STRINGS.kalams.GULIKA_KALAM[language]}: ${hm(guli.start)}–${hm(guli.end)}` : "",
+    cleanText ? `${t.cleanHeading[language]}: ${cleanText}` : "",
   ]
     .filter(Boolean)
     .join("\n");
@@ -246,6 +248,14 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Clean windows */}
+          <div className="pt-1">
+            <div className="text-[11px] font-semibold text-ink-muted">{t.cleanHeading[language]}</div>
+            <div className="font-mono text-[13px] font-semibold tabular-nums text-ink mt-0.5">
+              {cleanText || "—"}
+            </div>
           </div>
 
           {/* Action buttons (hidden when printing) */}

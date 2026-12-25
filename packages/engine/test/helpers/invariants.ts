@@ -106,6 +106,31 @@ function expectEqualLengths(starts: string[], ends: string[], label: string, tol
   for (const l of lengths) expect(Math.abs(l - first), label).toBeLessThanOrEqual(toleranceMs);
 }
 
+function expectCleanWindowTiling(report: DayReport, sunrise: string, sunset: string): void {
+  const kalamSegments = new Set(report.kalams.map((k) => k.segment));
+  const pieces = [
+    ...report.kalams.map((k) => ({ start: k.start, end: k.end, segments: [k.segment] })),
+    ...report.cleanWindows.map((w) => ({ start: w.start, end: w.end, segments: w.segments })),
+  ].sort((a, b) => ms(a.start) - ms(b.start));
+  expect(pieces[0]?.start).toBe(sunrise);
+  expect(pieces[pieces.length - 1]?.end).toBe(sunset);
+  for (let i = 1; i < pieces.length; i++) expect(pieces[i]?.start).toBe(pieces[i - 1]?.end);
+  expect(pieces.flatMap((p) => p.segments).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  for (const w of report.cleanWindows) {
+    expect(w.classification).toBe("TRADITIONAL_RULE");
+    expect(w.segments.length).toBeGreaterThan(0);
+    for (const s of w.segments) expect(kalamSegments.has(s), `clean segment ${s}`).toBe(false);
+    w.segments.forEach((s, i) => {
+      if (i > 0) expect(s).toBe((w.segments[i - 1] ?? 0) + 1);
+    });
+  }
+  for (let i = 1; i < report.cleanWindows.length; i++) {
+    expect(ms(report.cleanWindows[i]?.start ?? "")).toBeGreaterThan(
+      ms(report.cleanWindows[i - 1]?.end ?? ""),
+    );
+  }
+}
+
 export function expectDayInvariants(report: DayReport, options: DayInvariantOptions = {}): void {
   const tol = options.timeToleranceMs ?? 2;
   const { sunrise, sunset, nextSunrise } = report.sun;
@@ -149,6 +174,9 @@ export function expectDayInvariants(report: DayReport, options: DayInvariantOpti
     ).toBeLessThanOrEqual(tol);
   }
   expect(report.kalams.map((k) => k.kind)).toEqual(["RAHU_KALAM", "YAMAGANDA", "GULIKA_KALAM"]);
+  // Clean windows (contract v0.3; the golden fixtures predate them): with the kalams they tile
+  // sunrise to sunset exactly, without overlap, and never touch a kalam segment.
+  if ("cleanWindows" in report) expectCleanWindowTiling(report, sunrise, sunset);
 
   const p = report.panchang;
   for (const spans of [p.tithi, p.nakshatra, p.yoga, p.karana, p.moonSign]) {

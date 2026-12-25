@@ -105,3 +105,9 @@ Appended during and after each build session: what broke, what took longer than 
 - A boundary test (allowed engine imports, no `fetch` outside the loader, no URLs, no template dependencies) keeps "UI only renders engine output" checkable, not only a rule in a document.
 - Headless Chrome on Windows will not make a window narrower than about 500 px, so `--window-size=390,...` screenshots look like horizontal overflow. Use DevTools-protocol device emulation for true phone widths before "fixing" layout.
 - Read every screen in a real render, not only the tests: the record timestamp showed "07 .066Z" because the formatter split milliseconds off with the offset.
+
+## 2026-12-25 (R1.6 revision: primary-user review)
+- The real user's review cut more than it added: the dial, Play day and City Compare looked good in a demo but answered no question he asks. Show the generated UI to the actual user before polishing it.
+- When a value moves from the UI to the engine, compute its edges with the same formula as its neighbours (clean windows reuse the kalam segment edges), so the two can be compared as exact strings, and test that together they cover the period once.
+- Write an expected rule table out by hand in the test instead of reading the engine's own table; otherwise the test only checks that the code agrees with itself.
+- A native `<select>` is the right first step for a list that will grow (all Indian cities): the phone's own picker, keyboard and screen-reader support come free.

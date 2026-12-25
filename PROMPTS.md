@@ -102,3 +102,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Review items:** all four must-fix and all four bugs from `docs/handoff/AI_STUDIO_REVIEW.md` fixed; clean windows dropped pending the primary user; visual direction left to his review.
 - **Course corrections:** what looked like a mobile overflow was a headless-Chrome minimum window width; the AI re-checked with device emulation (no overflow) instead of changing the layout. A record-timestamp formatting bug was found by looking at the rendered sheet.
 - **Verification:** 90 engine and 17 web tests pass; format, lint (with react-hooks rules) and typecheck clean; production build precaches 51 files (4.0 MB).
+
+## 2026-12-25: R1.6 revision after the primary user's review (Claude Code)
+- **Input:** the primary user's review of the Mumbai daily view (clean windows back; dial, Play day and City Compare not useful; Morning Card not up front; dropdown for places; Indian colour scheme with traditional frames; other systems later).
+- **AI output:** contract v0.3 (`DayReport.cleanWindows`, computed in the engine with tests for all weekdays and a tiling invariant); a simpler Today screen; a place dropdown on all screens; Morning Card as a header share icon.
+- **Advice given:** keep the code here rather than regenerate in AI Studio (a new export would bring back the fixed issues); use mockups for the visual choice.
+- **Verification:** 97 engine and 17 web tests pass; format, lint, typecheck clean; screens checked at desktop and phone width.

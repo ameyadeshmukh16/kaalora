@@ -9,8 +9,8 @@ import type { DayReport, Hora, Kalam, KaaloraEngine, LagnaSpan, MomentReport } f
 import type { Language, PlaceId } from "../i18n/strings";
 import { PLACE_IDS, PLACES } from "../engine/places";
 import { addDays, hinduDayAt } from "../model/hinduDay";
-import { addMinutes, instantOfMs, instantOfWall, wallDate, wallOf, wallTime } from "../time/zoned";
-import { activeSpanIndex, getMinutesBetween, isInstantInSpan } from "../utils/format";
+import { instantOfMs, instantOfWall, wallDate, wallOf, wallTime } from "../time/zoned";
+import { activeSpanIndex, isInstantInSpan } from "../utils/format";
 
 export type ThemeId = "marigold" | "peacock" | "lotus" | "twilight";
 export type DayPhase = "dawn" | "noon" | "dusk" | "night";
@@ -56,17 +56,15 @@ export function useKaalora(engine: KaaloraEngine) {
   const [initial] = useState<NowState>(() => nowState(engine, "mumbai"));
   const [baseDate, setBaseDate] = useState<string>(initial.localDate);
   const [ref, setRef] = useState<RefClock>(initial.ref);
-  const [isPlayingDay, setIsPlayingDay] = useState<boolean>(false);
 
   // Any Time screen inputs (wall time at the selected place)
   const [anyDate, setAnyDate] = useState<string>(initial.anyDate);
   const [anyHour, setAnyHour] = useState<string>(initial.anyHour);
   const [anyMinute, setAnyMinute] = useState<string>(initial.anyMinute);
 
-  // Modals: Calculation Record, City Compare, Morning Card
+  // Modals: Calculation Record, Morning Card
   const [recordOpen, setRecordOpen] = useState<boolean>(false);
   const [recordMode, setRecordMode] = useState<"day" | "moment">("day");
-  const [compareOpen, setCompareOpen] = useState<boolean>(false);
   const [morningCardOpen, setMorningCardOpen] = useState<boolean>(false);
 
   useEffect(() => {
@@ -96,24 +94,8 @@ export function useKaalora(engine: KaaloraEngine) {
 
   const setRefFromIso = (iso: string | null) => {
     if (!iso) return;
-    setIsPlayingDay(false);
     setRef({ clock: wallTime(iso, timeZone), isNextDay: wallDate(iso, timeZone) > baseDate });
   };
-
-  useEffect(() => {
-    if (!isPlayingDay || !dayReport.sun.sunrise || !dayReport.sun.nextSunrise) return;
-    const sunriseIso = dayReport.sun.sunrise;
-    const totalMin = getMinutesBetween(sunriseIso, dayReport.sun.nextSunrise);
-
-    const id = window.setInterval(() => {
-      const elapsedMin = (Date.parse(refInstant) - Date.parse(sunriseIso)) / 60000;
-      const nextMin = elapsedMin + 6 >= totalMin ? 0 : Math.max(0, elapsedMin + 6);
-      const nextIso = addMinutes(sunriseIso, nextMin, timeZone);
-      setRef({ clock: wallTime(nextIso, timeZone), isNextDay: wallDate(nextIso, timeZone) > baseDate });
-    }, 90);
-
-    return () => window.clearInterval(id);
-  }, [isPlayingDay, refInstant, dayReport.sun.sunrise, dayReport.sun.nextSunrise, baseDate, timeZone]);
 
   const isRefInDay = useMemo(() => {
     if (!dayReport.sun.sunrise || !dayReport.sun.nextSunrise) return false;
@@ -196,13 +178,11 @@ export function useKaalora(engine: KaaloraEngine) {
 
   const goToNow = (forPlace: PlaceId = placeId) => {
     const now = nowState(engine, forPlace);
-    setIsPlayingDay(false);
     setBaseDate(now.localDate);
     setRef(now.ref);
   };
 
   const shiftDay = (days: number) => {
-    setIsPlayingDay(false);
     setBaseDate((d) => addDays(d, days));
   };
 
@@ -241,19 +221,13 @@ export function useKaalora(engine: KaaloraEngine) {
     baseDate,
     nextDate,
     refClock: ref.clock,
-    setRefClock: (clock: string) => {
-      setIsPlayingDay(false);
-      setRef((r) => ({ ...r, clock }));
-    },
+    setRefClock: (clock: string) => setRef((r) => ({ ...r, clock })),
     refIsNextDay: ref.isNextDay,
     setRefIsNextDay: (val: boolean | ((prev: boolean) => boolean)) => {
-      setIsPlayingDay(false);
       setRef((r) => ({ ...r, isNextDay: typeof val === "function" ? val(r.isNextDay) : val }));
     },
     refInstant,
     isRefInDay,
-    isPlayingDay,
-    togglePlayDay: () => setIsPlayingDay((v) => !v),
     setRefFromIso,
     goToNow: () => goToNow(),
     shiftDay,
@@ -280,9 +254,6 @@ export function useKaalora(engine: KaaloraEngine) {
     setRecordMode,
     openRecord,
     closeRecord: () => setRecordOpen(false),
-    compareOpen,
-    openCompare: () => setCompareOpen(true),
-    closeCompare: () => setCompareOpen(false),
     morningCardOpen,
     openMorningCard: () => setMorningCardOpen(true),
     closeMorningCard: () => setMorningCardOpen(false),

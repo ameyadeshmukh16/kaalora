@@ -7,7 +7,7 @@ import { formatDuration, getSpanDurationMinutes, getSpanFraction, isInstantInSpa
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { DayScrubber } from "../components/DayScrubber";
 import { GrahaGlyph } from "../components/GrahaGlyph";
-import { PlaceSwitcher } from "../components/PlaceSwitcher";
+import { PlaceSelect } from "../components/PlaceSelect";
 import { TimeText } from "../components/TimeText";
 
 interface HoraLagnaScreenProps {
@@ -196,7 +196,7 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
         </div>
 
         <div className="w-full sm:w-auto sm:min-w-[240px]">
-          <PlaceSwitcher
+          <PlaceSelect
             places={places}
             activePlace={placeId}
             onChange={setPlaceId}

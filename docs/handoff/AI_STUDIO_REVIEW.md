@@ -52,3 +52,8 @@ The export now lives in `apps/web/src`, wired to `@kaalora/engine` (WASM, bundle
 8. Fixed. The record sheet adds the ephemeris files (name, source, SHA-256) and unrounded values (longitudes, speeds, exact instants).
 9. Open, for the primary user's daily-view review.
 10. Kept as presentation.
+
+## After the primary user's review (2026-12-25)
+- Item 3: clean windows are back, computed by the engine (`DayReport.cleanWindows`, contract v0.3, `TRADITIONAL_RULE`), with the export's definition: daytime minus the three kalams.
+- Item 9: readable, but the colours should feel Indian and devotional, with traditional frames; a redesign follows from mockups he chooses between.
+- Item 10: Day Dial, Play day and City Compare removed as not useful in practice; Morning Card moved to a share icon; place tabs replaced by a dropdown.

@@ -9,7 +9,7 @@ import { entryAt, RULES } from "../rules/ruleSet.ts";
 import { civilFromDays, daysFromCivil, weekdayOfDays } from "../time/civil.ts";
 import { localFromJdUt, resolveLocalDateTime } from "../time/local.ts";
 import type { Tzdb } from "../time/tzdb.ts";
-import type { Hora, Kalam, Place, SunriseModel } from "../types.ts";
+import type { CleanWindow, Hora, Kalam, Place, SunriseModel } from "../types.ts";
 import { sunEvents } from "./sun.ts";
 
 export class NoSunriseError extends Error {
@@ -121,6 +121,34 @@ export function kalamsOf(tzdb: Tzdb, place: Place, day: HinduDay): Kalam[] {
       start: iso(day.sunriseJdUt + (segment - 1) * segmentDays),
       end: iso(day.sunriseJdUt + segment * segmentDays),
       segment,
+      classification: "TRADITIONAL_RULE",
+    };
+  });
+}
+
+/**
+ * Clean windows (TRADITIONAL_RULE): the daytime eighths that hold no kalam, with consecutive free
+ * eighths joined. Boundaries use the kalams' own formula, so a window ends exactly where a kalam
+ * starts.
+ */
+export function cleanWindowsOf(tzdb: Tzdb, place: Place, day: HinduDay): CleanWindow[] {
+  const segmentDays = (day.sunsetJdUt - day.sunriseJdUt) / 8;
+  const iso = (jd: number): string => localFromJdUt(tzdb, place.timeZone, jd).instant;
+  const blocked = new Set(KALAM_KINDS.map((kind) => entryAt(RULES.kalamSegment[kind], day.weekday)));
+  const runs: number[][] = [];
+  for (let segment = 1; segment <= 8; segment++) {
+    if (blocked.has(segment)) continue;
+    const last = runs[runs.length - 1];
+    if (last && last[last.length - 1] === segment - 1) last.push(segment);
+    else runs.push([segment]);
+  }
+  return runs.map((segments) => {
+    const first = segments[0] ?? 1;
+    const lastSegment = segments[segments.length - 1] ?? first;
+    return {
+      start: iso(day.sunriseJdUt + (first - 1) * segmentDays),
+      end: iso(day.sunriseJdUt + lastSegment * segmentDays),
+      segments,
       classification: "TRADITIONAL_RULE",
     };
   });

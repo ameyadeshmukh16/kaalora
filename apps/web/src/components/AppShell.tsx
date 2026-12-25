@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CalendarDays, Clock, Info, Palette, Settings, Sunrise } from "lucide-react";
+import { CalendarDays, Clock, Info, Palette, Settings, Share2, Sunrise } from "lucide-react";
 import type { Language, TabId } from "../i18n/strings";
 import { UI_STRINGS } from "../i18n/strings";
 import type { DayPhase, ThemeId } from "../hooks/useKaalora";
@@ -14,6 +14,7 @@ interface AppShellProps {
   dayPhase: DayPhase;
   onCycleTheme: () => void;
   onOpenRecord: () => void;
+  onOpenMorningCard: () => void;
   children: ReactNode;
 }
 
@@ -33,6 +34,7 @@ export function AppShell({
   dayPhase,
   onCycleTheme,
   onOpenRecord,
+  onOpenMorningCard,
   children,
 }: AppShellProps) {
   const themeLabel = autoTheme
@@ -98,6 +100,16 @@ export function AppShell({
               <span className="hidden xl:inline text-[13px] font-semibold whitespace-nowrap">
                 {themeLabel}
               </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenMorningCard}
+              aria-label={UI_STRINGS.extras.morningCardAria[language]}
+              title={UI_STRINGS.extras.morningCardAria[language]}
+              className="flow-btn flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full flow-tint text-ink px-3 hover:bg-paper-soft cursor-pointer"
+            >
+              <Share2 className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
             </button>
 
             <button

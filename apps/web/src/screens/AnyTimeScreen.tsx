@@ -7,7 +7,7 @@ import { formatDegreeMinute, formatLocalDate } from "../utils/format";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { EphemerisRuler } from "../components/EphemerisRuler";
 import { GrahaGlyph } from "../components/GrahaGlyph";
-import { PlaceSwitcher } from "../components/PlaceSwitcher";
+import { PlaceSelect } from "../components/PlaceSelect";
 import { TimeText } from "../components/TimeText";
 
 interface AnyTimeScreenProps {
@@ -104,7 +104,7 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
           </div>
 
           <div className="lg:col-span-3">
-            <PlaceSwitcher
+            <PlaceSelect
               places={places}
               activePlace={placeId}
               onChange={setPlaceId}
