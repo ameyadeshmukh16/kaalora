@@ -1,6 +1,7 @@
 /**
  * The hourly Lagna table (R2.3, contract v0.4): the Lagna at every whole local clock hour of the
- * Hindu day, and the grahas in the Lagna sign (whole-sign) at that instant.
+ * Hindu day, and the grahas in the Lagna sign (whole-sign) at that instant. R2.5 (v0.5) adds the
+ * minimum hourly analysis at the same instant: graha positions, the Lagnesh house and Graha Drishti.
  */
 import type { EphemerisSource, SwissEph } from "../ephemeris/swe.ts";
 import { type GrahaOptions, siderealGrahas } from "../ephemeris/grahas.ts";
@@ -10,7 +11,9 @@ import { civilFromDays } from "../time/civil.ts";
 import { localFromJdUt, resolveLocalDateTime, wallSecondsOf } from "../time/local.ts";
 import type { Tzdb } from "../time/tzdb.ts";
 import type { LagnaHour, LagnaPosition, Place } from "../types.ts";
+import { drishtiOf, lagneshHouseOf } from "./drishti.ts";
 import { degreeInSign, signIndex } from "./elements.ts";
+import { grahaPositionOf } from "./positions.ts";
 
 const SECONDS_PER_HOUR = 3600;
 const LOOKAHEAD_HOURS = 2;
@@ -66,12 +69,15 @@ export function lagnaHoursOf(
     const lagna = lagnaPositionOf(siderealAscendantDeg(swe, jdUt, place, opts.ayanamsha));
     const positions = siderealGrahas(swe, jdUt, opts);
     used.push(positions.ephemerisUsed);
+    const lagnaSign0 = lagna.sign.index - 1;
+    const occupants = positions.grahas.map((g) => ({ graha: g.graha, sign0: signIndex(g.lonDeg) }));
     return {
       at: localFromJdUt(tzdb, place.timeZone, jdUt).instant,
       lagna,
-      grahasInLagna: positions.grahas
-        .filter((g) => signIndex(g.lonDeg) === lagna.sign.index - 1)
-        .map((g) => g.graha),
+      grahasInLagna: occupants.filter((o) => o.sign0 === lagnaSign0).map((o) => o.graha),
+      grahas: positions.grahas.map(grahaPositionOf),
+      lagneshHouse: lagneshHouseOf(occupants, lagnaSign0, lagna.lord),
+      ...drishtiOf(occupants, lagnaSign0),
       classification: "CALCULATED",
     };
   });

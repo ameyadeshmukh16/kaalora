@@ -142,3 +142,11 @@ Appended during and after each build session: what broke, what took longer than 
 - Validate time zone names against the tzdb's lookup (links included), not its canonical list: "UTC" and "Europe/Oslo" are links in 2026 tzdb, and users type them.
 - Compare instants as instants: the fixture writes UTC as "+00:00", the engine as "Z".
 - An error the UI must handle (no sunrise at a typed polar place) belongs on the engine's API surface; re-export it there rather than widening what the UI may import.
+
+## 2026-12-25 (R2.5: minimum hourly analysis)
+- Ask the practitioner the questions that decide the data shape (per clock hour or per Hora; aspects on the Lagna or between grahas; Rahu/Ketu rule) before writing the contract: each answer removed a design branch.
+- Put a tradition's rules in a table with its own id and keep the arithmetic generic; a test that plugs in a different table proves the next tradition will not need a code change.
+- Additive rule-table changes can keep the rule-set version when every existing table stays byte-identical; check that by regenerating from the source script and diffing.
+- Invariants that re-derive a result by plain counting from the report's own positions test the module without copying it; a hand-worked chart catches the off-by-one in "nth from own sign" that a re-derivation would share.
+- Truncate, not round, exact degrees shown next to a sign name: rounding 29° 59' 59.7" to 30° 00' 00" reads as the next sign.
+- Marathi ordinals change with the number and the noun's gender (3री दृष्टी, 4थे स्थान); one suffix for all is wrong.

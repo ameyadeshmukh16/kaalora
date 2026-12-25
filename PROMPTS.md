@@ -138,3 +138,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** `apps/web/src/model/anyTime.ts` (query builder, refusal kinds, coordinate parsing and validation), City list or Coordinates on the Any Time screen, a polar "no sunrise" message, and `apps/web/test/anyTime.test.ts` (the primary user's Sangamner example against the golden fixture through the screen's path, typed coordinates, minute resolution, parsing and refusals).
 - **Course corrections:** time zone validation first rejected tzdb links ("UTC", "Europe/Oslo"); fixed to use the tzdb lookup.
 - **Verification:** 158 engine and 59 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
+
+## 2026-12-25: R2.5 Minimum hourly analysis (Claude Code)
+- **Prompt (user):** the primary user's answers on the R2.5 contents (all four items plus Moon degree and pada, Lagna degree per hour integrated in the hourly table; Lagna Drishti and Graha-to-Graha Drishti as separate sections with signs and houses aspected; one row per clock hour; Parashari aspects, whole sign, Rahu and Ketu off; modular for later rule sets).
+- **AI output:** contract v0.5, a `drishti` rule table (`PARASHARI-WHOLE-SIGN-1`) generated from `reference/names.py`, `panchang/drishti.ts` and `panchang/positions.ts`, the hourly rows' analysis, `test/drishti.test.ts` and invariants, the extended hourly table and an Hour analysis panel on Hora & Lagna.
+- **Course corrections:** the phone screenshot showed the aspects table overflowing, fixed by stacking the receiving grahas; Marathi ordinals made number- and gender-aware.
+- **Verification:** 177 engine and 61 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.

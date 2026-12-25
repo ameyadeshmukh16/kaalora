@@ -43,6 +43,12 @@ HORA_SEQ = ["SUN","VENUS","MERCURY","MOON","SATURN","JUPITER","MARS"]  # Chaldea
 RAHU_KALAM = [8,2,7,5,6,4,3]
 YAMAGANDA = [5,4,3,2,1,7,6]
 GULIKA = [7,6,5,4,3,2,1]
+# Graha Drishti (R2.5, agreed with the primary user): the signs a graha aspects, counted from its own
+# sign (own sign = 1st), whole sign. Parashari: all 7th; Mars also 4th/8th, Jupiter 5th/9th, Saturn
+# 3rd/10th. Rahu and Ketu special aspects are off in this first version.
+DRISHTI_ID = "PARASHARI-WHOLE-SIGN-1"
+DRISHTI = {"SUN":[7],"MOON":[7],"MARS":[4,7,8],"MERCURY":[7],"JUPITER":[5,7,9],"VENUS":[7],
+           "SATURN":[3,7,10],"RAHU":[],"KETU":[]}
 
 def named(table, i):  # i = 0-based
     k,e,m = table[i]; return {"index": i+1, "id": k, "label": {"en": e, "mr": m}}

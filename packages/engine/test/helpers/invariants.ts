@@ -243,5 +243,34 @@ function expectLagnaHours(report: DayReport, sunrise: string, nextSunrise: strin
         (g, i, a) => i === 0 || GRAHA_ORDER.indexOf(a[i - 1] ?? g) < GRAHA_ORDER.indexOf(g),
       ),
     ).toBe(true);
+    expectHourAnalysis(row);
   }
+}
+
+/**
+ * The hourly analysis (v0.5) re-derived from the row's own graha signs with plain counting, so it
+ * checks the engine's drishti module rather than repeating it.
+ */
+function expectHourAnalysis(row: DayReport["lagnaHours"][number]): void {
+  expect(row.grahas.map((g) => g.graha)).toEqual(GRAHA_ORDER);
+  const signOf = (g: string): number => row.grahas.find((x) => x.graha === g)?.sign.index ?? NaN;
+  const lagnaSign = row.lagna.sign.index;
+  const house = (sign: number): number => ((sign - lagnaSign + 12) % 12) + 1;
+  const inSign = (sign: number): string[] =>
+    row.grahas.filter((g) => g.sign.index === sign).map((g) => g.graha);
+
+  expect(row.grahasInLagna).toEqual(inSign(lagnaSign));
+  expect(row.lagneshHouse, row.at).toBe(house(signOf(row.lagna.lord)));
+  // Seven grahas cast 1 + 1 + 3 + 1 + 3 + 1 + 3 aspects; Rahu and Ketu none (rule table v1).
+  expect(row.drishti).toHaveLength(13);
+  for (const d of row.drishti) {
+    expect(d.sign.index, `${row.at} ${d.from} ${d.nth}`).toBe(((signOf(d.from) - 1 + d.nth - 1) % 12) + 1);
+    expect(d.house).toBe(house(d.sign.index));
+    expect(d.grahas).toEqual(inSign(d.sign.index));
+    expect(d.grahas).not.toContain(d.from);
+  }
+  expect(row.lagnaDrishti).toEqual([...new Set(row.drishti.filter((d) => d.house === 1).map((d) => d.from))]);
+  expect(row.grahaDrishti.map((x) => `${x.from}>${x.to}@${x.nth}`)).toEqual(
+    row.drishti.flatMap((d) => d.grahas.map((to) => `${d.from}>${to}@${d.nth}`)),
+  );
 }

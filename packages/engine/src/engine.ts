@@ -14,15 +14,14 @@ import {
 } from "./ephemeris/sidereal.ts";
 import { type EphemerisSource, type LoadOptions, SwissEph } from "./ephemeris/swe.ts";
 import {
-  degreeInSign,
   karanaIndex,
   nakshatraIndex,
-  padaOf,
   pakshaOf,
   signIndex,
   tithiIndex,
   yogaIndex,
 } from "./panchang/elements.ts";
+import { grahaPositionOf } from "./panchang/positions.ts";
 import {
   CYCLE_STEP_MINUTES,
   elementIndexFn,
@@ -106,22 +105,7 @@ export class Engine implements KaaloraEngine {
       node: conventions.node,
       ephemeris,
     });
-    const grahas: GrahaPosition[] = positions.grahas.map((g) => ({
-      graha: g.graha,
-      longitude: g.lonDeg,
-      sign: named(RULES.rashi, signIndex(g.lonDeg)),
-      degreeInSign: degreeInSign(g.lonDeg),
-      nakshatra: named(RULES.nakshatra, nakshatraIndex(g.lonDeg)),
-      pada: padaOf(g.lonDeg),
-      speedDegPerDay: g.lonSpeedDegPerDay,
-      motion:
-        Math.abs(g.lonSpeedDegPerDay) < RULES.stationarySpeedDegPerDay
-          ? "STATIONARY"
-          : g.lonSpeedDegPerDay < 0
-            ? "RETROGRADE"
-            : "DIRECT",
-      classification: "CALCULATED",
-    }));
+    const grahas: GrahaPosition[] = positions.grahas.map(grahaPositionOf);
 
     const {
       sunDeg,
@@ -152,7 +136,7 @@ export class Engine implements KaaloraEngine {
 
   /**
    * The Hindu day of `q.localDate` (its sunrise to the next sunrise): every Panchang span touching it,
-   * extended to its true start and end, plus horas, kalams, clean windows, lagna spans and the hourly Lagna table. Throws NoSunriseError
+   * extended to its true start and end, plus horas, kalams, clean windows, lagna spans and the hourly Lagna table with its analysis. Throws NoSunriseError
    * where the Sun does not rise and set (polar day or night).
    */
   day(q: DayQuery): DayReport {
@@ -223,6 +207,7 @@ export class Engine implements KaaloraEngine {
       cleanWindows: cleanWindowsOf(this.tzdb, place, day),
       lagnaSpans,
       lagnaHours: lagnaHours.rows,
+      drishtiRules: RULES.drishti.id,
       record: this.record(
         swe,
         conventions,

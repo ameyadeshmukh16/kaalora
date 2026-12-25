@@ -4,6 +4,9 @@ import {
   activeSpanIndex,
   angleDiffDeg,
   formatDegreeMinute,
+  formatDegreeMinuteSecond,
+  formatHouse,
+  formatOrdinal,
   formatRecordTimestamp,
   formatSignedDegreeMinute,
   formatTimeWithDay,
@@ -24,6 +27,34 @@ describe("display formatting", () => {
     expect(formatDegreeMinute(12.5)).toBe("12° 30'");
     expect(formatDegreeMinute(29.9999)).toBe("30° 00'");
     expect(formatSignedDegreeMinute(-0.25)).toBe("−0° 15'");
+  });
+
+  it("exact degree to the arc-second, truncated so it never shows the next sign", () => {
+    expect(formatDegreeMinuteSecond(12.5)).toBe(`12° 30' 00"`);
+    expect(formatDegreeMinuteSecond(7 + 4 / 60 + 9 / 3600)).toBe(`7° 04' 09"`);
+    expect(formatDegreeMinuteSecond(29.99999)).toBe(`29° 59' 59"`);
+    expect(formatDegreeMinuteSecond(0)).toBe(`0° 00' 00"`);
+  });
+
+  it("aspect counts and houses in English and Marathi", () => {
+    expect([3, 4, 5, 7, 8, 9, 10].map((n) => formatOrdinal(n, "en"))).toEqual([
+      "3rd",
+      "4th",
+      "5th",
+      "7th",
+      "8th",
+      "9th",
+      "10th",
+    ]);
+    expect([1, 2, 11, 12].map((n) => formatOrdinal(n, "en"))).toEqual(["1st", "2nd", "11th", "12th"]);
+    expect([3, 4, 7, 10].map((n) => formatOrdinal(n, "mr"))).toEqual(["3री", "4थी", "7वी", "10वी"]);
+    expect(formatHouse(1, "en")).toBe("1st house");
+    expect([1, 4, 5, 12].map((n) => formatHouse(n, "mr"))).toEqual([
+      "1ले स्थान",
+      "4थे स्थान",
+      "5वे स्थान",
+      "12वे स्थान",
+    ]);
   });
 
   it("wraps longitude differences across 0°", () => {

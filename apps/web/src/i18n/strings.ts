@@ -154,15 +154,41 @@ export const UI_STRINGS = {
     nightHoras: { en: "Night Horas (Sunset to Next Sunrise)", mr: "रात्रीचे होरा (सूर्यास्त ते पुढील सूर्योदय)" }, // mr: for review
     lagnaHeading: { en: "Lagna Spans", mr: "लग्न वेळा" }, // mr: for review
     lagnaLordLabel: { en: "Lagna lord", mr: "लग्नेश" }, // mr: for review
-    lagnaHoursHeading: { en: "Hourly Lagna", mr: "तासागणिक लग्न" }, // mr: for review
+    lagnaHoursHeading: { en: "Hourly Lagna and analysis", mr: "तासागणिक लग्न व विश्लेषण" }, // mr: for review
     lagnaHoursHelp: {
-      en: "The Lagna at each clock hour, with the grahas in the Lagna sign.",
-      mr: "प्रत्येक तासाचे लग्न आणि त्या लग्न राशीतील ग्रह.",
+      en: "At each clock hour: the Lagna, the Lagnesh house, the Moon, Jupiter, Saturn and Mars, and Graha Drishti.",
+      mr: "प्रत्येक तासाला: लग्न, लग्नेशाचे स्थान, चंद्र, गुरु, शनी व मंगळ, आणि ग्रह दृष्टी.",
     }, // mr: for review
     colTime: { en: "Time", mr: "वेळ" }, // mr: for review
     colLagna: { en: "Lagna", mr: "लग्न" }, // mr: for review
     colGrahasInLagna: { en: "Grahas in Lagna", mr: "लग्नातील ग्रह" }, // mr: for review
     inLagna: { en: "in Lagna", mr: "लग्नात" }, // mr: for review
+    colLagnesh: { en: "Lagnesh", mr: "लग्नेश" }, // mr: for review
+    colLagnaDrishti: { en: "Drishti on Lagna", mr: "लग्नावर दृष्टी" }, // mr: for review
+    analysisHeading: { en: "Hour analysis", mr: "तासाचे विश्लेषण" }, // mr: for review
+    analysisHelp: {
+      en: "For the selected hour. Tap a row in the table below to change the hour.",
+      mr: "निवडलेल्या तासासाठी. तास बदलण्यासाठी खालील तक्त्यातील ओळ निवडा.",
+    }, // mr: for review
+    positionsHeading: { en: "Positions", mr: "स्थिती" }, // mr: for review
+    lagneshIn: { en: "Lagnesh in", mr: "लग्नेश" }, // mr: for review
+    lagnaDrishtiHeading: { en: "Lagna Drishti", mr: "लग्न दृष्टी" }, // mr: for review
+    lagnaDrishtiHelp: {
+      en: "Grahas whose aspect falls on the Lagna sign.",
+      mr: "ज्या ग्रहांची दृष्टी लग्न राशीवर पडते.",
+    }, // mr: for review
+    grahaDrishtiHeading: { en: "Graha-to-Graha Drishti", mr: "ग्रह-ग्रह दृष्टी" }, // mr: for review
+    grahaDrishtiHelp: {
+      en: "Aspects that fall on another graha's sign.",
+      mr: "दुसऱ्या ग्रहाच्या राशीवर पडणाऱ्या दृष्टी.",
+    }, // mr: for review
+    drishtiCastHeading: { en: "Signs and houses aspected", mr: "दृष्टी पडणाऱ्या राशी व स्थाने" }, // mr: for review
+    aspectWord: { en: "aspect", mr: "दृष्टी" }, // mr: for review
+    noDrishti: { en: "None this hour", mr: "या तासाला नाही" }, // mr: for review
+    drishtiRulesNote: {
+      en: "Parashari aspects, whole sign, counted from the graha's own sign. Rahu and Ketu aspects are off in this version.",
+      mr: "पाराशरी दृष्टी, संपूर्ण राशी पद्धत, ग्रहाच्या स्वतःच्या राशीपासून मोजून. या आवृत्तीत राहू व केतू दृष्टी बंद आहेत.",
+    }, // mr: for review
     horaNumber: { en: "Hora", mr: "होरा" }, // mr: for review
     showingFor: { en: "Highlighting time", mr: "संदर्भ वेळ" }, // mr: for review
     jumpToToday: { en: "Change time on Today", mr: "आजच्या पानावर वेळ बदला" }, // mr: for review
