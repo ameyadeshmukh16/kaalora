@@ -125,3 +125,7 @@ Appended during and after each build session: what broke, what took longer than 
 - A step that looks done (the horas were already computed for R1.2) still needs its own "done when" test: writing it found a real boundary bug.
 - Two root searches for the same event from different start points agree only to the solver's tolerance (here ~1 ms). When one value ends a period and the other starts the next, compute it once, the same way, so the boundary is one number; then test adjacent periods with exact equality, not a tolerance.
 - Test the edge from both sides at a small offset (±2 s around sunrise) and against the neighbouring day's table, not only against the day that contains the moment.
+
+## 2026-12-25 (R2.2: Rahu Kalam, Yamaganda, Gulika)
+- Write an expected rule table in the form a practitioner recognises (printed clock times for a 06:00-18:00 day) and convert it in the test: the primary user can check the table by eye, and it stays independent of the engine's segment numbers.
+- Check the hand-written table itself (whole segments, three different ones per day) before using it, so a typo fails loudly instead of silently matching a wrong engine.

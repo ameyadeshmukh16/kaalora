@@ -121,3 +121,8 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** `packages/engine/test/hora.test.ts` (03:00 belongs to the previous date's table; hand-written first day and night lords per weekday; hora edges at sunrise, sunset and next sunrise; ±2 s around sunrise) at four places including two DST changes.
 - **Course correction:** the exact-equality check between one day's last hora and the next day's first failed by 1 ms. The AI traced it to two separate sunrise searches and fixed the engine so a day's next sunrise is the next date's own sunrise, rather than loosening the test.
 - **Verification:** 113 engine and 38 web tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R2.2 kalams (Claude Code)
+- **Prompt (user):** "Go ahead with R2.2"
+- **AI output:** `packages/engine/test/kalam.test.ts`, the three kalams over all 7 weekdays at four places including two DST changes, against a hand-written table in its printed clock-time form; no engine change was needed.
+- **Verification:** 126 engine and 38 web tests pass; format, lint and typecheck clean.
