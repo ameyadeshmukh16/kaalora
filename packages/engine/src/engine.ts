@@ -50,6 +50,9 @@ import type {
   Span,
 } from "./types.ts";
 
+/** Thrown where the Sun does not rise and set (polar day or night); part of the API surface. */
+export { NoSunriseError } from "./panchang/hinduDay.ts";
+
 export const ENGINE_VERSION: string = packageJson.version;
 
 const DEFAULT_CONVENTIONS: Conventions = {

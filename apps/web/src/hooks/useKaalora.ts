@@ -5,9 +5,10 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { LocalTimeError } from "@kaalora/engine/time/local";
-import type { DayReport, Hora, Kalam, KaaloraEngine, LagnaSpan, MomentReport } from "@kaalora/engine/types";
+import type { DayReport, Hora, Kalam, KaaloraEngine, LagnaSpan, Place } from "@kaalora/engine/types";
 import type { Language, PlaceId } from "../i18n/strings";
 import { PLACE_IDS, PLACES } from "../engine/places";
+import { anyTimeQuery, anyTimeResult, customPlace, type CustomPlaceInput } from "../model/anyTime";
 import { addDays, hinduDayAt } from "../model/hinduDay";
 import { instantOfMs, instantOfWall, wallDate, wallOf, wallTime } from "../time/zoned";
 import { isAfterMidnight } from "../utils/clockInput";
@@ -55,6 +56,14 @@ export function useKaalora(engine: KaaloraEngine) {
   const [anyDate, setAnyDate] = useState<string>(initial.anyDate);
   const [anyHour, setAnyHour] = useState<string>(initial.anyHour);
   const [anyMinute, setAnyMinute] = useState<string>(initial.anyMinute);
+  // Any Time place: a listed city (shared with the other screens) or typed coordinates.
+  const [anyPlaceMode, setAnyPlaceModeState] = useState<"list" | "custom">("list");
+  const [customInput, setCustomInput] = useState<CustomPlaceInput>({
+    name: "",
+    latitude: "",
+    longitude: "",
+    timeZone: "Asia/Kolkata",
+  });
 
   // Modals: Calculation Record, Morning Card
   const [recordOpen, setRecordOpen] = useState<boolean>(false);
@@ -123,18 +132,24 @@ export function useKaalora(engine: KaaloraEngine) {
 
   // Any Time: engine.moment() for the entered wall time; a DST gap or overlap is shown, not guessed.
   const anyTimeFormatted = `${anyHour.padStart(2, "0")}:${anyMinute.padStart(2, "0")}`;
-  const anyLocalDateTime = `${anyDate}T${anyTimeFormatted}`;
-  const momentResult = useMemo(():
-    { report: MomentReport; error: null } | { report: null; error: string } => {
-    try {
-      return { report: engine.moment({ localDateTime: anyLocalDateTime, place }), error: null };
-    } catch (e) {
-      if (e instanceof LocalTimeError) return { report: null, error: e.message };
-      if (e instanceof Error && /invalid local date-time|must be YYYY/.test(e.message))
-        return { report: null, error: e.message };
-      throw e;
-    }
-  }, [engine, anyLocalDateTime, place]);
+  const custom = useMemo(() => customPlace(customInput), [customInput]);
+  const anyPlace: Place | null = anyPlaceMode === "list" ? place : custom.place;
+  const momentResult = useMemo(
+    () => (anyPlace ? anyTimeResult(engine, anyTimeQuery(anyDate, anyTimeFormatted, anyPlace)) : null),
+    [engine, anyDate, anyTimeFormatted, anyPlace],
+  );
+
+  const setAnyPlaceMode = (mode: "list" | "custom") => {
+    // Start the coordinates from the listed place, so the fields are never blank.
+    if (mode === "custom" && customInput.name === "" && customInput.latitude === "")
+      setCustomInput({
+        name: place.name,
+        latitude: String(place.latitude),
+        longitude: String(place.longitude),
+        timeZone: place.timeZone,
+      });
+    setAnyPlaceModeState(mode);
+  };
 
   const goToNow = (forPlace: PlaceId = placeId) => {
     const now = nowState(engine, forPlace);
@@ -200,8 +215,15 @@ export function useKaalora(engine: KaaloraEngine) {
     anyMinute,
     setAnyMinute,
     anyTimeFormatted,
-    momentReport: momentResult.report,
-    momentError: momentResult.error,
+    anyPlaceMode,
+    setAnyPlaceMode,
+    customInput,
+    setCustomInput,
+    customErrors: custom.errors,
+    anyPlace,
+    anyTimeZone: anyPlace?.timeZone ?? timeZone,
+    momentReport: momentResult?.report ?? null,
+    momentError: momentResult?.error ?? null,
     resetAnyTime,
     recordOpen,
     recordMode,

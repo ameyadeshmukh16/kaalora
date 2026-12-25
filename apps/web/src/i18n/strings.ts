@@ -184,6 +184,30 @@ export const UI_STRINGS = {
       mr: "ही वेळ उन्हाळी वेळबदलात येते (अस्तित्वात नाही किंवा दोनदा येते). दुसरे मिनिट निवडा.",
     }, // mr: for review
     returnToNow: { en: "Use the current time", mr: "सध्याची वेळ घ्या" }, // mr: for review
+    noSunriseTitle: { en: "No sunrise here on this date", mr: "या दिवशी येथे सूर्योदय नाही" }, // mr: for review
+    noSunriseBody: {
+      en: "The Hora needs the Hindu day, which starts at sunrise; at this latitude the Sun does not rise or set on this date (polar day or night).",
+      mr: "होरा हिंदू दिवसावर, म्हणजे सूर्योदयावर अवलंबून आहे; या अक्षांशावर या दिवशी सूर्य उगवत किंवा मावळत नाही (ध्रुवीय दिवस किंवा रात्र).",
+    }, // mr: for review
+    placeModeList: { en: "City list", mr: "शहर यादी" }, // mr: for review
+    placeModeCustom: { en: "Coordinates", mr: "अक्षांश-रेखांश" }, // mr: for review
+    placeName: { en: "Place name", mr: "ठिकाणाचे नाव" }, // mr: for review
+    latitude: { en: "Latitude", mr: "अक्षांश" }, // mr: for review
+    longitude: { en: "Longitude", mr: "रेखांश" }, // mr: for review
+    timeZone: { en: "Time zone", mr: "वेळ क्षेत्र" }, // mr: for review
+    latitudeHint: {
+      en: "Degrees, north positive: 19.567 or 19.567 N",
+      mr: "अंश, उत्तर धन: 19.567 किंवा 19.567 N",
+    }, // mr: for review
+    longitudeHint: {
+      en: "Degrees, east positive: 74.211 or 74.211 E",
+      mr: "अंश, पूर्व धन: 74.211 किंवा 74.211 E",
+    }, // mr: for review
+    fieldInvalid: { en: "Check this value", mr: "ही किंमत तपासा" }, // mr: for review
+    customNote: {
+      en: "Used exactly as typed, at sea level (elevation 0 m).",
+      mr: "जशी लिहिली तशीच वापरली जाते, समुद्रसपाटीवर (उंची 0 मी).",
+    }, // mr: for review
     summaryHeading: { en: "Moment Summary", mr: "वेळेचा सारांश" }, // mr: for review
     horaLabel: { en: "Hora", mr: "होरा" }, // mr: for review
     lagnaLabel: { en: "Lagna", mr: "लग्न" }, // mr: for review

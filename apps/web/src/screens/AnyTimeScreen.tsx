@@ -4,6 +4,7 @@ import type { GrahaId, MomentReport } from "@kaalora/engine/types";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
 import { formatDegreeMinute, formatLocalDate } from "../utils/format";
+import { ZONE_NAMES } from "../time/zoned";
 import { LotusDivider } from "../components/Ornaments";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { EphemerisRuler } from "../components/EphemerisRuler";
@@ -21,9 +22,14 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
     placeId,
     setPlaceId,
     language,
-    timeZone,
+    anyTimeZone: timeZone,
     momentReport,
     momentError,
+    anyPlaceMode,
+    setAnyPlaceMode,
+    customInput,
+    setCustomInput,
+    customErrors,
     anyDate,
     setAnyDate,
     setAnyHour,
@@ -75,10 +81,87 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
             />
           </div>
 
-          <div className="lg:col-span-4">
-            <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} fullWidth />
+          <div className="lg:col-span-4 space-y-1.5">
+            <div
+              role="radiogroup"
+              aria-label={c.city[language]}
+              className="inline-flex rounded-full flow-tint p-0.5"
+            >
+              {(["list", "custom"] as const).map((mode) => {
+                const active = anyPlaceMode === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setAnyPlaceMode(mode)}
+                    className={`flow-btn min-h-[32px] rounded-full px-3 text-[12px] font-semibold whitespace-nowrap cursor-pointer ${
+                      active ? "bg-saffron text-accent-contrast" : "text-ink-muted hover:text-ink"
+                    }`}
+                  >
+                    {mode === "list" ? a.placeModeList[language] : a.placeModeCustom[language]}
+                  </button>
+                );
+              })}
+            </div>
+            {anyPlaceMode === "list" && (
+              <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} fullWidth />
+            )}
           </div>
         </div>
+
+        {anyPlaceMode === "custom" && (
+          <fieldset className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <legend className="sr-only">{a.placeModeCustom[language]}</legend>
+            <CustomField
+              id="custom-name"
+              label={a.placeName[language]}
+              value={customInput.name}
+              invalid={customErrors.includes("name")}
+              invalidText={a.fieldInvalid[language]}
+              onChange={(name) => setCustomInput({ ...customInput, name })}
+            />
+            <CustomField
+              id="custom-lat"
+              label={a.latitude[language]}
+              hint={a.latitudeHint[language]}
+              value={customInput.latitude}
+              inputMode="decimal"
+              invalid={customErrors.includes("latitude")}
+              invalidText={a.fieldInvalid[language]}
+              onChange={(latitude) => setCustomInput({ ...customInput, latitude })}
+            />
+            <CustomField
+              id="custom-lon"
+              label={a.longitude[language]}
+              hint={a.longitudeHint[language]}
+              value={customInput.longitude}
+              inputMode="decimal"
+              invalid={customErrors.includes("longitude")}
+              invalidText={a.fieldInvalid[language]}
+              onChange={(longitude) => setCustomInput({ ...customInput, longitude })}
+            />
+            <div>
+              <label htmlFor="custom-zone" className="block text-[12px] font-medium text-ink-muted mb-1">
+                {a.timeZone[language]}
+              </label>
+              <select
+                id="custom-zone"
+                value={customInput.timeZone}
+                onChange={(e) => setCustomInput({ ...customInput, timeZone: e.target.value })}
+                className="w-full min-h-[46px] rounded-full flow-surface px-4 text-[14px] font-medium text-ink border-0 focus:ring-2 focus:ring-saffron"
+              >
+                {ZONE_NAMES.map((z) => (
+                  <option key={z} value={z}>
+                    {z}
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1 text-[11px] text-ink-muted">{a.customNote[language]}</p>
+            </div>
+          </fieldset>
+        )}
 
         {/* A wall time in a DST gap or overlap is rejected by the engine, not guessed */}
         {momentError && (
@@ -88,10 +171,17 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
           >
             <div className="flex items-start gap-2">
               <Info className="h-4 w-4 text-saffron shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-[13px] text-ink leading-snug">
-                <strong className="text-saffron-deep">{a.invalidTimeTitle[language]}:</strong>{" "}
-                {a.invalidTimeBody[language]}
-              </p>
+              {momentError.kind === "NO_SUNRISE" ? (
+                <p className="text-[13px] text-ink leading-snug">
+                  <strong className="text-saffron-deep">{a.noSunriseTitle[language]}:</strong>{" "}
+                  {a.noSunriseBody[language]}
+                </p>
+              ) : (
+                <p className="text-[13px] text-ink leading-snug">
+                  <strong className="text-saffron-deep">{a.invalidTimeTitle[language]}:</strong>{" "}
+                  {a.invalidTimeBody[language]}
+                </p>
+              )}
             </div>
             <button
               type="button"
@@ -109,6 +199,56 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
       {momentReport && (
         <MomentView report={momentReport} anyDate={anyDate} timeZone={timeZone} language={language} />
       )}
+    </div>
+  );
+}
+
+interface CustomFieldProps {
+  id: string;
+  label: string;
+  hint?: string;
+  value: string;
+  inputMode?: "decimal" | "text";
+  invalid: boolean;
+  invalidText: string;
+  onChange: (value: string) => void;
+}
+
+/** One typed field of a place given by coordinates. */
+function CustomField({
+  id,
+  label,
+  hint,
+  value,
+  inputMode = "text",
+  invalid,
+  invalidText,
+  onChange,
+}: CustomFieldProps) {
+  const noteId = `${id}-note`;
+  return (
+    <div>
+      <label htmlFor={id} className="block text-[12px] font-medium text-ink-muted mb-1">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        inputMode={inputMode}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        aria-invalid={invalid}
+        aria-describedby={noteId}
+        className={`w-full min-h-[46px] rounded-full flow-surface px-4 text-[15px] font-medium tabular-nums text-ink border-0 focus:ring-2 focus:ring-saffron ${
+          invalid ? "ring-2 ring-saffron" : ""
+        }`}
+      />
+      <p
+        id={noteId}
+        className={`mt-1 text-[11px] ${invalid ? "text-saffron-deep font-semibold" : "text-ink-muted"}`}
+      >
+        {invalid ? invalidText : (hint ?? "\u00a0")}
+      </p>
     </div>
   );
 }

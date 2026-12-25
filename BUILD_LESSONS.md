@@ -136,3 +136,9 @@ Appended during and after each build session: what broke, what took longer than 
 - Round before you classify: the formatter rounded to the millisecond but the offset lookup used the raw value, so an instant on a DST change was printed with the wrong offset. Any lookup keyed on an instant should use the same rounded value as its display.
 - Random historical dates find conventions you forgot: 1903 Delhi (UTC+05:21:10) is shown in UTC, so an invariant on the printed string had to read the wall time instead.
 - A flex child with `min-h-0` that was the last item can be squeezed once something is added after it; check the old sections in a screenshot when adding a new one.
+
+## 2026-12-25 (R2.4: Any Time view)
+- A gate that names a user-facing view ("Any Time matches the golden fixture") should run through the view's own code path: move the query building out of the hook into a pure function and test that, with the app's own place data, not only the engine call.
+- Validate time zone names against the tzdb's lookup (links included), not its canonical list: "UTC" and "Europe/Oslo" are links in 2026 tzdb, and users type them.
+- Compare instants as instants: the fixture writes UTC as "+00:00", the engine as "Z".
+- An error the UI must handle (no sunrise at a typed polar place) belongs on the engine's API surface; re-export it there rather than widening what the UI may import.

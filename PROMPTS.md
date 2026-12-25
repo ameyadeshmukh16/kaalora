@@ -132,3 +132,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** contract v0.4 (`DayReport.lagnaHours`, `LagnaPosition`), `panchang/lagnaHours.ts`, `test/lagna.test.ts` (1 s verification, 10-second scan, DST days, 65°N), invariants for the table, an Hourly Lagna table on the Hora & Lagna screen.
 - **Course corrections:** a measurement of the shortest lagna sign by latitude replaced the open "revisit above 60°" note; DST-day rows exposed an offset bug in `localFromJdUt`, fixed in the time module with a regression test; a screenshot showed the new section overlapping the Hora grid, fixed.
 - **Verification:** 158 engine and 38 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
+
+## 2026-12-25: R2.4 Any Time view (Claude Code)
+- **Prompt (user):** "Go ahead with R2.4"
+- **AI output:** `apps/web/src/model/anyTime.ts` (query builder, refusal kinds, coordinate parsing and validation), City list or Coordinates on the Any Time screen, a polar "no sunrise" message, and `apps/web/test/anyTime.test.ts` (the primary user's Sangamner example against the golden fixture through the screen's path, typed coordinates, minute resolution, parsing and refusals).
+- **Course corrections:** time zone validation first rejected tzdb links ("UTC", "Europe/Oslo"); fixed to use the tzdb lookup.
+- **Verification:** 158 engine and 59 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
