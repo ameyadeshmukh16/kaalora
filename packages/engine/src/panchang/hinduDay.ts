@@ -10,7 +10,7 @@ import { civilFromDays, daysFromCivil, weekdayOfDays } from "../time/civil.ts";
 import { localFromJdUt, resolveLocalDateTime } from "../time/local.ts";
 import type { Tzdb } from "../time/tzdb.ts";
 import type { CleanWindow, Hora, Kalam, Place, SunriseModel } from "../types.ts";
-import { sunEvents } from "./sun.ts";
+import { sunEvents, sunriseAfter } from "./sun.ts";
 
 export class NoSunriseError extends Error {
   override name = "NoSunriseError";
@@ -55,7 +55,23 @@ export function hinduDayFor(
   ephemeris: Ephemeris,
 ): HinduDay {
   const ev = sunEvents(swe, localMidnightJdUt(tzdb, place.timeZone, localDate), place, model, ephemeris);
-  if (ev.sunriseJdUt === null || ev.sunsetJdUt === null || ev.nextSunriseJdUt === null) {
+  // The next sunrise is the next date's own sunrise, found the same way (from its local midnight),
+  // so this day ends exactly where the next one starts: two searches from different starting
+  // points agree only to about a millisecond, which would leave a gap or overlap between days.
+  const nextDate = dateString(daysOf(localDate) + 1);
+  const nextSunriseJdUt = sunriseAfter(
+    swe,
+    localMidnightJdUt(tzdb, place.timeZone, nextDate),
+    place,
+    model,
+    ephemeris,
+  );
+  if (
+    ev.sunriseJdUt === null ||
+    ev.sunsetJdUt === null ||
+    nextSunriseJdUt === null ||
+    nextSunriseJdUt <= ev.sunsetJdUt
+  ) {
     throw new NoSunriseError(
       `no complete sunrise-sunset-sunrise at ${place.name} for ${localDate} (polar day or night)`,
     );
@@ -65,7 +81,7 @@ export function hinduDayFor(
     weekday: weekdayOfDays(daysOf(localDate)),
     sunriseJdUt: ev.sunriseJdUt,
     sunsetJdUt: ev.sunsetJdUt,
-    nextSunriseJdUt: ev.nextSunriseJdUt,
+    nextSunriseJdUt,
   };
 }
 

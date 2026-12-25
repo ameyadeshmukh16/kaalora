@@ -14,8 +14,10 @@ export type { Ephemeris } from "../ephemeris/sidereal.ts";
 
 /**
  * Grid steps for the solver, in minutes. Each is far below the cycle's shortest span:
- * a tithi lasts at least ~19 h; a lagna sign at least ~1.5 h at Indian latitudes (shorter near the
- * poles, so places above ~60° need a finer step; to revisit with the place rules in R1).
+ * a tithi lasts at least ~19 h. A lagna sign lasts at least 75 min up to 37° (all of India), 51 min
+ * at 51.5°, 8 min at 65° and 3 min at 66° (measured R2.3). The lagna index only moves forward below
+ * the polar circles, so bisection still finds every change even where a sign is shorter than the
+ * step; test/lagna.test.ts checks this against a 10-second scan at 65°.
  */
 export const CYCLE_STEP_MINUTES = {
   tithi: 10,

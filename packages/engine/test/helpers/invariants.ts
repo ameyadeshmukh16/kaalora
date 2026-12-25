@@ -4,6 +4,9 @@
  */
 import { expect } from "vitest";
 import { RULES } from "../../src/rules/ruleSet.ts";
+import { BUNDLED_TZDB } from "../../src/time/bundledTzdb.ts";
+import { jdUtFromInstant } from "../../src/time/julian.ts";
+import { localFromJdUt } from "../../src/time/local.ts";
 import type { DayReport, GrahaId, MomentReport, Named, Span } from "../../src/types.ts";
 
 const GRAHA_ORDER: GrahaId[] = [
@@ -213,4 +216,61 @@ export function expectDayInvariants(report: DayReport, options: DayInvariantOpti
     expect(cur.sign.index).toBe((prev.sign.index % 12) + 1);
   }
   for (const s of report.lagnaSpans) expect(s.lord).toBe(RULES.rashiLord[s.sign.index - 1]);
+  // Hourly Lagna table (contract v0.4; the golden fixtures predate it).
+  if ("lagnaHours" in report) expectLagnaHours(report, sunrise, nextSunrise);
+}
+
+/** Whole local hours in [sunrise, next sunrise), in order, each with the sign of its lagna span. */
+function expectLagnaHours(report: DayReport, sunrise: string, nextSunrise: string): void {
+  let prevMs = -Infinity;
+  for (const row of report.lagnaHours) {
+    const at = ms(row.at);
+    // An offset that is not whole minutes (historical local mean time) is shown in UTC ("Z", see
+    // time/local.ts); the row is then still a whole hour of the local wall clock.
+    const wall = row.at.endsWith("Z")
+      ? localFromJdUt(BUNDLED_TZDB, report.query.place.timeZone, jdUtFromInstant(row.at)).localDateTime
+      : row.at;
+    expect(wall.slice(13, 19), row.at).toBe(":00:00");
+    expect(at).toBeGreaterThanOrEqual(ms(sunrise));
+    expect(at).toBeLessThan(ms(nextSunrise));
+    expect(at).toBeGreaterThan(prevMs);
+    prevMs = at;
+    const span = report.lagnaSpans.find((x) => ms(x.start) <= at && at < ms(x.end));
+    expect(row.lagna.sign.index, row.at).toBe(span?.sign.index);
+    expect(row.lagna.lord).toBe(RULES.rashiLord[row.lagna.sign.index - 1]);
+    expect(
+      row.grahasInLagna.every(
+        (g, i, a) => i === 0 || GRAHA_ORDER.indexOf(a[i - 1] ?? g) < GRAHA_ORDER.indexOf(g),
+      ),
+    ).toBe(true);
+    expectHourAnalysis(row);
+  }
+}
+
+/**
+ * The hourly analysis (v0.5) re-derived from the row's own graha signs with plain counting, so it
+ * checks the engine's drishti module rather than repeating it.
+ */
+function expectHourAnalysis(row: DayReport["lagnaHours"][number]): void {
+  expect(row.grahas.map((g) => g.graha)).toEqual(GRAHA_ORDER);
+  const signOf = (g: string): number => row.grahas.find((x) => x.graha === g)?.sign.index ?? NaN;
+  const lagnaSign = row.lagna.sign.index;
+  const house = (sign: number): number => ((sign - lagnaSign + 12) % 12) + 1;
+  const inSign = (sign: number): string[] =>
+    row.grahas.filter((g) => g.sign.index === sign).map((g) => g.graha);
+
+  expect(row.grahasInLagna).toEqual(inSign(lagnaSign));
+  expect(row.lagneshHouse, row.at).toBe(house(signOf(row.lagna.lord)));
+  // Seven grahas cast 1 + 1 + 3 + 1 + 3 + 1 + 3 aspects; Rahu and Ketu none (rule table v1).
+  expect(row.drishti).toHaveLength(13);
+  for (const d of row.drishti) {
+    expect(d.sign.index, `${row.at} ${d.from} ${d.nth}`).toBe(((signOf(d.from) - 1 + d.nth - 1) % 12) + 1);
+    expect(d.house).toBe(house(d.sign.index));
+    expect(d.grahas).toEqual(inSign(d.sign.index));
+    expect(d.grahas).not.toContain(d.from);
+  }
+  expect(row.lagnaDrishti).toEqual([...new Set(row.drishti.filter((d) => d.house === 1).map((d) => d.from))]);
+  expect(row.grahaDrishti.map((x) => `${x.from}>${x.to}@${x.nth}`)).toEqual(
+    row.drishti.flatMap((d) => d.grahas.map((to) => `${d.from}>${to}@${d.nth}`)),
+  );
 }

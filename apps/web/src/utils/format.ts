@@ -90,6 +90,40 @@ export function formatDegreeMinute(value: number): string {
   return `${deg}° ${String(min).padStart(2, "0")}'`;
 }
 
+/**
+ * `D° MM' SS"` for a degree within a sign (the hourly analysis's exact degree). Truncated, not
+ * rounded, at the arc-second, so a graha at 29° 59' 59.7" never reads as 30° (the next sign).
+ */
+export function formatDegreeMinuteSecond(value: number): string {
+  const totalSeconds = Math.floor(Math.max(0, value) * 3600 + 1e-7);
+  const deg = Math.floor(totalSeconds / 3600);
+  const min = Math.floor((totalSeconds % 3600) / 60);
+  const sec = totalSeconds % 60;
+  return `${deg}° ${String(min).padStart(2, "0")}' ${String(sec).padStart(2, "0")}"`;
+}
+
+/**
+ * "7th" / "7वी": the count in an aspect ("Saturn's 10th"). Marathi uses the feminine ordinal of
+ * दृष्टी: 1ली, 2री, 3री, 4थी, then वी (for review by the primary user).
+ */
+export function formatOrdinal(n: number, lang: Language): string {
+  if (lang === "mr")
+    return `${n}${({ 1: "ली", 2: "री", 3: "री", 4: "थी" } as Record<number, string>)[n] ?? "वी"}`;
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th");
+  return `${n}${suffix}`;
+}
+
+/**
+ * "4th house" / "4थे स्थान": a house counted from the Lagna. Marathi uses the neuter ordinal of
+ * स्थान: 1ले, 2रे, 3रे, 4थे, then वे (for review by the primary user).
+ */
+export function formatHouse(n: number, lang: Language): string {
+  if (lang === "mr")
+    return `${n}${({ 1: "ले", 2: "रे", 3: "रे", 4: "थे" } as Record<number, string>)[n] ?? "वे"} स्थान`;
+  return `${formatOrdinal(n, "en")} house`;
+}
+
 /** Signed `±D° MM'` for an angle difference in degrees. */
 export function formatSignedDegreeMinute(value: number): string {
   return `${value < 0 ? "−" : "+"}${formatDegreeMinute(Math.abs(value))}`;

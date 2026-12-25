@@ -176,7 +176,9 @@ export function localFromJdUt(
   jdUt: number,
 ): ResolvedInstant & { localDateTime: string } {
   const zone = tzdb.zone(zoneName);
-  const utSeconds = (jdUt - JD_UNIX_EPOCH) * SECONDS_PER_DAY;
+  // Round to the millisecond before choosing the offset, as the formatter does: a Julian day carries
+  // ~40 µs of float noise, and an instant exactly at a DST change must not get the old offset.
+  const utSeconds = Math.round((jdUt - JD_UNIX_EPOCH) * SECONDS_PER_DAY * 1000) / 1000;
   const type = zone.typeAt(utSeconds);
   return {
     ...resolved(tzdb, zone, utSeconds, type),

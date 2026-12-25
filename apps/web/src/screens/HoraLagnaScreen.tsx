@@ -1,13 +1,22 @@
 import { useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import type { Hora } from "@kaalora/engine/types";
+import type { GrahaId, Hora, LagnaHour } from "@kaalora/engine/types";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
-import { formatDuration, getSpanDurationMinutes, getSpanFraction, isInstantInSpan } from "../utils/format";
+import {
+  activeSpanIndex,
+  formatDegreeMinute,
+  formatDuration,
+  formatHouse,
+  getSpanDurationMinutes,
+  getSpanFraction,
+  isInstantInSpan,
+} from "../utils/format";
 import { LotusDivider } from "../components/Ornaments";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { DayScrubber } from "../components/DayScrubber";
 import { GrahaGlyph } from "../components/GrahaGlyph";
+import { HourAnalysis } from "../components/HourAnalysis";
 import { PlaceSelect } from "../components/PlaceSelect";
 import { TimeText } from "../components/TimeText";
 
@@ -184,6 +193,172 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
     </div>
   );
 
+  // Each row holds from its hour until the next row (the last until the next sunrise).
+  const lagnaHourSpans = dayReport.lagnaHours.map((row, i) => ({
+    start: row.at,
+    end: dayReport.lagnaHours[i + 1]?.at ?? dayReport.sun.nextSunrise ?? row.at,
+  }));
+  const activeLagnaHour = activeSpanIndex(lagnaHourSpans, refInstant);
+
+  const grahaName = (g: GrahaId): string => UI_STRINGS.grahas[g][language];
+  const positionOf = (row: LagnaHour, g: GrahaId) => row.grahas.find((x) => x.graha === g);
+  const signDegree = (row: LagnaHour, g: GrahaId, withNakshatra = false) => {
+    const p = positionOf(row, g);
+    if (!p) return null;
+    return (
+      <>
+        <span className="text-ink">{p.sign.label[language]}</span>{" "}
+        <span className="font-mono text-[11px] text-ink-muted whitespace-nowrap">
+          {formatDegreeMinute(p.degreeInSign)}
+          {p.motion === "RETROGRADE" ? ` ${UI_STRINGS.common.retrogradeShort[language]}` : ""}
+        </span>
+        {withNakshatra && (
+          <span className="block text-[11px] text-ink-muted">
+            {p.nakshatra.label[language]} · {UI_STRINGS.anyTime.colPada[language]} {p.pada}
+          </span>
+        )}
+      </>
+    );
+  };
+  const grahaList = (grahas: GrahaId[]) =>
+    grahas.length === 0 ? (
+      <span className="text-ink-faint">—</span>
+    ) : (
+      <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+        {grahas.map((g) => (
+          <span key={g} className="inline-flex items-center gap-1 text-ink">
+            <GrahaGlyph graha={g} size="sm" />
+            {grahaName(g)}
+          </span>
+        ))}
+      </span>
+    );
+  const selectedHour = dayReport.lagnaHours[activeLagnaHour >= 0 ? activeLagnaHour : 0];
+
+  const th = "px-3 py-2 font-semibold";
+  const renderLagnaHours = () => (
+    <div className="overflow-x-auto rounded-xl border border-rule bg-paper-card">
+      <table className="w-full text-left text-[13px] tabular-nums">
+        <thead className="bg-paper-soft text-[11px] uppercase tracking-wide text-ink-muted">
+          <tr>
+            <th scope="col" className={th}>
+              {hStr.colTime[language]}
+            </th>
+            <th scope="col" className={th}>
+              {hStr.colLagna[language]}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {hStr.colLagnesh[language]}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {grahaName("MOON")}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {grahaName("JUPITER")}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {grahaName("SATURN")}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {grahaName("MARS")}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {hStr.colGrahasInLagna[language]}
+            </th>
+            <th scope="col" className={`hidden lg:table-cell ${th}`}>
+              {hStr.colLagnaDrishti[language]}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-rule">
+          {dayReport.lagnaHours.map((row, idx) => {
+            const active = idx === activeLagnaHour;
+            return (
+              <tr
+                key={row.at}
+                onClick={() => setRefFromIso(row.at)}
+                aria-current={active ? "time" : undefined}
+                className={`cursor-pointer align-top ${active ? "bg-calc-soft" : "hover:bg-paper-soft/55"}`}
+              >
+                <td className="px-3 py-1.5 whitespace-nowrap">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setRefFromIso(row.at);
+                    }}
+                    className="cursor-pointer text-left"
+                  >
+                    <TimeText
+                      iso={row.at}
+                      baseDate={baseDate}
+                      timeZone={timeZone}
+                      language={language}
+                      sizeClass={`text-[13px] font-medium ${active ? "text-calc" : "text-ink"}`}
+                      noteClass="text-[10px] text-ink-muted"
+                    />
+                  </button>
+                </td>
+                <td className="px-3 py-1.5">
+                  <span className={`font-semibold ${active ? "text-calc" : "text-ink"}`}>
+                    {row.lagna.sign.label[language]}
+                  </span>{" "}
+                  <span className="font-mono text-[11px] text-ink-muted whitespace-nowrap">
+                    {formatDegreeMinute(row.lagna.degreeInSign)}
+                  </span>
+                  {/* Phones and tablets: the other columns as lines under the Lagna */}
+                  <span className="lg:hidden block text-[12px] text-ink-muted">
+                    {grahaName(row.lagna.lord)} · {formatHouse(row.lagneshHouse, language)}
+                    {row.grahasInLagna.length > 0 && (
+                      <>
+                        {` · ${hStr.inLagna[language]}: `}
+                        <span className="text-ink">{row.grahasInLagna.map(grahaName).join(", ")}</span>
+                      </>
+                    )}
+                  </span>
+                  <span className="lg:hidden block text-[12px] text-ink-muted">
+                    {grahaName("MOON")}: {positionOf(row, "MOON")?.sign.label[language]}{" "}
+                    {formatDegreeMinute(positionOf(row, "MOON")?.degreeInSign ?? 0)} ·{" "}
+                    {positionOf(row, "MOON")?.nakshatra.label[language]}{" "}
+                    {UI_STRINGS.anyTime.colPada[language]} {positionOf(row, "MOON")?.pada}
+                  </span>
+                  <span className="lg:hidden block text-[12px] text-ink-muted">
+                    {(["JUPITER", "SATURN", "MARS"] as const)
+                      .map((g) => {
+                        const p = positionOf(row, g);
+                        return p
+                          ? `${grahaName(g)} ${p.sign.label[language]} ${formatDegreeMinute(p.degreeInSign)}`
+                          : "";
+                      })
+                      .join(" · ")}
+                  </span>
+                  {row.lagnaDrishti.length > 0 && (
+                    <span className="lg:hidden block text-[12px] text-ink-muted">
+                      {hStr.colLagnaDrishti[language]}:{" "}
+                      <span className="text-ink">{row.lagnaDrishti.map(grahaName).join(", ")}</span>
+                    </span>
+                  )}
+                </td>
+                <td className="hidden lg:table-cell px-3 py-1.5 whitespace-nowrap">
+                  <span className="text-ink">{grahaName(row.lagna.lord)}</span>
+                  <span className="block text-[11px] text-ink-muted">
+                    {formatHouse(row.lagneshHouse, language)}
+                  </span>
+                </td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{signDegree(row, "MOON", true)}</td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{signDegree(row, "JUPITER")}</td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{signDegree(row, "SATURN")}</td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{signDegree(row, "MARS")}</td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{grahaList(row.grahasInLagna)}</td>
+                <td className="hidden lg:table-cell px-3 py-1.5">{grahaList(row.lagnaDrishti)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-4 lg:gap-5">
       {/* Open unboxed header */}
@@ -297,7 +472,7 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
       </div>
 
       {/* Freeflow Desktop 2-column layout */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 lg:items-start">
+      <div className="shrink-0 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8 lg:items-start">
         {/* Horas Grid */}
         <section className={`${mobileTab === "LAGNA" ? "hidden" : "block"} lg:block lg:col-span-6 space-y-3`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -346,6 +521,21 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
           {renderLagnaList()}
         </section>
       </div>
+
+      {/* Hourly Lagna table with the hour analysis (engine: DayReport.lagnaHours, R2.5) */}
+      <section className={`${mobileTab === "LAGNA" ? "block" : "hidden"} lg:block space-y-2`}>
+        <div className="flex flex-wrap items-center justify-between gap-2 min-h-[44px]">
+          <div>
+            <h2 className="text-[17px] font-semibold text-ink">{hStr.lagnaHoursHeading[language]}</h2>
+            <p className="text-[12px] text-ink-muted">{hStr.lagnaHoursHelp[language]}</p>
+          </div>
+          <ClassificationBadge classification="CALCULATED" language={language} />
+        </div>
+        {selectedHour && (
+          <HourAnalysis row={selectedHour} baseDate={baseDate} timeZone={timeZone} language={language} />
+        )}
+        {renderLagnaHours()}
+      </section>
     </div>
   );
 }

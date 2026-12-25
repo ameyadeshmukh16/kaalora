@@ -236,3 +236,22 @@ const CHANGED_SINCE_2026B: Record<string, string> = {
   "America/Winnipeg": "2026e", // Manitoba permanent -05
   "America/Havana": "2026f", // Cuba does not fall back on 2026-11-01; stays -04 to 2027-11-07
 };
+
+describe("instants exactly at a DST change", () => {
+  // R2.3 found that a Julian day a few µs short of a transition took the old offset, though the
+  // printed time had already rounded up to it.
+  it("an instant at the transition, with float noise, gets the new offset", () => {
+    for (const [zone, utc, expected] of [
+      ["Europe/London", "2026-03-29T01:00:00Z", "2026-03-29T02:00:00+01:00"],
+      ["Europe/London", "2026-10-25T01:00:00Z", "2026-10-25T01:00:00+00:00"],
+      ["America/New_York", "2026-03-08T07:00:00Z", "2026-03-08T03:00:00-04:00"],
+    ] as const) {
+      const jd = jdUtFromInstant(utc);
+      for (const noiseSeconds of [-4e-5, 0, 4e-5]) {
+        expect(localFromJdUt(tzdb, zone, jd + noiseSeconds / 86400).instant, `${zone} ${noiseSeconds}`).toBe(
+          expected,
+        );
+      }
+    }
+  });
+});

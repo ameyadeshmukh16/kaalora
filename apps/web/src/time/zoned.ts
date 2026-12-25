@@ -45,3 +45,16 @@ export const TZDB_VERSION: string = BUNDLED_TZDB.version;
 
 /** UTC ISO string of an ISO instant (for the calculation record). */
 export const utcOf = (iso: string): string => instantFromJdUt(jdUtFromInstant(iso));
+
+/** IANA zone names in the bundled tzdb (canonical, sorted), for a custom place. */
+export const ZONE_NAMES: string[] = BUNDLED_TZDB.zoneNames();
+
+/** Whether the bundled tzdb knows a zone name, canonical or a link (e.g. "Asia/Calcutta", "UTC"). */
+export function isKnownZone(name: string): boolean {
+  try {
+    BUNDLED_TZDB.zone(name);
+    return true;
+  } catch {
+    return false;
+  }
+}

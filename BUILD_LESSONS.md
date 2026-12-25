@@ -120,3 +120,33 @@ Appended during and after each build session: what broke, what took longer than 
 - Draw ornaments as SVG `<symbol>`s and patterns defined once and reused with `<use>`; the toran, vines and bands cost a few KB, scale cleanly, need no network, and are hidden when printing.
 - Check the longest real label in every container that holds it: "Maharashtra" fitted on Today but was cut off on Hora & Lagna, where the picker had a narrower column.
 - When a preview server suddenly serves a blank page, ask it for one asset by hand before touching the app: here `vite preview` answered 404 to requests carrying `Sec-Fetch-Dest: script` while the build itself was fine.
+
+## 2026-12-25 (R2.1: Hora table)
+- A step that looks done (the horas were already computed for R1.2) still needs its own "done when" test: writing it found a real boundary bug.
+- Two root searches for the same event from different start points agree only to the solver's tolerance (here ~1 ms). When one value ends a period and the other starts the next, compute it once, the same way, so the boundary is one number; then test adjacent periods with exact equality, not a tolerance.
+- Test the edge from both sides at a small offset (±2 s around sunrise) and against the neighbouring day's table, not only against the day that contains the moment.
+
+## 2026-12-25 (R2.2: Rahu Kalam, Yamaganda, Gulika)
+- Write an expected rule table in the form a practitioner recognises (printed clock times for a 06:00-18:00 day) and convert it in the test: the primary user can check the table by eye, and it stays independent of the engine's segment numbers.
+- Check the hand-written table itself (whole segments, three different ones per day) before using it, so a typo fails loudly instead of silently matching a wrong engine.
+
+## 2026-12-25 (R2.3: Lagna spans and hourly table)
+- Measure before tuning a solver step: the shortest lagna sign by latitude (75 min at 37°, 3 min at 66°) showed the 5-minute grid is ample for India, and that monotonicity, not step size, is what makes bisection safe.
+- Build local clock hours by resolving each wall hour through the tzdb, not by stepping UT: gaps and repeats then come out right by construction.
+- Round before you classify: the formatter rounded to the millisecond but the offset lookup used the raw value, so an instant on a DST change was printed with the wrong offset. Any lookup keyed on an instant should use the same rounded value as its display.
+- Random historical dates find conventions you forgot: 1903 Delhi (UTC+05:21:10) is shown in UTC, so an invariant on the printed string had to read the wall time instead.
+- A flex child with `min-h-0` that was the last item can be squeezed once something is added after it; check the old sections in a screenshot when adding a new one.
+
+## 2026-12-25 (R2.4: Any Time view)
+- A gate that names a user-facing view ("Any Time matches the golden fixture") should run through the view's own code path: move the query building out of the hook into a pure function and test that, with the app's own place data, not only the engine call.
+- Validate time zone names against the tzdb's lookup (links included), not its canonical list: "UTC" and "Europe/Oslo" are links in 2026 tzdb, and users type them.
+- Compare instants as instants: the fixture writes UTC as "+00:00", the engine as "Z".
+- An error the UI must handle (no sunrise at a typed polar place) belongs on the engine's API surface; re-export it there rather than widening what the UI may import.
+
+## 2026-12-25 (R2.5: minimum hourly analysis)
+- Ask the practitioner the questions that decide the data shape (per clock hour or per Hora; aspects on the Lagna or between grahas; Rahu/Ketu rule) before writing the contract: each answer removed a design branch.
+- Put a tradition's rules in a table with its own id and keep the arithmetic generic; a test that plugs in a different table proves the next tradition will not need a code change.
+- Additive rule-table changes can keep the rule-set version when every existing table stays byte-identical; check that by regenerating from the source script and diffing.
+- Invariants that re-derive a result by plain counting from the report's own positions test the module without copying it; a hand-worked chart catches the off-by-one in "nth from own sign" that a re-derivation would share.
+- Truncate, not round, exact degrees shown next to a sign name: rounding 29° 59' 59.7" to 30° 00' 00" reads as the next sign.
+- Marathi ordinals change with the number and the noun's gender (3री दृष्टी, 4थे स्थान); one suffix for all is wrong.

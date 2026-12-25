@@ -115,3 +115,32 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** one Mandir gold palette (deep red, gold, leaf green, cream) in place of the four themes and the theme switcher; inline SVG ornaments (toran, side vines, temple arch with kalash and peacocks, lotus divider, lotus and kalash band, kairi and diya motifs); a red bottom bar on phones; Tiro Devanagari Marathi for headings in place of Lora; the same frame on every screen and the Morning Card.
 - **Course corrections:** a cut-off state name on one screen was found in screenshots and fixed; blank screenshots were traced to the preview server, not the app.
 - **Verification:** 97 engine and 38 web tests pass; format, lint and typecheck clean; every screen checked at phone and desktop width.
+
+## 2026-12-25: R2.1 Hora table (Claude Code)
+- **Prompt (user):** "I merged it, go ahead with R2.1"
+- **AI output:** `packages/engine/test/hora.test.ts` (03:00 belongs to the previous date's table; hand-written first day and night lords per weekday; hora edges at sunrise, sunset and next sunrise; ±2 s around sunrise) at four places including two DST changes.
+- **Course correction:** the exact-equality check between one day's last hora and the next day's first failed by 1 ms. The AI traced it to two separate sunrise searches and fixed the engine so a day's next sunrise is the next date's own sunrise, rather than loosening the test.
+- **Verification:** 113 engine and 38 web tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R2.2 kalams (Claude Code)
+- **Prompt (user):** "Go ahead with R2.2"
+- **AI output:** `packages/engine/test/kalam.test.ts`, the three kalams over all 7 weekdays at four places including two DST changes, against a hand-written table in its printed clock-time form; no engine change was needed.
+- **Verification:** 126 engine and 38 web tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R2.3 Lagna spans and hourly table (Claude Code)
+- **Prompt (user):** "Go ahead with R2.3"
+- **AI output:** contract v0.4 (`DayReport.lagnaHours`, `LagnaPosition`), `panchang/lagnaHours.ts`, `test/lagna.test.ts` (1 s verification, 10-second scan, DST days, 65°N), invariants for the table, an Hourly Lagna table on the Hora & Lagna screen.
+- **Course corrections:** a measurement of the shortest lagna sign by latitude replaced the open "revisit above 60°" note; DST-day rows exposed an offset bug in `localFromJdUt`, fixed in the time module with a regression test; a screenshot showed the new section overlapping the Hora grid, fixed.
+- **Verification:** 158 engine and 38 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
+
+## 2026-12-25: R2.4 Any Time view (Claude Code)
+- **Prompt (user):** "Go ahead with R2.4"
+- **AI output:** `apps/web/src/model/anyTime.ts` (query builder, refusal kinds, coordinate parsing and validation), City list or Coordinates on the Any Time screen, a polar "no sunrise" message, and `apps/web/test/anyTime.test.ts` (the primary user's Sangamner example against the golden fixture through the screen's path, typed coordinates, minute resolution, parsing and refusals).
+- **Course corrections:** time zone validation first rejected tzdb links ("UTC", "Europe/Oslo"); fixed to use the tzdb lookup.
+- **Verification:** 158 engine and 59 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
+
+## 2026-12-25: R2.5 Minimum hourly analysis (Claude Code)
+- **Prompt (user):** the primary user's answers on the R2.5 contents (all four items plus Moon degree and pada, Lagna degree per hour integrated in the hourly table; Lagna Drishti and Graha-to-Graha Drishti as separate sections with signs and houses aspected; one row per clock hour; Parashari aspects, whole sign, Rahu and Ketu off; modular for later rule sets).
+- **AI output:** contract v0.5, a `drishti` rule table (`PARASHARI-WHOLE-SIGN-1`) generated from `reference/names.py`, `panchang/drishti.ts` and `panchang/positions.ts`, the hourly rows' analysis, `test/drishti.test.ts` and invariants, the extended hourly table and an Hour analysis panel on Hora & Lagna.
+- **Course corrections:** the phone screenshot showed the aspects table overflowing, fixed by stacking the receiving grahas; Marathi ordinals made number- and gender-aware.
+- **Verification:** 177 engine and 61 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.

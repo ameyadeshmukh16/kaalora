@@ -154,6 +154,41 @@ export const UI_STRINGS = {
     nightHoras: { en: "Night Horas (Sunset to Next Sunrise)", mr: "रात्रीचे होरा (सूर्यास्त ते पुढील सूर्योदय)" }, // mr: for review
     lagnaHeading: { en: "Lagna Spans", mr: "लग्न वेळा" }, // mr: for review
     lagnaLordLabel: { en: "Lagna lord", mr: "लग्नेश" }, // mr: for review
+    lagnaHoursHeading: { en: "Hourly Lagna and analysis", mr: "तासागणिक लग्न व विश्लेषण" }, // mr: for review
+    lagnaHoursHelp: {
+      en: "At each clock hour: the Lagna, the Lagnesh house, the Moon, Jupiter, Saturn and Mars, and Graha Drishti.",
+      mr: "प्रत्येक तासाला: लग्न, लग्नेशाचे स्थान, चंद्र, गुरु, शनी व मंगळ, आणि ग्रह दृष्टी.",
+    }, // mr: for review
+    colTime: { en: "Time", mr: "वेळ" }, // mr: for review
+    colLagna: { en: "Lagna", mr: "लग्न" }, // mr: for review
+    colGrahasInLagna: { en: "Grahas in Lagna", mr: "लग्नातील ग्रह" }, // mr: for review
+    inLagna: { en: "in Lagna", mr: "लग्नात" }, // mr: for review
+    colLagnesh: { en: "Lagnesh", mr: "लग्नेश" }, // mr: for review
+    colLagnaDrishti: { en: "Drishti on Lagna", mr: "लग्नावर दृष्टी" }, // mr: for review
+    analysisHeading: { en: "Hour analysis", mr: "तासाचे विश्लेषण" }, // mr: for review
+    analysisHelp: {
+      en: "For the selected hour. Tap a row in the table below to change the hour.",
+      mr: "निवडलेल्या तासासाठी. तास बदलण्यासाठी खालील तक्त्यातील ओळ निवडा.",
+    }, // mr: for review
+    positionsHeading: { en: "Positions", mr: "स्थिती" }, // mr: for review
+    lagneshIn: { en: "Lagnesh in", mr: "लग्नेश" }, // mr: for review
+    lagnaDrishtiHeading: { en: "Lagna Drishti", mr: "लग्न दृष्टी" }, // mr: for review
+    lagnaDrishtiHelp: {
+      en: "Grahas whose aspect falls on the Lagna sign.",
+      mr: "ज्या ग्रहांची दृष्टी लग्न राशीवर पडते.",
+    }, // mr: for review
+    grahaDrishtiHeading: { en: "Graha-to-Graha Drishti", mr: "ग्रह-ग्रह दृष्टी" }, // mr: for review
+    grahaDrishtiHelp: {
+      en: "Aspects that fall on another graha's sign.",
+      mr: "दुसऱ्या ग्रहाच्या राशीवर पडणाऱ्या दृष्टी.",
+    }, // mr: for review
+    drishtiCastHeading: { en: "Signs and houses aspected", mr: "दृष्टी पडणाऱ्या राशी व स्थाने" }, // mr: for review
+    aspectWord: { en: "aspect", mr: "दृष्टी" }, // mr: for review
+    noDrishti: { en: "None this hour", mr: "या तासाला नाही" }, // mr: for review
+    drishtiRulesNote: {
+      en: "Parashari aspects, whole sign, counted from the graha's own sign. Rahu and Ketu aspects are off in this version.",
+      mr: "पाराशरी दृष्टी, संपूर्ण राशी पद्धत, ग्रहाच्या स्वतःच्या राशीपासून मोजून. या आवृत्तीत राहू व केतू दृष्टी बंद आहेत.",
+    }, // mr: for review
     horaNumber: { en: "Hora", mr: "होरा" }, // mr: for review
     showingFor: { en: "Highlighting time", mr: "संदर्भ वेळ" }, // mr: for review
     jumpToToday: { en: "Change time on Today", mr: "आजच्या पानावर वेळ बदला" }, // mr: for review
@@ -175,6 +210,30 @@ export const UI_STRINGS = {
       mr: "ही वेळ उन्हाळी वेळबदलात येते (अस्तित्वात नाही किंवा दोनदा येते). दुसरे मिनिट निवडा.",
     }, // mr: for review
     returnToNow: { en: "Use the current time", mr: "सध्याची वेळ घ्या" }, // mr: for review
+    noSunriseTitle: { en: "No sunrise here on this date", mr: "या दिवशी येथे सूर्योदय नाही" }, // mr: for review
+    noSunriseBody: {
+      en: "The Hora needs the Hindu day, which starts at sunrise; at this latitude the Sun does not rise or set on this date (polar day or night).",
+      mr: "होरा हिंदू दिवसावर, म्हणजे सूर्योदयावर अवलंबून आहे; या अक्षांशावर या दिवशी सूर्य उगवत किंवा मावळत नाही (ध्रुवीय दिवस किंवा रात्र).",
+    }, // mr: for review
+    placeModeList: { en: "City list", mr: "शहर यादी" }, // mr: for review
+    placeModeCustom: { en: "Coordinates", mr: "अक्षांश-रेखांश" }, // mr: for review
+    placeName: { en: "Place name", mr: "ठिकाणाचे नाव" }, // mr: for review
+    latitude: { en: "Latitude", mr: "अक्षांश" }, // mr: for review
+    longitude: { en: "Longitude", mr: "रेखांश" }, // mr: for review
+    timeZone: { en: "Time zone", mr: "वेळ क्षेत्र" }, // mr: for review
+    latitudeHint: {
+      en: "Degrees, north positive: 19.567 or 19.567 N",
+      mr: "अंश, उत्तर धन: 19.567 किंवा 19.567 N",
+    }, // mr: for review
+    longitudeHint: {
+      en: "Degrees, east positive: 74.211 or 74.211 E",
+      mr: "अंश, पूर्व धन: 74.211 किंवा 74.211 E",
+    }, // mr: for review
+    fieldInvalid: { en: "Check this value", mr: "ही किंमत तपासा" }, // mr: for review
+    customNote: {
+      en: "Used exactly as typed, at sea level (elevation 0 m).",
+      mr: "जशी लिहिली तशीच वापरली जाते, समुद्रसपाटीवर (उंची 0 मी).",
+    }, // mr: for review
     summaryHeading: { en: "Moment Summary", mr: "वेळेचा सारांश" }, // mr: for review
     horaLabel: { en: "Hora", mr: "होरा" }, // mr: for review
     lagnaLabel: { en: "Lagna", mr: "लग्न" }, // mr: for review

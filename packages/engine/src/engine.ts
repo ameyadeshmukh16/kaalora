@@ -14,15 +14,14 @@ import {
 } from "./ephemeris/sidereal.ts";
 import { type EphemerisSource, type LoadOptions, SwissEph } from "./ephemeris/swe.ts";
 import {
-  degreeInSign,
   karanaIndex,
   nakshatraIndex,
-  padaOf,
   pakshaOf,
   signIndex,
   tithiIndex,
   yogaIndex,
 } from "./panchang/elements.ts";
+import { grahaPositionOf } from "./panchang/positions.ts";
 import {
   CYCLE_STEP_MINUTES,
   elementIndexFn,
@@ -30,6 +29,7 @@ import {
   type PanchangElement,
 } from "./events/cycles.ts";
 import { spansCovering } from "./events/spans.ts";
+import { lagnaHoursOf, lagnaPositionOf } from "./panchang/lagnaHours.ts";
 import { cleanWindowsOf, hinduDayAt, hinduDayFor, horaAt, horaOf, kalamsOf } from "./panchang/hinduDay.ts";
 import { entryAt, named, RULES } from "./rules/ruleSet.ts";
 import { BUNDLED_TZDB } from "./time/bundledTzdb.ts";
@@ -48,6 +48,9 @@ import type {
   Place,
   Span,
 } from "./types.ts";
+
+/** Thrown where the Sun does not rise and set (polar day or night); part of the API surface. */
+export { NoSunriseError } from "./panchang/hinduDay.ts";
 
 export const ENGINE_VERSION: string = packageJson.version;
 
@@ -102,22 +105,7 @@ export class Engine implements KaaloraEngine {
       node: conventions.node,
       ephemeris,
     });
-    const grahas: GrahaPosition[] = positions.grahas.map((g) => ({
-      graha: g.graha,
-      longitude: g.lonDeg,
-      sign: named(RULES.rashi, signIndex(g.lonDeg)),
-      degreeInSign: degreeInSign(g.lonDeg),
-      nakshatra: named(RULES.nakshatra, nakshatraIndex(g.lonDeg)),
-      pada: padaOf(g.lonDeg),
-      speedDegPerDay: g.lonSpeedDegPerDay,
-      motion:
-        Math.abs(g.lonSpeedDegPerDay) < RULES.stationarySpeedDegPerDay
-          ? "STATIONARY"
-          : g.lonSpeedDegPerDay < 0
-            ? "RETROGRADE"
-            : "DIRECT",
-      classification: "CALCULATED",
-    }));
+    const grahas: GrahaPosition[] = positions.grahas.map(grahaPositionOf);
 
     const {
       sunDeg,
@@ -125,7 +113,6 @@ export class Engine implements KaaloraEngine {
       ephemerisUsed: sunMoonUsed,
     } = siderealSunMoon(swe, jdUt, conventions.ayanamsha, ephemeris);
     const ascDeg = siderealAscendantDeg(swe, jdUt, q.place, conventions.ayanamsha);
-    const lagnaSign = signIndex(ascDeg);
     const day = hinduDayAt(swe, this.tzdb, q.place, jdUt, conventions.sunrise, ephemeris);
     const tithi = tithiIndex(sunDeg, moonDeg);
 
@@ -133,12 +120,7 @@ export class Engine implements KaaloraEngine {
     return {
       query: q,
       grahas,
-      lagna: {
-        longitude: ascDeg,
-        sign: named(RULES.rashi, lagnaSign),
-        lord: entryAt(RULES.rashiLord, lagnaSign),
-        degreeInSign: degreeInSign(ascDeg),
-      },
+      lagna: lagnaPositionOf(ascDeg),
       hora: horaAt(this.tzdb, q.place, day, jdUt),
       tithi: { ...named(RULES.tithi, tithi), paksha: pakshaOf(tithi) },
       nakshatra: named(RULES.nakshatra, nakshatraIndex(moonDeg)),
@@ -154,7 +136,7 @@ export class Engine implements KaaloraEngine {
 
   /**
    * The Hindu day of `q.localDate` (its sunrise to the next sunrise): every Panchang span touching it,
-   * extended to its true start and end, plus horas, kalams, clean windows and lagna spans. Throws NoSunriseError
+   * extended to its true start and end, plus horas, kalams, clean windows, lagna spans and the hourly Lagna table with its analysis. Throws NoSunriseError
    * where the Sun does not rise and set (polar day or night).
    */
   day(q: DayQuery): DayReport {
@@ -197,6 +179,12 @@ export class Engine implements KaaloraEngine {
       classification: "CALCULATED" as const,
     }));
 
+    const lagnaHours = lagnaHoursOf(swe, this.tzdb, place, from, until, {
+      ayanamsha: conventions.ayanamsha,
+      node: conventions.node,
+      ephemeris,
+    });
+
     return {
       query: q,
       sun: {
@@ -218,11 +206,13 @@ export class Engine implements KaaloraEngine {
       kalams: kalamsOf(this.tzdb, place, day),
       cleanWindows: cleanWindowsOf(this.tzdb, place, day),
       lagnaSpans,
+      lagnaHours: lagnaHours.rows,
+      drishtiRules: RULES.drishti.id,
       record: this.record(
         swe,
         conventions,
         place,
-        worst([atSunrise.ephemerisUsed, atNextSunrise.ephemerisUsed]),
+        worst([atSunrise.ephemerisUsed, atNextSunrise.ephemerisUsed, ...lagnaHours.ephemerisUsed]),
         {},
       ),
     };
