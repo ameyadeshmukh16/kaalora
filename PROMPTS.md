@@ -83,3 +83,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** stricter contract invariants (Ketu/Rahu, pada and sign consistency, motion, element advance by one, contiguous spans, hora sequence and lengths, kalam placement, tithi/karana alignment) and a test running them over 1,000 moments and about 320 days at seven places, 1900-2099, including DST-change days and a polar place.
 - **Course correction:** the first run failed the tithi/karana alignment check. The AI measured the gap (at most 33 ms) before changing the check, so it was confirmed as solver precision rather than loosened to hide a bug.
 - **Verification:** 82 tests pass; format, lint and typecheck clean. No engine bug found.
+
+## 2026-12-25: R1.4 JPL Horizons conformance (Claude Code)
+- **AI output:** a one-time Horizons fetch script (TT, geocentric, quantities 1 and 31, 7 bodies, 151 seeded instants 1800-2400), an offline test, and a report with the error distribution per body and century.
+- **Finding:** the contract quantity differed by up to 1.185″ (2399), above the brief's expectation. The AI did not tune anything. It noticed the difference was identical for all bodies, read Horizons' own definition (IAU76/80), fitted a line (−0.279″/century), and added a frame-free ICRF check, which agrees within 0.002″. Status: explained (precession model), defaults kept.
+- **Course corrections:** chunked the Horizons requests after an HTTP 502; a first idea (`SEFLG_JPLHOR_APPROX`) changed nothing and was dropped as an explanation; a unit slip in the report text was fixed before committing.
+- **Verification:** 87 tests pass; format, lint and typecheck clean.

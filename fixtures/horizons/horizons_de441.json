@@ -1,0 +1,7523 @@
+{
+ "contract": {
+  "timeScale": "TT",
+  "center": "500@399 (geocentric)",
+  "quantity": "31: apparent ecliptic longitude and latitude of date (Horizons: IAU76/80)",
+  "frameFreeCheck": "1: astrometric RA/Dec, ICRF (light-time only); swe J2000|EQUATORIAL|ICRS|NOABERR|NOGDEFL",
+  "sweFlags": "SEFLG_SWIEPH, apparent (default), tropical",
+  "targets": "Sun, Moon, planetary system barycentres"
+ },
+ "horizons": {
+  "api": "https://ssd.jpl.nasa.gov/api/horizons.api",
+  "signature": {
+   "version": "1.2",
+   "source": "NASA/JPL Horizons API"
+  },
+  "retrievedAt": "2026-12-25T04:32:35+00:00"
+ },
+ "sample": {
+  "seed": 20261225,
+  "count": 151,
+  "jdTtFirst": 2378497.5,
+  "jdTtLast": 2597640.5
+ },
+ "bodies": {
+  "SUN": {
+   "horizonsCommand": "10",
+   "sweBody": 0,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:31:27 2026 Pasadena, USA      / Horizons",
+    "Target body name: Sun (10)                        {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 281.582355322,
+     "decIcrfDeg": -23.036925534,
+     "lonDeg": 277.9081865,
+     "latDeg": 1.2e-06
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 25.201157044,
+     "decIcrfDeg": 10.473782738,
+     "lonDeg": 24.4530425,
+     "latDeg": 8.61e-05
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 89.516362355,
+     "decIcrfDeg": 23.463704554,
+     "lonDeg": 86.8667087,
+     "latDeg": 5.4e-05
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 219.668173936,
+     "decIcrfDeg": -15.48608601,
+     "lonDeg": 219.8419235,
+     "latDeg": -0.0001718
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 166.879927707,
+     "decIcrfDeg": 5.624108402,
+     "lonDeg": 163.5170664,
+     "latDeg": -0.0001788
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 141.032929682,
+     "decIcrfDeg": 15.263373063,
+     "lonDeg": 136.4651295,
+     "latDeg": -0.000125
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 8.960951188,
+     "decIcrfDeg": 3.868835934,
+     "lonDeg": 7.6540225,
+     "latDeg": 0.0001263
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 33.729522852,
+     "decIcrfDeg": 13.549495737,
+     "lonDeg": 33.9488875,
+     "latDeg": 0.0001063
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 344.370753277,
+     "decIcrfDeg": -6.666675937,
+     "lonDeg": 341.024669,
+     "latDeg": -0.0001706
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 17.875480681,
+     "decIcrfDeg": 7.588536634,
+     "lonDeg": 17.3714373,
+     "latDeg": -2.29e-05
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 281.684802331,
+     "decIcrfDeg": -23.021255751,
+     "lonDeg": 278.8917354,
+     "latDeg": -4.1e-05
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 273.229103256,
+     "decIcrfDeg": -23.423178263,
+     "lonDeg": 271.1239946,
+     "latDeg": -0.0001254
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 214.320044043,
+     "decIcrfDeg": -13.748161006,
+     "lonDeg": 214.8274635,
+     "latDeg": -5.2e-06
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 154.470886081,
+     "decIcrfDeg": 10.590566669,
+     "lonDeg": 150.6953462,
+     "latDeg": 5.59e-05
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 358.762093059,
+     "decIcrfDeg": -0.535710286,
+     "lonDeg": 356.9167405,
+     "latDeg": -0.0001268
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 287.907963231,
+     "decIcrfDeg": -22.433640284,
+     "lonDeg": 284.8057154,
+     "latDeg": -0.0001746
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 349.440128651,
+     "decIcrfDeg": -4.544745758,
+     "lonDeg": 346.8099236,
+     "latDeg": 9.66e-05
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 79.059241963,
+     "decIcrfDeg": 23.073185205,
+     "lonDeg": 78.3134914,
+     "latDeg": -0.0001599
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 100.215878984,
+     "decIcrfDeg": 23.120961145,
+     "lonDeg": 97.8478907,
+     "latDeg": 9.84e-05
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 33.767499525,
+     "decIcrfDeg": 13.558748754,
+     "lonDeg": 34.5578981,
+     "latDeg": 0.0001074
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 86.192378468,
+     "decIcrfDeg": 23.405981785,
+     "lonDeg": 85.12795,
+     "latDeg": -1.21e-05
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 42.602165094,
+     "decIcrfDeg": 16.365874791,
+     "lonDeg": 43.7023292,
+     "latDeg": 7.86e-05
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 75.224151366,
+     "decIcrfDeg": 22.756444593,
+     "lonDeg": 75.0813303,
+     "latDeg": 9.21e-05
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 143.963364825,
+     "decIcrfDeg": 14.315634963,
+     "lonDeg": 140.327484,
+     "latDeg": 2.86e-05
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 219.218653214,
+     "decIcrfDeg": -15.338033608,
+     "lonDeg": 220.5075388,
+     "latDeg": -6.45e-05
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 98.875957162,
+     "decIcrfDeg": 23.19892755,
+     "lonDeg": 97.0139889,
+     "latDeg": 0.0001254
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 43.947551316,
+     "decIcrfDeg": 16.754075007,
+     "lonDeg": 45.3138734,
+     "latDeg": -8.36e-05
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 27.866292334,
+     "decIcrfDeg": 11.461561353,
+     "lonDeg": 28.9159274,
+     "latDeg": -6.9e-06
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 199.659229662,
+     "decIcrfDeg": -8.302662915,
+     "lonDeg": 200.3328563,
+     "latDeg": 5.85e-05
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 228.528572272,
+     "decIcrfDeg": -18.003463421,
+     "lonDeg": 230.0934746,
+     "latDeg": 0.0001612
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 37.424678725,
+     "decIcrfDeg": 14.76626409,
+     "lonDeg": 39.0065228,
+     "latDeg": -0.0001349
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 58.277558622,
+     "decIcrfDeg": 20.249783052,
+     "lonDeg": 59.6684442,
+     "latDeg": 5.54e-05
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 10.538151677,
+     "decIcrfDeg": 4.535425591,
+     "lonDeg": 10.8365124,
+     "latDeg": -2.01e-05
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 155.105046798,
+     "decIcrfDeg": 10.345113462,
+     "lonDeg": 152.574714,
+     "latDeg": -0.000112
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 241.452015156,
+     "decIcrfDeg": -20.853445656,
+     "lonDeg": 242.9599009,
+     "latDeg": -0.0001172
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 55.62271356,
+     "decIcrfDeg": 19.691084719,
+     "lonDeg": 57.5648248,
+     "latDeg": -0.0002186
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 86.342020992,
+     "decIcrfDeg": 23.399338904,
+     "lonDeg": 86.3244708,
+     "latDeg": -0.0002804
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 136.973265299,
+     "decIcrfDeg": 16.481665339,
+     "lonDeg": 134.2027682,
+     "latDeg": -4.55e-05
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 332.980559156,
+     "decIcrfDeg": -11.143133216,
+     "lonDeg": 330.7473127,
+     "latDeg": -4.33e-05
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 322.275222071,
+     "decIcrfDeg": -14.857627745,
+     "lonDeg": 319.7527724,
+     "latDeg": 8.64e-05
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 256.718412849,
+     "decIcrfDeg": -22.8783259,
+     "lonDeg": 257.7194015,
+     "latDeg": -0.0001575
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 252.497872933,
+     "decIcrfDeg": -22.463960036,
+     "lonDeg": 253.852892,
+     "latDeg": 0.0002641
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 281.288163619,
+     "decIcrfDeg": -23.03331004,
+     "lonDeg": 280.3681519,
+     "latDeg": 0.0002381
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 209.3695355,
+     "decIcrfDeg": -12.003741026,
+     "lonDeg": 211.6137891,
+     "latDeg": -0.0001632
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 219.550839182,
+     "decIcrfDeg": -15.430443917,
+     "lonDeg": 222.3762446,
+     "latDeg": 7.2e-06
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 234.878316962,
+     "decIcrfDeg": -19.521055637,
+     "lonDeg": 237.6438001,
+     "latDeg": 0.0001647
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 332.217563099,
+     "decIcrfDeg": -11.422681073,
+     "lonDeg": 330.6443333,
+     "latDeg": -4.16e-05
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 241.582570559,
+     "decIcrfDeg": -20.867171168,
+     "lonDeg": 244.1588657,
+     "latDeg": 0.0001842
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 199.331052751,
+     "decIcrfDeg": -8.16452409,
+     "lonDeg": 201.560275,
+     "latDeg": -0.0001865
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 147.833754837,
+     "decIcrfDeg": 12.993710795,
+     "lonDeg": 146.2896436,
+     "latDeg": 0.0001409
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 310.926374749,
+     "decIcrfDeg": -18.132088766,
+     "lonDeg": 309.2268365,
+     "latDeg": 0.0001611
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 205.822040183,
+     "decIcrfDeg": -10.690060502,
+     "lonDeg": 208.5383127,
+     "latDeg": 4.32e-05
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 203.112083863,
+     "decIcrfDeg": -9.654036419,
+     "lonDeg": 205.7415723,
+     "latDeg": 0.0001158
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 121.366551185,
+     "decIcrfDeg": 20.30714464,
+     "lonDeg": 120.0887734,
+     "latDeg": -9.34e-05
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 189.350116001,
+     "decIcrfDeg": -4.026925811,
+     "lonDeg": 191.0448894,
+     "latDeg": -0.0001377
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 65.860038655,
+     "decIcrfDeg": 21.576502621,
+     "lonDeg": 68.6392529,
+     "latDeg": -0.0001247
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 221.081263905,
+     "decIcrfDeg": -15.89476378,
+     "lonDeg": 224.5442778,
+     "latDeg": -2.4e-06
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 273.892180585,
+     "decIcrfDeg": -23.38059615,
+     "lonDeg": 274.6979656,
+     "latDeg": 4.7e-06
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 296.522350078,
+     "decIcrfDeg": -21.193087663,
+     "lonDeg": 295.7466449,
+     "latDeg": 5.38e-05
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 62.803933955,
+     "decIcrfDeg": 21.077070566,
+     "lonDeg": 65.9760988,
+     "latDeg": 0.0001954
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 218.267723257,
+     "decIcrfDeg": -15.021186766,
+     "lonDeg": 221.9353523,
+     "latDeg": 0.0001859
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 128.864495829,
+     "decIcrfDeg": 18.644351445,
+     "lonDeg": 127.7784206,
+     "latDeg": 0.0001725
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 182.438489167,
+     "decIcrfDeg": -1.054970971,
+     "lonDeg": 184.0756276,
+     "latDeg": -0.0001974
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 256.8854179,
+     "decIcrfDeg": -22.877188774,
+     "lonDeg": 259.4742766,
+     "latDeg": 4.76e-05
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 38.81024744,
+     "decIcrfDeg": 15.190350646,
+     "lonDeg": 42.8378644,
+     "latDeg": 0.0001193
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 276.638846066,
+     "decIcrfDeg": -23.284001081,
+     "lonDeg": 277.7078915,
+     "latDeg": 8.58e-05
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 120.215194514,
+     "decIcrfDeg": 20.52530828,
+     "lonDeg": 119.7707116,
+     "latDeg": -5.09e-05
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 343.617628589,
+     "decIcrfDeg": -6.968132867,
+     "lonDeg": 343.8959454,
+     "latDeg": -9.09e-05
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 163.275561024,
+     "decIcrfDeg": 7.107828159,
+     "lonDeg": 163.5366823,
+     "latDeg": -9.99e-05
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 56.50015801,
+     "decIcrfDeg": 19.861415263,
+     "lonDeg": 60.4895736,
+     "latDeg": -4.18e-05
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 345.328186696,
+     "decIcrfDeg": -6.263252333,
+     "lonDeg": 345.9552341,
+     "latDeg": -0.0001056
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 0.013660525,
+     "decIcrfDeg": 0.003993604,
+     "lonDeg": 2.0136828,
+     "latDeg": 1.55e-05
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 37.69088881,
+     "decIcrfDeg": 14.832334933,
+     "lonDeg": 42.0979583,
+     "latDeg": 0.0001557
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 45.65037796,
+     "decIcrfDeg": 17.208345628,
+     "lonDeg": 50.2113513,
+     "latDeg": -3.41e-05
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 223.261958557,
+     "decIcrfDeg": -16.531458865,
+     "lonDeg": 227.8957316,
+     "latDeg": 0.0001918
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 112.071525954,
+     "decIcrfDeg": 21.870563474,
+     "lonDeg": 112.6231987,
+     "latDeg": 7.85e-05
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 198.648482552,
+     "decIcrfDeg": -7.882881961,
+     "lonDeg": 202.436892,
+     "latDeg": 9.5e-05
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 38.7305861,
+     "decIcrfDeg": 15.159382398,
+     "lonDeg": 43.5380143,
+     "latDeg": -0.000159
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 128.994792986,
+     "decIcrfDeg": 18.604250786,
+     "lonDeg": 129.0145222,
+     "latDeg": -0.0002057
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 216.815718718,
+     "decIcrfDeg": -14.546920078,
+     "lonDeg": 221.6267278,
+     "latDeg": -6.81e-05
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 237.845623848,
+     "decIcrfDeg": -20.134406137,
+     "lonDeg": 242.4760764,
+     "latDeg": 6.22e-05
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 175.464257211,
+     "decIcrfDeg": 1.964110433,
+     "lonDeg": 177.5257175,
+     "latDeg": 0.0001662
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 17.177394905,
+     "decIcrfDeg": 7.286056178,
+     "lonDeg": 21.091537,
+     "latDeg": -0.0002406
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 187.790215916,
+     "decIcrfDeg": -3.356900524,
+     "lonDeg": 191.002441,
+     "latDeg": 7.88e-05
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 110.865319465,
+     "decIcrfDeg": 22.031592958,
+     "lonDeg": 111.8757983,
+     "latDeg": -3.6e-06
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 107.977068519,
+     "decIcrfDeg": 22.387503762,
+     "lonDeg": 109.2058878,
+     "latDeg": -0.0001724
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 66.287976168,
+     "decIcrfDeg": 21.624988811,
+     "lonDeg": 70.8574526,
+     "latDeg": -0.0001703
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 317.090292788,
+     "decIcrfDeg": -16.428198826,
+     "lonDeg": 317.4488401,
+     "latDeg": -0.0001297
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 48.951493966,
+     "decIcrfDeg": 18.082926534,
+     "lonDeg": 54.2185061,
+     "latDeg": 9.5e-05
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 343.582349268,
+     "decIcrfDeg": -6.979646182,
+     "lonDeg": 345.1282425,
+     "latDeg": 0.0001823
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 70.601921841,
+     "decIcrfDeg": 22.213129749,
+     "lonDeg": 75.1677141,
+     "latDeg": -0.0002548
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 143.627363633,
+     "decIcrfDeg": 14.402131333,
+     "lonDeg": 144.4068746,
+     "latDeg": 3.56e-05
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 291.046745324,
+     "decIcrfDeg": -22.002572135,
+     "lonDeg": 292.612971,
+     "latDeg": 8.2e-05
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 10.29308072,
+     "decIcrfDeg": 4.420470125,
+     "lonDeg": 14.3594152,
+     "latDeg": 2.38e-05
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 290.900489705,
+     "decIcrfDeg": -22.021392934,
+     "lonDeg": 292.5681587,
+     "latDeg": 2.42e-05
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 352.777370761,
+     "decIcrfDeg": -3.118755936,
+     "lonDeg": 355.4736476,
+     "latDeg": -1.42e-05
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 109.863628941,
+     "decIcrfDeg": 22.154500906,
+     "lonDeg": 111.7226191,
+     "latDeg": 3.66e-05
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 330.40512823,
+     "decIcrfDeg": -12.070270013,
+     "lonDeg": 331.6928711,
+     "latDeg": 0.0001339
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 82.362137989,
+     "decIcrfDeg": 23.220900177,
+     "lonDeg": 86.4667986,
+     "latDeg": -7.01e-05
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 204.908806477,
+     "decIcrfDeg": -10.329340612,
+     "lonDeg": 210.3263491,
+     "latDeg": 0.0001614
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 233.081052373,
+     "decIcrfDeg": -19.087765514,
+     "lonDeg": 238.9016251,
+     "latDeg": 0.0001804
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 335.733267779,
+     "decIcrfDeg": -10.090422402,
+     "lonDeg": 337.4141178,
+     "latDeg": 0.0002178
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 72.365463121,
+     "decIcrfDeg": 22.416447673,
+     "lonDeg": 77.3171754,
+     "latDeg": 0.0001217
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 142.893246301,
+     "decIcrfDeg": 14.638288535,
+     "lonDeg": 144.0835145,
+     "latDeg": -0.0002004
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 161.025874233,
+     "decIcrfDeg": 8.014872996,
+     "lonDeg": 163.0687332,
+     "latDeg": 0.0002543
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 3.19381494,
+     "decIcrfDeg": 1.377757445,
+     "lonDeg": 7.1060391,
+     "latDeg": -1.5e-05
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 200.612700137,
+     "decIcrfDeg": -8.660875376,
+     "lonDeg": 205.9619898,
+     "latDeg": -9.15e-05
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 49.536202669,
+     "decIcrfDeg": 18.225136274,
+     "lonDeg": 55.6460885,
+     "latDeg": 3.43e-05
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 357.555956991,
+     "decIcrfDeg": -1.061427554,
+     "lonDeg": 1.0652686,
+     "latDeg": -0.0001745
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 340.294510354,
+     "decIcrfDeg": -8.3068097,
+     "lonDeg": 342.4394813,
+     "latDeg": 7.92e-05
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 63.645004428,
+     "decIcrfDeg": 21.196727041,
+     "lonDeg": 69.3427911,
+     "latDeg": 0.0001156
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 98.189838436,
+     "decIcrfDeg": 23.191326245,
+     "lonDeg": 101.3182823,
+     "latDeg": 0.0001098
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 284.524895426,
+     "decIcrfDeg": -22.733581029,
+     "lonDeg": 287.2026482,
+     "latDeg": 0.0001341
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 60.735831994,
+     "decIcrfDeg": 20.683491918,
+     "lonDeg": 66.6303007,
+     "latDeg": -0.0001219
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 19.720785593,
+     "decIcrfDeg": 8.304901036,
+     "lonDeg": 25.2842285,
+     "latDeg": -7.63e-05
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 169.342199965,
+     "decIcrfDeg": 4.579957584,
+     "lonDeg": 172.5246141,
+     "latDeg": -0.0001623
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 206.780059722,
+     "decIcrfDeg": -11.029765419,
+     "lonDeg": 212.9595468,
+     "latDeg": -0.0001214
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 122.362418393,
+     "decIcrfDeg": 20.08040506,
+     "lonDeg": 124.4182279,
+     "latDeg": -0.0002664
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 295.03473479,
+     "decIcrfDeg": -21.410651152,
+     "lonDeg": 297.4767571,
+     "latDeg": -3.65e-05
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 260.509676822,
+     "decIcrfDeg": -23.112313872,
+     "lonDeg": 265.5663533,
+     "latDeg": 0.0001509
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 53.333195025,
+     "decIcrfDeg": 19.138092877,
+     "lonDeg": 60.09636,
+     "latDeg": -0.00012
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 62.591487962,
+     "decIcrfDeg": 21.011160205,
+     "lonDeg": 68.9903286,
+     "latDeg": -7.77e-05
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 6.697591856,
+     "decIcrfDeg": 2.88438179,
+     "lonDeg": 11.7721162,
+     "latDeg": 8.07e-05
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 301.207505256,
+     "decIcrfDeg": -20.310309168,
+     "lonDeg": 303.5841475,
+     "latDeg": 6.51e-05
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 355.888114269,
+     "decIcrfDeg": -1.781702425,
+     "lonDeg": 0.0632581,
+     "latDeg": 6.22e-05
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 42.593233864,
+     "decIcrfDeg": 16.31820977,
+     "lonDeg": 49.6081704,
+     "latDeg": -0.0002073
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 41.537626759,
+     "decIcrfDeg": 16.005436358,
+     "lonDeg": 48.6015257,
+     "latDeg": 0.0002674
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 208.703810653,
+     "decIcrfDeg": -11.734461337,
+     "lonDeg": 215.490564,
+     "latDeg": 0.0001724
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 176.775290845,
+     "decIcrfDeg": 1.399103704,
+     "lonDeg": 181.2414919,
+     "latDeg": -1.6e-05
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 108.184765862,
+     "decIcrfDeg": 22.344633601,
+     "lonDeg": 111.6345804,
+     "latDeg": -3.47e-05
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 105.011283518,
+     "decIcrfDeg": 22.678813331,
+     "lonDeg": 108.7095347,
+     "latDeg": -2.4e-05
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 10.577794615,
+     "decIcrfDeg": 4.535215359,
+     "lonDeg": 16.4549163,
+     "latDeg": -0.0001124
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 119.842441107,
+     "decIcrfDeg": 20.569671444,
+     "lonDeg": 122.7731783,
+     "latDeg": -0.0001365
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 289.816425918,
+     "decIcrfDeg": -22.146373292,
+     "lonDeg": 293.3125765,
+     "latDeg": 0.0001718
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 0.820668362,
+     "decIcrfDeg": 0.34954179,
+     "lonDeg": 5.9071448,
+     "latDeg": -0.0001219
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 60.854089032,
+     "decIcrfDeg": 20.694576366,
+     "lonDeg": 67.9892001,
+     "latDeg": 0.0001426
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 216.952462418,
+     "decIcrfDeg": -14.572395047,
+     "lonDeg": 224.450603,
+     "latDeg": -3.5e-05
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 93.832597845,
+     "decIcrfDeg": 23.345532336,
+     "lonDeg": 98.6408112,
+     "latDeg": 9.44e-05
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 108.841034917,
+     "decIcrfDeg": 22.264771507,
+     "lonDeg": 112.5753807,
+     "latDeg": 8.11e-05
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 290.830726361,
+     "decIcrfDeg": -22.014517112,
+     "lonDeg": 294.441457,
+     "latDeg": -0.0002813
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 317.987106427,
+     "decIcrfDeg": -16.149788872,
+     "lonDeg": 320.7411245,
+     "latDeg": 6.62e-05
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 44.934474821,
+     "decIcrfDeg": 16.984633989,
+     "lonDeg": 52.655282,
+     "latDeg": 0.0002346
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 153.346384904,
+     "decIcrfDeg": 10.985729757,
+     "lonDeg": 156.6743236,
+     "latDeg": 0.0001643
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 164.135304866,
+     "decIcrfDeg": 6.748534809,
+     "lonDeg": 168.1839264,
+     "latDeg": -5.67e-05
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 126.314299538,
+     "decIcrfDeg": 19.217161414,
+     "lonDeg": 129.4406782,
+     "latDeg": 0.0002948
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 277.331186728,
+     "decIcrfDeg": -23.218369951,
+     "lonDeg": 282.2050081,
+     "latDeg": -5.97e-05
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 229.601008889,
+     "decIcrfDeg": -18.226566222,
+     "lonDeg": 237.5167181,
+     "latDeg": 6.24e-05
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 310.055885409,
+     "decIcrfDeg": -18.319835517,
+     "lonDeg": 313.1712391,
+     "latDeg": 9.31e-05
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 145.247234297,
+     "decIcrfDeg": 13.853795352,
+     "lonDeg": 148.4519852,
+     "latDeg": -3.45e-05
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 91.133223057,
+     "decIcrfDeg": 23.383977229,
+     "lonDeg": 96.5924613,
+     "latDeg": 0.0001162
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 94.236847099,
+     "decIcrfDeg": 23.330936501,
+     "lonDeg": 99.4730362,
+     "latDeg": 4.83e-05
+    }
+   ]
+  },
+  "MOON": {
+   "horizonsCommand": "301",
+   "sweBody": 1,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:31:38 2026 Pasadena, USA      / Horizons",
+    "Target body name: Moon (301)                      {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 131.246357718,
+     "decIcrfDeg": 18.875469951,
+     "lonDeg": 125.8731461,
+     "latDeg": 0.7730836
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 342.278314355,
+     "decIcrfDeg": -2.410187856,
+     "lonDeg": 340.0341085,
+     "latDeg": 4.7311943
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 256.311868009,
+     "decIcrfDeg": -22.414287805,
+     "lonDeg": 254.6848759,
+     "latDeg": 0.4514882
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 271.313956849,
+     "decIcrfDeg": -28.274181989,
+     "lonDeg": 268.8906587,
+     "latDeg": -4.819463
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 280.412272149,
+     "decIcrfDeg": -27.17763612,
+     "lonDeg": 277.0553625,
+     "latDeg": -4.053155
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 125.238874574,
+     "decIcrfDeg": 14.617780179,
+     "lonDeg": 121.9409423,
+     "latDeg": -4.7663633
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 199.033643774,
+     "decIcrfDeg": -3.568038822,
+     "lonDeg": 196.8292451,
+     "latDeg": 4.1581745
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 192.416991266,
+     "decIcrfDeg": -1.216470948,
+     "lonDeg": 189.8059427,
+     "latDeg": 3.7920232
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 268.765450843,
+     "decIcrfDeg": -27.994025473,
+     "lonDeg": 266.8941557,
+     "latDeg": -4.5402254
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 176.650237889,
+     "decIcrfDeg": 2.689357219,
+     "lonDeg": 173.8689854,
+     "latDeg": 1.1366231
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 336.791339216,
+     "decIcrfDeg": -9.388123914,
+     "lonDeg": 333.2152496,
+     "latDeg": 0.2921976
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 8.63921622,
+     "decIcrfDeg": -0.451235132,
+     "lonDeg": 5.9240035,
+     "latDeg": -3.8443516
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 127.091264152,
+     "decIcrfDeg": 19.101707275,
+     "lonDeg": 122.9197495,
+     "latDeg": 0.0107049
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 252.731426045,
+     "decIcrfDeg": -21.023916716,
+     "lonDeg": 252.1119436,
+     "latDeg": 1.4724659
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 257.298567519,
+     "decIcrfDeg": -28.128937612,
+     "lonDeg": 257.0452829,
+     "latDeg": -5.1667387
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 307.903793856,
+     "decIcrfDeg": -20.675621916,
+     "lonDeg": 303.3956029,
+     "latDeg": -1.7237458
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 21.390162955,
+     "decIcrfDeg": 13.92698656,
+     "lonDeg": 23.2514106,
+     "latDeg": 4.5816886
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 135.797631186,
+     "decIcrfDeg": 11.419894462,
+     "lonDeg": 133.2481183,
+     "latDeg": -5.1841344
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 238.471036645,
+     "decIcrfDeg": -17.989766982,
+     "lonDeg": 238.6190807,
+     "latDeg": 2.2549827
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 224.005660313,
+     "decIcrfDeg": -14.810673455,
+     "lonDeg": 224.3960236,
+     "latDeg": 1.8810851
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 93.125909571,
+     "decIcrfDeg": 20.118829835,
+     "lonDeg": 91.5618213,
+     "latDeg": -3.3013595
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 5.079810634,
+     "decIcrfDeg": 5.008365951,
+     "lonDeg": 5.2825284,
+     "latDeg": 2.5771201
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 253.613969754,
+     "decIcrfDeg": -18.157116032,
+     "lonDeg": 253.0989514,
+     "latDeg": 4.4114318
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 239.381235091,
+     "decIcrfDeg": -21.027768507,
+     "lonDeg": 240.361794,
+     "latDeg": -0.5445537
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 95.905298588,
+     "decIcrfDeg": 23.200700899,
+     "lonDeg": 94.2865813,
+     "latDeg": -0.1379732
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 343.995293634,
+     "decIcrfDeg": -1.185792844,
+     "lonDeg": 343.667627,
+     "latDeg": 5.2032011
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 25.935884771,
+     "decIcrfDeg": 10.77575413,
+     "lonDeg": 26.8392889,
+     "latDeg": 0.030606
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 119.657449729,
+     "decIcrfDeg": 21.221068729,
+     "lonDeg": 116.4355811,
+     "latDeg": 0.5574472
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 12.01288295,
+     "decIcrfDeg": 7.654344002,
+     "lonDeg": 13.098274,
+     "latDeg": 2.2983949
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 338.29507518,
+     "decIcrfDeg": -3.428882376,
+     "lonDeg": 337.7903292,
+     "latDeg": 5.279803
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 73.889927587,
+     "decIcrfDeg": 17.653804059,
+     "lonDeg": 73.7847998,
+     "latDeg": -4.9367153
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 177.067017507,
+     "decIcrfDeg": 6.676163307,
+     "lonDeg": 173.8850124,
+     "latDeg": 4.9597394
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 122.197619848,
+     "decIcrfDeg": 17.580088971,
+     "lonDeg": 119.9418861,
+     "latDeg": -2.5135794
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 161.615442027,
+     "decIcrfDeg": 2.985502346,
+     "lonDeg": 161.3099519,
+     "latDeg": -4.4462209
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 356.34830092,
+     "decIcrfDeg": -6.941655197,
+     "lonDeg": 353.3802165,
+     "latDeg": -4.9187506
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 62.256212893,
+     "decIcrfDeg": 17.644917716,
+     "lonDeg": 63.2981284,
+     "latDeg": -3.2922722
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 96.829557151,
+     "decIcrfDeg": 18.434614934,
+     "lonDeg": 96.1823128,
+     "latDeg": -4.8536546
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 168.539860409,
+     "decIcrfDeg": 3.974023115,
+     "lonDeg": 167.6068048,
+     "latDeg": -0.8746089
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 219.474389698,
+     "decIcrfDeg": -18.1650521,
+     "lonDeg": 222.5809136,
+     "latDeg": -2.6208601
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 17.400466657,
+     "decIcrfDeg": 12.856543225,
+     "lonDeg": 20.8323958,
+     "latDeg": 5.0587397
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 113.683755602,
+     "decIcrfDeg": 16.502474309,
+     "lonDeg": 112.6969612,
+     "latDeg": -5.0862746
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 236.471060235,
+     "decIcrfDeg": -15.045950621,
+     "lonDeg": 237.6299845,
+     "latDeg": 4.7062658
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 222.450309522,
+     "decIcrfDeg": -10.900636339,
+     "lonDeg": 223.3148557,
+     "latDeg": 5.1708744
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 241.864959052,
+     "decIcrfDeg": -25.877020432,
+     "lonDeg": 244.8887826,
+     "latDeg": -4.8669259
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 300.177646736,
+     "decIcrfDeg": -21.254844656,
+     "lonDeg": 298.3294274,
+     "latDeg": -0.6979354
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 337.451258841,
+     "decIcrfDeg": -8.036835264,
+     "lonDeg": 336.6528685,
+     "latDeg": 1.3030838
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 11.934753089,
+     "decIcrfDeg": 0.017782206,
+     "lonDeg": 11.4931009,
+     "latDeg": -4.7010377
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 146.249171571,
+     "decIcrfDeg": 19.128450449,
+     "lonDeg": 142.6507097,
+     "latDeg": 5.2724795
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 251.285289394,
+     "decIcrfDeg": -27.02997378,
+     "lonDeg": 253.9746697,
+     "latDeg": -4.6730932
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 290.025240067,
+     "decIcrfDeg": -17.042934949,
+     "lonDeg": 289.9169494,
+     "latDeg": 5.0664769
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 280.969232786,
+     "decIcrfDeg": -18.015975317,
+     "lonDeg": 281.1900624,
+     "latDeg": 5.0189
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 191.388291322,
+     "decIcrfDeg": -4.135911135,
+     "lonDeg": 192.8192059,
+     "latDeg": 0.6951274
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 93.190071014,
+     "decIcrfDeg": 24.086169048,
+     "lonDeg": 93.7168812,
+     "latDeg": 0.6865247
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 314.265829541,
+     "decIcrfDeg": -20.782575784,
+     "lonDeg": 311.7032515,
+     "latDeg": -3.4009739
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 202.415081596,
+     "decIcrfDeg": -12.539391362,
+     "lonDeg": 206.2390668,
+     "latDeg": -2.9353628
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 72.744376985,
+     "decIcrfDeg": 17.712472801,
+     "lonDeg": 74.5203629,
+     "latDeg": -4.7364479
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 169.799292148,
+     "decIcrfDeg": 5.544954039,
+     "lonDeg": 169.4641193,
+     "latDeg": 1.063145
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 76.747093762,
+     "decIcrfDeg": 27.833157536,
+     "lonDeg": 79.396462,
+     "latDeg": 4.9430418
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 127.334161509,
+     "decIcrfDeg": 21.774383581,
+     "lonDeg": 125.4737698,
+     "latDeg": 2.6809181
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 353.245394736,
+     "decIcrfDeg": 2.030654395,
+     "lonDeg": 355.8255996,
+     "latDeg": 4.5459638
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 232.893796696,
+     "decIcrfDeg": -15.168672528,
+     "lonDeg": 235.5494615,
+     "latDeg": 3.7806952
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 201.564758105,
+     "decIcrfDeg": -3.370965174,
+     "lonDeg": 202.4990437,
+     "latDeg": 5.2738677
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 231.597761678,
+     "decIcrfDeg": -24.004373718,
+     "lonDeg": 236.6918357,
+     "latDeg": -5.087651
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 262.035626151,
+     "decIcrfDeg": -19.108325815,
+     "lonDeg": 263.9985177,
+     "latDeg": 4.1082456
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 164.854319582,
+     "decIcrfDeg": 11.850970566,
+     "lonDeg": 163.1004127,
+     "latDeg": 4.9780044
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 76.11471873,
+     "decIcrfDeg": 25.81291373,
+     "lonDeg": 79.1297757,
+     "latDeg": 2.9889328
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 168.361779867,
+     "decIcrfDeg": 5.156644023,
+     "lonDeg": 168.9396375,
+     "latDeg": 0.1476806
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 258.829661527,
+     "decIcrfDeg": -28.216744017,
+     "lonDeg": 261.7967903,
+     "latDeg": -5.1743288
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 178.591075106,
+     "decIcrfDeg": -2.283566496,
+     "lonDeg": 181.2847778,
+     "latDeg": -2.6569085
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 49.230285024,
+     "decIcrfDeg": 15.424459745,
+     "lonDeg": 52.6989433,
+     "latDeg": -2.644664
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 252.958578508,
+     "decIcrfDeg": -26.342316026,
+     "lonDeg": 256.625715,
+     "latDeg": -3.8183309
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 71.894198637,
+     "decIcrfDeg": 20.453868199,
+     "lonDeg": 75.0653566,
+     "latDeg": -1.9089487
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 263.145460813,
+     "decIcrfDeg": -20.34993694,
+     "lonDeg": 265.5771642,
+     "latDeg": 2.9175148
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 347.161941473,
+     "decIcrfDeg": -11.173167744,
+     "lonDeg": 345.9545706,
+     "latDeg": -5.2286878
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 58.180517582,
+     "decIcrfDeg": 25.130498985,
+     "lonDeg": 63.5620627,
+     "latDeg": 4.8160927
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 330.737858941,
+     "decIcrfDeg": -8.84610643,
+     "lonDeg": 331.8941773,
+     "latDeg": 2.9163148
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 16.030608859,
+     "decIcrfDeg": 11.201576268,
+     "lonDeg": 21.3194093,
+     "latDeg": 4.050143
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 28.108489017,
+     "decIcrfDeg": 9.716675891,
+     "lonDeg": 31.9508632,
+     "latDeg": -1.6989178
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 252.587956522,
+     "decIcrfDeg": -26.337357843,
+     "lonDeg": 256.8212813,
+     "latDeg": -3.8580889
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 194.031616273,
+     "decIcrfDeg": -7.326325622,
+     "lonDeg": 198.1718089,
+     "latDeg": -1.2310246
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 11.863309052,
+     "decIcrfDeg": 9.515215973,
+     "lonDeg": 17.0833307,
+     "latDeg": 4.0807523
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 3.731447003,
+     "decIcrfDeg": 6.42613749,
+     "lonDeg": 8.456129,
+     "latDeg": 4.4184909
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 165.38380625,
+     "decIcrfDeg": 1.977987881,
+     "lonDeg": 168.2620135,
+     "latDeg": -3.933116
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 3.948000892,
+     "decIcrfDeg": 5.296496326,
+     "lonDeg": 8.2605644,
+     "latDeg": 3.2964847
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 70.50154955,
+     "decIcrfDeg": 18.557528723,
+     "lonDeg": 74.1130395,
+     "latDeg": -3.6152922
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 312.898243266,
+     "decIcrfDeg": -21.860092328,
+     "lonDeg": 311.9351044,
+     "latDeg": -4.0985772
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 61.699659855,
+     "decIcrfDeg": 16.629534536,
+     "lonDeg": 65.7146777,
+     "latDeg": -4.1628302
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 123.607289574,
+     "decIcrfDeg": 15.786973404,
+     "lonDeg": 125.0983798,
+     "latDeg": -3.9462528
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 232.211215534,
+     "decIcrfDeg": -13.882014907,
+     "lonDeg": 236.2023961,
+     "latDeg": 4.8558396
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 107.378220592,
+     "decIcrfDeg": 27.685203377,
+     "lonDeg": 108.3406143,
+     "latDeg": 5.1962562
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 124.936549294,
+     "decIcrfDeg": 15.253235337,
+     "lonDeg": 126.7166356,
+     "latDeg": -4.1775397
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 71.018663134,
+     "decIcrfDeg": 23.418377319,
+     "lonDeg": 75.7923924,
+     "latDeg": 1.1451594
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 220.187477774,
+     "decIcrfDeg": -14.68524855,
+     "lonDeg": 225.514989,
+     "latDeg": 0.8779058
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 212.61551748,
+     "decIcrfDeg": -12.151522435,
+     "lonDeg": 217.7366117,
+     "latDeg": 0.9245222
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 311.70777317,
+     "decIcrfDeg": -16.466103177,
+     "lonDeg": 312.916254,
+     "latDeg": 1.3953279
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 122.2857861,
+     "decIcrfDeg": 15.72813392,
+     "lonDeg": 124.3828241,
+     "latDeg": -4.2756039
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 304.993757758,
+     "decIcrfDeg": -20.63904883,
+     "lonDeg": 305.8556675,
+     "latDeg": -1.0815826
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 156.632922778,
+     "decIcrfDeg": 13.741468251,
+     "lonDeg": 156.7868787,
+     "latDeg": 3.7204701
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 159.588369236,
+     "decIcrfDeg": 8.387151257,
+     "lonDeg": 161.488198,
+     "latDeg": -0.1869182
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 37.488887174,
+     "decIcrfDeg": 19.789895081,
+     "lonDeg": 44.9771872,
+     "latDeg": 4.7756752
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 53.949781629,
+     "decIcrfDeg": 24.425920306,
+     "lonDeg": 60.9621497,
+     "latDeg": 4.99565
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 331.64847196,
+     "decIcrfDeg": -7.177998388,
+     "lonDeg": 334.6763644,
+     "latDeg": 4.1602222
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 238.101256672,
+     "decIcrfDeg": -17.083159319,
+     "lonDeg": 243.2062613,
+     "latDeg": 3.0242888
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 76.46324964,
+     "decIcrfDeg": 18.379265178,
+     "lonDeg": 80.7131369,
+     "latDeg": -4.4235395
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 250.515795781,
+     "decIcrfDeg": -16.856213553,
+     "lonDeg": 254.9157845,
+     "latDeg": 5.2948647
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 175.033136711,
+     "decIcrfDeg": 5.97177782,
+     "lonDeg": 176.7138808,
+     "latDeg": 3.5095043
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 46.186265107,
+     "decIcrfDeg": 16.455764927,
+     "lonDeg": 52.079627,
+     "latDeg": -0.8531588
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 49.108689269,
+     "decIcrfDeg": 20.169144235,
+     "lonDeg": 55.7596813,
+     "latDeg": 1.9822715
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 312.308961609,
+     "decIcrfDeg": -21.592552204,
+     "lonDeg": 312.5756151,
+     "latDeg": -3.7004722
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 331.658247896,
+     "decIcrfDeg": -10.292595504,
+     "lonDeg": 333.7765673,
+     "latDeg": 1.2385754
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 318.271847846,
+     "decIcrfDeg": -12.105535857,
+     "lonDeg": 320.7963779,
+     "latDeg": 3.7891699
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 39.666597827,
+     "decIcrfDeg": 19.522483692,
+     "lonDeg": 47.1456244,
+     "latDeg": 3.8847615
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 268.878267157,
+     "decIcrfDeg": -19.751069053,
+     "lonDeg": 272.7701273,
+     "latDeg": 3.6484331
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 87.624662066,
+     "decIcrfDeg": 18.514893468,
+     "lonDeg": 91.5849427,
+     "latDeg": -4.8701548
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 229.445454642,
+     "decIcrfDeg": -19.256177814,
+     "lonDeg": 236.0894001,
+     "latDeg": -1.0202595
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 97.217821965,
+     "decIcrfDeg": 17.97130607,
+     "lonDeg": 101.0110038,
+     "latDeg": -5.2574946
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 326.326184147,
+     "decIcrfDeg": -15.508031721,
+     "lonDeg": 327.5163505,
+     "latDeg": -1.8989214
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 285.094521935,
+     "decIcrfDeg": -27.725099461,
+     "lonDeg": 287.6281324,
+     "latDeg": -5.0216364
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 332.416049577,
+     "decIcrfDeg": -10.305018231,
+     "lonDeg": 334.9870148,
+     "latDeg": 0.9635514
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 46.513537338,
+     "decIcrfDeg": 22.528520077,
+     "lonDeg": 54.6567299,
+     "latDeg": 4.9065581
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 297.823931309,
+     "decIcrfDeg": -23.925740275,
+     "lonDeg": 299.7392131,
+     "latDeg": -2.9314339
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 59.165606111,
+     "decIcrfDeg": 18.497363686,
+     "lonDeg": 65.3405863,
+     "latDeg": -1.8429947
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 39.347858243,
+     "decIcrfDeg": 16.881169322,
+     "lonDeg": 46.7325422,
+     "latDeg": 1.4690477
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 137.565864718,
+     "decIcrfDeg": 19.437538098,
+     "lonDeg": 138.7060641,
+     "latDeg": 3.0202075
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 66.01065057,
+     "decIcrfDeg": 26.247299032,
+     "lonDeg": 73.0894828,
+     "latDeg": 4.6186757
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 146.127148229,
+     "decIcrfDeg": 10.274705405,
+     "lonDeg": 149.4681975,
+     "latDeg": -3.1035876
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 302.89806985,
+     "decIcrfDeg": -14.55029326,
+     "lonDeg": 306.4900684,
+     "latDeg": 5.2889517
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 219.714476648,
+     "decIcrfDeg": -10.236504735,
+     "lonDeg": 225.2198475,
+     "latDeg": 4.963616
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 194.365095172,
+     "decIcrfDeg": -6.727359582,
+     "lonDeg": 200.5794226,
+     "latDeg": -0.559044
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 173.447045702,
+     "decIcrfDeg": -2.242075208,
+     "lonDeg": 179.730609,
+     "latDeg": -4.6617059
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 41.60603228,
+     "decIcrfDeg": 13.982107648,
+     "lonDeg": 48.334009,
+     "latDeg": -1.9492046
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 300.645462152,
+     "decIcrfDeg": -22.957691618,
+     "lonDeg": 302.9811864,
+     "latDeg": -2.4881775
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 355.06400284,
+     "decIcrfDeg": -4.997906625,
+     "lonDeg": 358.5039082,
+     "latDeg": -2.6272649
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 100.068680652,
+     "decIcrfDeg": 28.027228406,
+     "lonDeg": 103.9353402,
+     "latDeg": 4.9440979
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 330.53370988,
+     "decIcrfDeg": -15.950613927,
+     "lonDeg": 332.0369874,
+     "latDeg": -3.6901447
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 17.642828477,
+     "decIcrfDeg": 12.749804314,
+     "lonDeg": 26.2100656,
+     "latDeg": 4.8913757
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 123.906133718,
+     "decIcrfDeg": 15.093237815,
+     "lonDeg": 127.8224533,
+     "latDeg": -4.5419788
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 357.506281506,
+     "decIcrfDeg": 3.486160558,
+     "lonDeg": 4.2253544,
+     "latDeg": 4.1938884
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 136.440679843,
+     "decIcrfDeg": 16.713246943,
+     "lonDeg": 139.1380439,
+     "latDeg": 0.1067698
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 28.465340603,
+     "decIcrfDeg": 6.02466398,
+     "lonDeg": 33.8011941,
+     "latDeg": -5.2659742
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 154.397476511,
+     "decIcrfDeg": 14.616503606,
+     "lonDeg": 156.2052206,
+     "latDeg": 3.7570949
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 104.305638798,
+     "decIcrfDeg": 27.918639395,
+     "lonDeg": 107.9341773,
+     "latDeg": 5.1529583
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 24.807004477,
+     "decIcrfDeg": 15.476220134,
+     "lonDeg": 33.9626641,
+     "latDeg": 4.8451982
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 220.099209533,
+     "decIcrfDeg": -15.208532819,
+     "lonDeg": 227.8186595,
+     "latDeg": 0.3379824
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 230.978537665,
+     "decIcrfDeg": -13.148199105,
+     "lonDeg": 237.4439018,
+     "latDeg": 5.2496811
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 10.370195266,
+     "decIcrfDeg": -1.295789737,
+     "lonDeg": 14.5014058,
+     "latDeg": -5.2850443
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 182.250231585,
+     "decIcrfDeg": 2.876705439,
+     "lonDeg": 186.4361919,
+     "latDeg": 3.5276475
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 91.998957554,
+     "decIcrfDeg": 27.388197882,
+     "lonDeg": 97.3053766,
+     "latDeg": 4.0124288
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 337.054797828,
+     "decIcrfDeg": -12.565310789,
+     "lonDeg": 339.6936385,
+     "latDeg": -2.7824912
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 122.992262816,
+     "decIcrfDeg": 23.951084907,
+     "lonDeg": 125.4742332,
+     "latDeg": 3.915491
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 48.517952699,
+     "decIcrfDeg": 23.227040016,
+     "lonDeg": 57.9153515,
+     "latDeg": 5.091704
+    }
+   ]
+  },
+  "MERCURY": {
+   "horizonsCommand": "1",
+   "sweBody": 2,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:31:50 2026 Pasadena, USA      / Horizons",
+    "Target body name: Mercury Barycenter (199)        {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 289.073241263,
+     "decIcrfDeg": -24.412800874,
+     "lonDeg": 284.5837071,
+     "latDeg": -2.0895227
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 41.556264676,
+     "decIcrfDeg": 19.21849789,
+     "lonDeg": 42.2559052,
+     "latDeg": 3.0101092
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 97.199695404,
+     "decIcrfDeg": 24.926708764,
+     "lonDeg": 93.8389408,
+     "latDeg": 1.6257646
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 207.302394318,
+     "decIcrfDeg": -9.367919492,
+     "lonDeg": 206.4255879,
+     "latDeg": 1.7697422
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 151.421639593,
+     "decIcrfDeg": 12.767920646,
+     "lonDeg": 146.7065464,
+     "latDeg": 0.9757023
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 136.926820366,
+     "decIcrfDeg": 11.702694738,
+     "lonDeg": 133.7249842,
+     "latDeg": -4.5961179
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 352.770333252,
+     "decIcrfDeg": -5.691760119,
+     "lonDeg": 349.0129811,
+     "latDeg": -2.3586611
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 40.904023517,
+     "decIcrfDeg": 16.477409634,
+     "lonDeg": 41.4479392,
+     "latDeg": 0.5851144
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 323.2017423,
+     "decIcrfDeg": -12.624977165,
+     "lonDeg": 319.4091987,
+     "latDeg": 1.8427049
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 14.703780813,
+     "decIcrfDeg": 4.894866908,
+     "lonDeg": 13.428511,
+     "latDeg": -1.2847957
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 266.627337791,
+     "decIcrfDeg": -23.731903263,
+     "lonDeg": 265.0620097,
+     "latDeg": -0.3114979
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 265.913810371,
+     "decIcrfDeg": -24.31622894,
+     "lonDeg": 264.4376222,
+     "latDeg": -0.9126099
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 200.970963529,
+     "decIcrfDeg": -7.448598348,
+     "lonDeg": 200.3352508,
+     "latDeg": 1.2809972
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 178.671755559,
+     "decIcrfDeg": -2.150705625,
+     "lonDeg": 177.8358835,
+     "latDeg": -2.5002983
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 334.62462361,
+     "decIcrfDeg": -12.256178853,
+     "lonDeg": 330.3060212,
+     "latDeg": -1.6086682
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 300.38486733,
+     "decIcrfDeg": -19.107240963,
+     "lonDeg": 296.8537503,
+     "latDeg": 1.3834556
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 339.14429955,
+     "decIcrfDeg": -11.127718325,
+     "lonDeg": 334.8701224,
+     "latDeg": -2.1794439
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 77.110446604,
+     "decIcrfDeg": 19.607681233,
+     "lonDeg": 76.2187106,
+     "latDeg": -3.3046717
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 77.425261952,
+     "decIcrfDeg": 20.596776029,
+     "lonDeg": 76.6916981,
+     "latDeg": -2.3443681
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 50.968726105,
+     "decIcrfDeg": 21.499371455,
+     "lonDeg": 52.554431,
+     "latDeg": 2.782432
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 112.96637344,
+     "decIcrfDeg": 22.586427223,
+     "lonDeg": 109.7409175,
+     "latDeg": 0.8036443
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 49.668759283,
+     "decIcrfDeg": 19.125050417,
+     "lonDeg": 50.9316374,
+     "latDeg": 0.7972145
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 72.282989282,
+     "decIcrfDeg": 22.919570212,
+     "lonDeg": 72.4057501,
+     "latDeg": 0.4639172
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 165.176985713,
+     "decIcrfDeg": 6.618238608,
+     "lonDeg": 162.5418192,
+     "latDeg": 0.2644977
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 219.151153313,
+     "decIcrfDeg": -15.023498945,
+     "lonDeg": 220.3484912,
+     "latDeg": 0.2791496
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 102.312611038,
+     "decIcrfDeg": 24.455902042,
+     "lonDeg": 100.0575317,
+     "latDeg": 1.4836986
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 39.375561344,
+     "decIcrfDeg": 14.703933124,
+     "lonDeg": 40.5028617,
+     "latDeg": -0.6495531
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 5.285952147,
+     "decIcrfDeg": 0.423918347,
+     "lonDeg": 3.9804321,
+     "latDeg": -1.7125098
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 209.108398444,
+     "decIcrfDeg": -12.139142275,
+     "lonDeg": 210.3882132,
+     "latDeg": -0.2100575
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 236.994060994,
+     "decIcrfDeg": -21.144006387,
+     "lonDeg": 238.5896624,
+     "latDeg": -1.128612
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 30.61671216,
+     "decIcrfDeg": 11.245612274,
+     "lonDeg": 31.5842466,
+     "latDeg": -1.1375883
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 35.263377803,
+     "decIcrfDeg": 10.946465329,
+     "lonDeg": 35.8375157,
+     "latDeg": -2.942334
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 353.241002442,
+     "decIcrfDeg": -5.527109568,
+     "lonDeg": 350.9834897,
+     "latDeg": -2.3935654
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 174.570444478,
+     "decIcrfDeg": -1.899220641,
+     "lonDeg": 175.1776345,
+     "latDeg": -3.9005977
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 253.646011353,
+     "decIcrfDeg": -24.456565522,
+     "lonDeg": 254.6260862,
+     "latDeg": -1.8523133
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 34.689189175,
+     "decIcrfDeg": 10.410116222,
+     "lonDeg": 35.5814725,
+     "latDeg": -3.2623282
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 71.066160733,
+     "decIcrfDeg": 21.47591348,
+     "lonDeg": 72.1049127,
+     "latDeg": -0.8183597
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 153.55919569,
+     "decIcrfDeg": 6.495798605,
+     "lonDeg": 152.8184388,
+     "latDeg": -4.1407905
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 344.683243266,
+     "decIcrfDeg": -3.484409216,
+     "lonDeg": 344.3633661,
+     "latDeg": 2.8158101
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 320.644003993,
+     "decIcrfDeg": -17.564001146,
+     "lonDeg": 317.4215886,
+     "latDeg": -2.0844761
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 266.883874347,
+     "decIcrfDeg": -25.371171891,
+     "lonDeg": 267.1223896,
+     "latDeg": -1.9618486
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 232.128118822,
+     "decIcrfDeg": -16.765729614,
+     "lonDeg": 233.9611923,
+     "latDeg": 2.0627996
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 272.083946338,
+     "decIcrfDeg": -24.420325103,
+     "lonDeg": 271.8881138,
+     "latDeg": -0.9947466
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 230.986114059,
+     "decIcrfDeg": -21.795038104,
+     "lonDeg": 234.2619314,
+     "latDeg": -3.0775525
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 202.447227317,
+     "decIcrfDeg": -7.028634022,
+     "lonDeg": 203.7566129,
+     "latDeg": 2.2031745
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 227.573156151,
+     "decIcrfDeg": -17.144707479,
+     "lonDeg": 230.3371339,
+     "latDeg": 0.5753456
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 324.266217249,
+     "decIcrfDeg": -16.426170735,
+     "lonDeg": 321.690699,
+     "latDeg": -2.101132
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 231.050195242,
+     "decIcrfDeg": -17.865579542,
+     "lonDeg": 233.8080358,
+     "latDeg": 0.7381962
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 219.934989609,
+     "decIcrfDeg": -17.736116037,
+     "lonDeg": 223.6825951,
+     "latDeg": -2.0843633
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 131.149376069,
+     "decIcrfDeg": 15.718633662,
+     "lonDeg": 130.0580277,
+     "latDeg": -2.2741285
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 312.4264228,
+     "decIcrfDeg": -19.905447415,
+     "lonDeg": 310.1256664,
+     "latDeg": -2.0851001
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 228.764465032,
+     "decIcrfDeg": -21.238969138,
+     "lonDeg": 232.7608509,
+     "latDeg": -3.0757229
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 215.371090755,
+     "decIcrfDeg": -14.889992601,
+     "lonDeg": 218.7876675,
+     "latDeg": -0.7632657
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 137.348578098,
+     "decIcrfDeg": 18.08327871,
+     "lonDeg": 135.2521061,
+     "latDeg": 1.6435818
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 174.438545017,
+     "decIcrfDeg": 4.249640646,
+     "lonDeg": 174.0838714,
+     "latDeg": 1.6931314
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 63.860589406,
+     "decIcrfDeg": 21.596111914,
+     "lonDeg": 66.8100568,
+     "latDeg": 0.3332804
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 218.140628512,
+     "decIcrfDeg": -14.868778851,
+     "lonDeg": 221.5310696,
+     "latDeg": 0.1081914
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 287.866726157,
+     "decIcrfDeg": -24.63378576,
+     "lonDeg": 287.3317818,
+     "latDeg": -2.2039357
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 284.277650555,
+     "decIcrfDeg": -19.358422082,
+     "lonDeg": 284.6216131,
+     "latDeg": 3.4050756
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 78.406580731,
+     "decIcrfDeg": 23.320640058,
+     "lonDeg": 80.5845029,
+     "latDeg": 0.319701
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 229.724816678,
+     "decIcrfDeg": -19.51443668,
+     "lonDeg": 233.6997787,
+     "latDeg": -1.1805273
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 119.569408634,
+     "decIcrfDeg": 21.708779084,
+     "lonDeg": 118.5916646,
+     "latDeg": 1.0378718
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 173.957316532,
+     "decIcrfDeg": 0.923470542,
+     "lonDeg": 175.5055181,
+     "latDeg": -1.5516837
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 236.750821404,
+     "decIcrfDeg": -17.148367437,
+     "lonDeg": 239.9073995,
+     "latDeg": 2.7010807
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 39.74250064,
+     "decIcrfDeg": 16.325331242,
+     "lonDeg": 44.0408596,
+     "latDeg": 0.8038942
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 264.877089625,
+     "decIcrfDeg": -20.289068332,
+     "lonDeg": 266.8007816,
+     "latDeg": 3.0495157
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 108.334260607,
+     "decIcrfDeg": 17.691682992,
+     "lonDeg": 109.1492742,
+     "latDeg": -4.6265063
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 323.171244484,
+     "decIcrfDeg": -12.471096306,
+     "lonDeg": 323.1065618,
+     "latDeg": 1.9790914
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 181.294163403,
+     "decIcrfDeg": -0.636198214,
+     "lonDeg": 183.1097647,
+     "latDeg": -0.0708404
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 79.9098924,
+     "decIcrfDeg": 25.374672921,
+     "lonDeg": 82.6471042,
+     "latDeg": 2.2706245
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 339.331091122,
+     "decIcrfDeg": -10.951364208,
+     "lonDeg": 338.6921087,
+     "latDeg": -2.0944664
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 12.842577551,
+     "decIcrfDeg": 8.971801468,
+     "lonDeg": 17.2991874,
+     "latDeg": 3.2024032
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 13.33705905,
+     "decIcrfDeg": 2.562820313,
+     "lonDeg": 15.2706678,
+     "latDeg": -2.8966923
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 40.692340304,
+     "decIcrfDeg": 15.106419514,
+     "lonDeg": 45.044674,
+     "latDeg": -0.6315287
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 240.043800738,
+     "decIcrfDeg": -22.58777303,
+     "lonDeg": 244.7011868,
+     "latDeg": -1.9789516
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 97.044916508,
+     "decIcrfDeg": 18.728382351,
+     "lonDeg": 98.9053169,
+     "latDeg": -4.5271072
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 183.52519904,
+     "decIcrfDeg": 0.556956752,
+     "lonDeg": 185.2600921,
+     "latDeg": 1.9094702
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 31.175543328,
+     "decIcrfDeg": 11.379608715,
+     "lonDeg": 35.3558659,
+     "latDeg": -1.1801545
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 121.72639114,
+     "decIcrfDeg": 21.477741904,
+     "lonDeg": 121.7094649,
+     "latDeg": 1.2265627
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 210.343904094,
+     "decIcrfDeg": -11.116842362,
+     "lonDeg": 214.5376263,
+     "latDeg": 1.1482827
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 261.180959389,
+     "decIcrfDeg": -25.630341924,
+     "lonDeg": 264.5025559,
+     "latDeg": -2.4571897
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 176.612799923,
+     "decIcrfDeg": 3.103012813,
+     "lonDeg": 178.1275771,
+     "latDeg": 1.5006798
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 352.449056278,
+     "decIcrfDeg": -5.457529045,
+     "lonDeg": 353.3893864,
+     "latDeg": -2.0200397
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 172.390184378,
+     "decIcrfDeg": 4.009737744,
+     "lonDeg": 173.9538868,
+     "latDeg": 0.6663612
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 97.38485521,
+     "decIcrfDeg": 23.37209018,
+     "lonDeg": 99.3731824,
+     "latDeg": 0.1300907
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 128.192196682,
+     "decIcrfDeg": 20.510652474,
+     "lonDeg": 128.0298088,
+     "latDeg": 1.660807
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 43.281835699,
+     "decIcrfDeg": 13.548160314,
+     "lonDeg": 47.6878693,
+     "latDeg": -2.8565576
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 306.501073383,
+     "decIcrfDeg": -21.066990561,
+     "lonDeg": 306.554496,
+     "latDeg": -1.820747
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 55.359983076,
+     "decIcrfDeg": 20.510559745,
+     "lonDeg": 60.6756604,
+     "latDeg": 0.8802496
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 352.327845561,
+     "decIcrfDeg": 0.372241664,
+     "lonDeg": 356.030275,
+     "latDeg": 3.3855897
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 46.396726223,
+     "decIcrfDeg": 13.701302732,
+     "lonDeg": 50.9053745,
+     "latDeg": -3.5619103
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 167.469467081,
+     "decIcrfDeg": 4.822713122,
+     "lonDeg": 169.7548683,
+     "latDeg": -0.5037414
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 277.676224887,
+     "decIcrfDeg": -19.894174742,
+     "lonDeg": 280.3914291,
+     "latDeg": 3.3238087
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 25.361097624,
+     "decIcrfDeg": 12.13160791,
+     "lonDeg": 31.0681559,
+     "latDeg": 1.520298
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 299.454807684,
+     "decIcrfDeg": -18.558485996,
+     "lonDeg": 301.0608641,
+     "latDeg": 2.0573846
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 337.451697327,
+     "decIcrfDeg": -11.806118633,
+     "lonDeg": 338.1200894,
+     "latDeg": -2.2117147
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 134.825483284,
+     "decIcrfDeg": 15.475181284,
+     "lonDeg": 136.1956644,
+     "latDeg": -1.531736
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 316.18818067,
+     "decIcrfDeg": -18.64653534,
+     "lonDeg": 316.6126308,
+     "latDeg": -1.879125
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 106.283731591,
+     "decIcrfDeg": 24.490512498,
+     "lonDeg": 108.2751289,
+     "latDeg": 1.9140193
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 227.909147028,
+     "decIcrfDeg": -20.736135826,
+     "lonDeg": 234.6113811,
+     "latDeg": -2.823718
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 223.308524082,
+     "decIcrfDeg": -14.874839368,
+     "lonDeg": 228.7756574,
+     "latDeg": 1.5893085
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 351.890605266,
+     "decIcrfDeg": -1.824740736,
+     "lonDeg": 355.4088539,
+     "latDeg": 1.5382833
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 93.974598768,
+     "decIcrfDeg": 25.490050143,
+     "lonDeg": 97.1706772,
+     "latDeg": 2.1333132
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 127.137439425,
+     "decIcrfDeg": 19.517931504,
+     "lonDeg": 128.268045,
+     "latDeg": 0.4637788
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 184.420872584,
+     "decIcrfDeg": -3.581680195,
+     "lonDeg": 189.0864825,
+     "latDeg": -1.5374515
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 14.220809204,
+     "decIcrfDeg": 6.40847176,
+     "lonDeg": 19.1959852,
+     "latDeg": 0.3159161
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 221.747230488,
+     "decIcrfDeg": -19.525738554,
+     "lonDeg": 228.9007065,
+     "latDeg": -3.2958221
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 67.622995601,
+     "decIcrfDeg": 23.685016039,
+     "lonDeg": 73.2862812,
+     "latDeg": 1.8511632
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 9.156763129,
+     "decIcrfDeg": 4.178598394,
+     "lonDeg": 13.7852512,
+     "latDeg": 0.222668
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 355.411477487,
+     "decIcrfDeg": 0.416158587,
+     "lonDeg": 359.7128038,
+     "latDeg": 2.2066979
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 80.59316296,
+     "decIcrfDeg": 23.532088723,
+     "lonDeg": 85.1744029,
+     "latDeg": 0.4091181
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 75.479988071,
+     "decIcrfDeg": 19.082598817,
+     "lonDeg": 80.0601839,
+     "latDeg": -3.6319
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 260.558487246,
+     "decIcrfDeg": -20.679131061,
+     "lonDeg": 264.9920981,
+     "latDeg": 2.4352715
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 55.906183906,
+     "decIcrfDeg": 19.574521734,
+     "lonDeg": 61.9643259,
+     "latDeg": -0.1387192
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 0.527601295,
+     "decIcrfDeg": -2.53324791,
+     "lonDeg": 3.4281319,
+     "latDeg": -2.5304473
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 159.724369217,
+     "decIcrfDeg": 10.394988926,
+     "lonDeg": 161.4924586,
+     "latDeg": 1.7280131
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 191.928459239,
+     "decIcrfDeg": -3.650191769,
+     "lonDeg": 196.5482224,
+     "latDeg": 1.3423332
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 101.541970401,
+     "decIcrfDeg": 21.630897999,
+     "lonDeg": 104.9595143,
+     "latDeg": -1.3418719
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 273.653921375,
+     "decIcrfDeg": -20.417680284,
+     "lonDeg": 277.7040951,
+     "latDeg": 2.9386933
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 271.564572755,
+     "decIcrfDeg": -22.869887682,
+     "lonDeg": 275.7304106,
+     "latDeg": 0.5219269
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 57.137984834,
+     "decIcrfDeg": 19.6076359,
+     "lonDeg": 63.6987558,
+     "latDeg": -0.3556447
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 52.710322816,
+     "decIcrfDeg": 16.072202843,
+     "lonDeg": 58.7869779,
+     "latDeg": -2.8351927
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 356.526165377,
+     "decIcrfDeg": 0.795015158,
+     "lonDeg": 1.6091231,
+     "latDeg": 2.1128764
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 315.118451852,
+     "decIcrfDeg": -18.811987824,
+     "lonDeg": 316.6581861,
+     "latDeg": -1.7564539
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 349.529270016,
+     "decIcrfDeg": -6.696154542,
+     "lonDeg": 352.2992402,
+     "latDeg": -2.021072
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 23.577365169,
+     "decIcrfDeg": 7.386566099,
+     "lonDeg": 29.1072924,
+     "latDeg": -2.2611311
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 57.475470494,
+     "decIcrfDeg": 22.005468223,
+     "lonDeg": 64.6967925,
+     "latDeg": 1.9201162
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 230.770842774,
+     "decIcrfDeg": -21.178506376,
+     "lonDeg": 238.4930077,
+     "latDeg": -2.5680241
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 173.889030747,
+     "decIcrfDeg": 4.499951783,
+     "lonDeg": 177.366958,
+     "latDeg": 1.7070195
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 135.107686608,
+     "decIcrfDeg": 16.39563797,
+     "lonDeg": 137.6749939,
+     "latDeg": -0.563191
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 90.586160043,
+     "decIcrfDeg": 18.724979869,
+     "lonDeg": 95.4397451,
+     "latDeg": -4.6678574
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 345.809684719,
+     "decIcrfDeg": -8.053984143,
+     "lonDeg": 348.7832592,
+     "latDeg": -1.8415419
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 136.296318183,
+     "decIcrfDeg": 18.34561945,
+     "lonDeg": 138.3560203,
+     "latDeg": 1.6297159
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 267.124352222,
+     "decIcrfDeg": -20.612026985,
+     "lonDeg": 272.3179056,
+     "latDeg": 2.7536019
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 14.314624257,
+     "decIcrfDeg": 6.985085766,
+     "lonDeg": 20.8910498,
+     "latDeg": 0.8171428
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 54.07220323,
+     "decIcrfDeg": 16.85489896,
+     "lonDeg": 60.8959662,
+     "latDeg": -2.3792275
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 226.035536741,
+     "decIcrfDeg": -18.17549061,
+     "lonDeg": 233.840395,
+     "latDeg": -0.8505687
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 108.677404794,
+     "decIcrfDeg": 24.218099933,
+     "lonDeg": 112.1135778,
+     "latDeg": 1.9176993
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 110.839918932,
+     "decIcrfDeg": 23.566631844,
+     "lonDeg": 114.2245708,
+     "latDeg": 1.5380086
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 269.415289199,
+     "decIcrfDeg": -20.463776304,
+     "lonDeg": 274.6436215,
+     "latDeg": 2.9260884
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 308.689031407,
+     "decIcrfDeg": -20.633079956,
+     "lonDeg": 311.0325978,
+     "latDeg": -1.9120555
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 62.709857404,
+     "decIcrfDeg": 23.208566713,
+     "lonDeg": 70.3270819,
+     "latDeg": 2.1477314
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 165.192005815,
+     "decIcrfDeg": 7.569381607,
+     "lonDeg": 168.7972484,
+     "latDeg": 1.1595991
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 153.550853631,
+     "decIcrfDeg": 8.255382531,
+     "lonDeg": 157.8741361,
+     "latDeg": -2.4803716
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 116.078813817,
+     "decIcrfDeg": 22.150488862,
+     "lonDeg": 119.4692447,
+     "latDeg": 0.9042917
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 269.541071538,
+     "decIcrfDeg": -20.456411603,
+     "lonDeg": 275.0396669,
+     "latDeg": 2.9313766
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 216.582549061,
+     "decIcrfDeg": -12.507823972,
+     "lonDeg": 223.8511662,
+     "latDeg": 1.8401285
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 325.125782387,
+     "decIcrfDeg": -15.245362319,
+     "lonDeg": 327.8636323,
+     "latDeg": -1.2771925
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 161.658690024,
+     "decIcrfDeg": 8.760388366,
+     "lonDeg": 165.299272,
+     "latDeg": 0.9307909
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 69.296328404,
+     "decIcrfDeg": 19.968659933,
+     "lonDeg": 76.1324906,
+     "latDeg": -2.0352348
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 111.548265315,
+     "decIcrfDeg": 23.865449057,
+     "lonDeg": 115.2213301,
+     "latDeg": 1.930087
+    }
+   ]
+  },
+  "VENUS": {
+   "horizonsCommand": "2",
+   "sweBody": 3,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:32:01 2026 Pasadena, USA      / Horizons",
+    "Target body name: Venus Barycenter (299)          {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 301.90070029,
+     "decIcrfDeg": -21.70107916,
+     "lonDeg": 296.6772166,
+     "latDeg": -1.4392917
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 349.849195925,
+     "decIcrfDeg": -0.962669917,
+     "lonDeg": 347.5894447,
+     "latDeg": 3.1365219
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 132.816467598,
+     "decIcrfDeg": 19.755004689,
+     "lonDeg": 127.1070354,
+     "latDeg": 2.0164227
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 263.171551285,
+     "decIcrfDeg": -25.555215378,
+     "lonDeg": 261.5665353,
+     "latDeg": -2.2408377
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 178.231970595,
+     "decIcrfDeg": 2.186956907,
+     "lonDeg": 175.2800948,
+     "latDeg": 1.304302
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 182.211784304,
+     "decIcrfDeg": -3.125199247,
+     "lonDeg": 181.1419609,
+     "latDeg": -1.9853749
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 15.332899059,
+     "decIcrfDeg": 5.312659442,
+     "lonDeg": 14.0672165,
+     "latDeg": -1.1404452
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 46.942996993,
+     "decIcrfDeg": 17.344344028,
+     "lonDeg": 47.2317577,
+     "latDeg": -0.240235
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 309.731221986,
+     "decIcrfDeg": -18.351631875,
+     "lonDeg": 305.3345873,
+     "latDeg": 0.0990656
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 53.632706119,
+     "decIcrfDeg": 25.11693445,
+     "lonDeg": 55.3485351,
+     "latDeg": 5.689903
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 307.146720273,
+     "decIcrfDeg": -20.734905933,
+     "lonDeg": 302.5495735,
+     "latDeg": -1.6084704
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 237.951005079,
+     "decIcrfDeg": -18.436113611,
+     "lonDeg": 237.921381,
+     "latDeg": 1.7172454
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 257.967538077,
+     "decIcrfDeg": -25.277495638,
+     "lonDeg": 257.2990361,
+     "latDeg": -2.2745158
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 187.294889873,
+     "decIcrfDeg": -8.455951227,
+     "lonDeg": 188.2409027,
+     "latDeg": -4.8694627
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 36.152150316,
+     "decIcrfDeg": 15.364537575,
+     "lonDeg": 37.1250497,
+     "latDeg": 0.9527111
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 333.014677842,
+     "decIcrfDeg": -11.072231875,
+     "lonDeg": 329.2853096,
+     "latDeg": 0.0602411
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 326.702142897,
+     "decIcrfDeg": -5.050430658,
+     "lonDeg": 325.489129,
+     "latDeg": 7.8676099
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 50.509381618,
+     "decIcrfDeg": 16.928018023,
+     "lonDeg": 50.8807785,
+     "latDeg": -1.5331004
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 135.313454543,
+     "decIcrfDeg": 18.835704068,
+     "lonDeg": 130.7773322,
+     "latDeg": 1.7935443
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 359.384944214,
+     "decIcrfDeg": -1.842097377,
+     "lonDeg": 357.1752863,
+     "latDeg": -1.4462272
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 99.986808006,
+     "decIcrfDeg": 24.071449898,
+     "lonDeg": 97.7337703,
+     "latDeg": 0.9350214
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 359.591231612,
+     "decIcrfDeg": -1.191837022,
+     "lonDeg": 357.7850333,
+     "latDeg": -0.9317224
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 106.023371128,
+     "decIcrfDeg": 24.240090222,
+     "lonDeg": 103.2680282,
+     "latDeg": 1.5969141
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 116.843347303,
+     "decIcrfDeg": 21.118814985,
+     "lonDeg": 113.6549755,
+     "latDeg": -0.0390663
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 266.658928806,
+     "decIcrfDeg": -26.24370105,
+     "lonDeg": 265.8527229,
+     "latDeg": -2.8286681
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 59.740626951,
+     "decIcrfDeg": 18.559041536,
+     "lonDeg": 60.3081449,
+     "latDeg": -1.9406438
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 23.122416701,
+     "decIcrfDeg": 12.84175577,
+     "lonDeg": 25.0198799,
+     "latDeg": 2.9535221
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 344.892923978,
+     "decIcrfDeg": -6.223220124,
+     "lonDeg": 342.6521449,
+     "latDeg": 0.2082702
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 160.282467535,
+     "decIcrfDeg": 8.84742089,
+     "lonDeg": 157.5238987,
+     "latDeg": 0.4848015
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 209.361860053,
+     "decIcrfDeg": -10.40507729,
+     "lonDeg": 210.0934699,
+     "latDeg": 1.5019727
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 40.338782619,
+     "decIcrfDeg": 14.922598998,
+     "lonDeg": 41.7333642,
+     "latDeg": -0.7239038
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 20.088499968,
+     "decIcrfDeg": 7.871143728,
+     "lonDeg": 20.7369271,
+     "latDeg": -0.5585027
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 335.015200197,
+     "decIcrfDeg": -11.04437037,
+     "lonDeg": 332.2087348,
+     "latDeg": -0.620044
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 187.418625649,
+     "decIcrfDeg": -2.604922925,
+     "lonDeg": 187.2484832,
+     "latDeg": 0.5518036
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 265.536980547,
+     "decIcrfDeg": -24.42322215,
+     "lonDeg": 265.4217752,
+     "latDeg": -1.0421896
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 14.99786863,
+     "decIcrfDeg": 5.675548728,
+     "lonDeg": 15.6803458,
+     "latDeg": -0.6713323
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 39.401444342,
+     "decIcrfDeg": 12.437529503,
+     "lonDeg": 40.6147028,
+     "latDeg": -2.8082893
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 179.194278426,
+     "decIcrfDeg": 0.281035923,
+     "lonDeg": 178.84624,
+     "latDeg": -0.0624377
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 288.159150945,
+     "decIcrfDeg": -20.63571647,
+     "lonDeg": 286.7807801,
+     "latDeg": 1.7418746
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 289.966878276,
+     "decIcrfDeg": -21.748031038,
+     "lonDeg": 288.3822642,
+     "latDeg": 0.4194917
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 287.392830369,
+     "decIcrfDeg": -24.098954671,
+     "lonDeg": 285.7813708,
+     "latDeg": -1.6106717
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 209.282135474,
+     "decIcrfDeg": -9.545693495,
+     "lonDeg": 210.581444,
+     "latDeg": 2.2758477
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 239.900259399,
+     "decIcrfDeg": -18.451653789,
+     "lonDeg": 241.5648812,
+     "latDeg": 2.0663757
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 209.11048441,
+     "decIcrfDeg": -10.800923651,
+     "lonDeg": 210.9580859,
+     "latDeg": 1.0397672
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 242.146847269,
+     "decIcrfDeg": -21.495005802,
+     "lonDeg": 244.6189264,
+     "latDeg": -0.5162558
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 199.616348541,
+     "decIcrfDeg": -8.496418652,
+     "lonDeg": 201.7912663,
+     "latDeg": -0.2013809
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 325.369509375,
+     "decIcrfDeg": -15.115139601,
+     "lonDeg": 323.1216425,
+     "latDeg": -1.2066267
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 288.779239146,
+     "decIcrfDeg": -24.824496016,
+     "lonDeg": 287.5679933,
+     "latDeg": -2.4921107
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 245.184292558,
+     "decIcrfDeg": -24.829538618,
+     "lonDeg": 248.2093278,
+     "latDeg": -3.3078094
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 152.045593561,
+     "decIcrfDeg": 12.965439813,
+     "lonDeg": 150.1532628,
+     "latDeg": 1.3860103
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 351.319543534,
+     "decIcrfDeg": -4.667767336,
+     "lonDeg": 350.9142091,
+     "latDeg": -0.8502013
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 174.432699664,
+     "decIcrfDeg": 3.89867129,
+     "lonDeg": 174.0786519,
+     "latDeg": 1.3684759
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 187.732646915,
+     "decIcrfDeg": -1.686416876,
+     "lonDeg": 188.5643218,
+     "latDeg": 1.5166094
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 98.509565441,
+     "decIcrfDeg": 22.942930039,
+     "lonDeg": 98.701573,
+     "latDeg": -0.257342
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 188.201493808,
+     "decIcrfDeg": -2.078011218,
+     "lonDeg": 189.2240988,
+     "latDeg": 1.3411805
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 115.060562497,
+     "decIcrfDeg": 24.299504584,
+     "lonDeg": 113.7319729,
+     "latDeg": 2.8251872
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 264.776686621,
+     "decIcrfDeg": -25.621977236,
+     "lonDeg": 266.2989257,
+     "latDeg": -2.2777408
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 323.744088078,
+     "decIcrfDeg": -16.043227651,
+     "lonDeg": 321.9574539,
+     "latDeg": -1.5805156
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 303.538424534,
+     "decIcrfDeg": -21.060463452,
+     "lonDeg": 302.1867478,
+     "latDeg": -1.1714559
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 111.819953084,
+     "decIcrfDeg": 24.911734362,
+     "lonDeg": 110.9492337,
+     "latDeg": 2.9650316
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 208.376552412,
+     "decIcrfDeg": -10.267832958,
+     "lonDeg": 211.2562033,
+     "latDeg": 1.2813483
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 165.306364625,
+     "decIcrfDeg": 7.544707557,
+     "lonDeg": 164.8602542,
+     "latDeg": 1.1737561
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 225.725500824,
+     "decIcrfDeg": -20.209510848,
+     "lonDeg": 230.4300454,
+     "latDeg": -2.8581653
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 277.405856024,
+     "decIcrfDeg": -24.382267467,
+     "lonDeg": 278.2848047,
+     "latDeg": -1.1303562
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 19.761007613,
+     "decIcrfDeg": 6.654508938,
+     "lonDeg": 22.355226,
+     "latDeg": -1.5554861
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 319.019998268,
+     "decIcrfDeg": -17.865382342,
+     "lonDeg": 317.579921,
+     "latDeg": -1.9112707
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 101.595713739,
+     "decIcrfDeg": 22.984285909,
+     "lonDeg": 102.316045,
+     "latDeg": -0.0119099
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 18.191706765,
+     "decIcrfDeg": 7.718505139,
+     "lonDeg": 21.3727497,
+     "latDeg": 0.0159803
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 118.885184943,
+     "decIcrfDeg": 16.737084167,
+     "lonDeg": 119.2967236,
+     "latDeg": -3.9614411
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 25.033274907,
+     "decIcrfDeg": 8.425431459,
+     "lonDeg": 28.0296194,
+     "latDeg": -1.8289902
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 21.074759238,
+     "decIcrfDeg": 9.115131519,
+     "lonDeg": 24.7599506,
+     "latDeg": 0.2443086
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 39.098096468,
+     "decIcrfDeg": 16.694968823,
+     "lonDeg": 43.9655693,
+     "latDeg": 1.3482185
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 85.095902526,
+     "decIcrfDeg": 26.782451216,
+     "lonDeg": 87.6178256,
+     "latDeg": 3.4367096
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 93.402476129,
+     "decIcrfDeg": 26.986161379,
+     "lonDeg": 95.1438973,
+     "latDeg": 3.6025157
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 256.958251866,
+     "decIcrfDeg": -24.284456458,
+     "lonDeg": 260.2997589,
+     "latDeg": -1.4013976
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 94.211242751,
+     "decIcrfDeg": 23.213782971,
+     "lonDeg": 96.0842034,
+     "latDeg": -0.1485529
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 240.001251508,
+     "decIcrfDeg": -22.564653319,
+     "lonDeg": 244.7321817,
+     "latDeg": -1.9647722
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 23.612347706,
+     "decIcrfDeg": 8.284849658,
+     "lonDeg": 27.290219,
+     "latDeg": -1.4476263
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 82.991020856,
+     "decIcrfDeg": 20.888030452,
+     "lonDeg": 85.8538641,
+     "latDeg": -2.3693285
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 244.09000192,
+     "decIcrfDeg": -27.090964733,
+     "lonDeg": 249.4092615,
+     "latDeg": -5.7200356
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 203.512767919,
+     "decIcrfDeg": -7.748439828,
+     "lonDeg": 207.0738295,
+     "latDeg": 1.9108259
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 210.945936107,
+     "decIcrfDeg": -13.198035381,
+     "lonDeg": 215.8481942,
+     "latDeg": -0.6064748
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 334.002073128,
+     "decIcrfDeg": -9.442250815,
+     "lonDeg": 334.9554027,
+     "latDeg": 1.2222269
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 160.540713501,
+     "decIcrfDeg": 9.399277579,
+     "lonDeg": 161.0206639,
+     "latDeg": 1.100953
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 155.690253973,
+     "decIcrfDeg": 10.179317629,
+     "lonDeg": 156.363748,
+     "latDeg": 0.0642193
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 60.090214707,
+     "decIcrfDeg": 17.525621687,
+     "lonDeg": 64.1927407,
+     "latDeg": -2.9871114
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 26.354602121,
+     "decIcrfDeg": 8.623398101,
+     "lonDeg": 30.3700904,
+     "latDeg": -2.1071136
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 337.455613851,
+     "decIcrfDeg": -11.044954516,
+     "lonDeg": 337.8844892,
+     "latDeg": -1.5036658
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 12.924775654,
+     "decIcrfDeg": 6.012156136,
+     "lonDeg": 17.0739917,
+     "latDeg": 0.4453011
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 9.046117842,
+     "decIcrfDeg": 3.047520906,
+     "lonDeg": 12.4409984,
+     "latDeg": -0.7765167
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 25.759180129,
+     "decIcrfDeg": 8.287913481,
+     "lonDeg": 29.9654096,
+     "latDeg": -2.2086958
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 155.130249344,
+     "decIcrfDeg": 2.721587279,
+     "lonDeg": 159.1112426,
+     "latDeg": -7.0870011
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 250.362228116,
+     "decIcrfDeg": -20.339833281,
+     "lonDeg": 254.78717,
+     "latDeg": 1.8263385
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 352.766353474,
+     "decIcrfDeg": -4.700844337,
+     "lonDeg": 354.6692445,
+     "latDeg": -1.4495809
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 303.129539671,
+     "decIcrfDeg": -15.499467475,
+     "lonDeg": 305.1369014,
+     "latDeg": 4.3244094
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 34.206913575,
+     "decIcrfDeg": 15.628027306,
+     "lonDeg": 40.5090046,
+     "latDeg": 1.8439347
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 150.557415763,
+     "decIcrfDeg": 11.203473776,
+     "lonDeg": 152.067037,
+     "latDeg": -0.7622353
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 9.773197025,
+     "decIcrfDeg": 4.336096022,
+     "lonDeg": 14.131122,
+     "latDeg": 0.1259424
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 46.702638109,
+     "decIcrfDeg": 15.5230034,
+     "lonDeg": 52.0975101,
+     "latDeg": -1.887656
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 203.858429075,
+     "decIcrfDeg": -8.71473085,
+     "lonDeg": 208.7762875,
+     "latDeg": 1.1305133
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 238.982282682,
+     "decIcrfDeg": -20.181091557,
+     "lonDeg": 244.5634205,
+     "latDeg": 0.1676679
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 328.349409926,
+     "decIcrfDeg": -14.131934407,
+     "lonDeg": 329.2369746,
+     "latDeg": -1.2534484
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 91.8708721,
+     "decIcrfDeg": 24.411872707,
+     "lonDeg": 95.2847153,
+     "latDeg": 1.0168079
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 176.706853856,
+     "decIcrfDeg": 2.334072119,
+     "lonDeg": 179.6359314,
+     "latDeg": 0.8317729
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 133.573162217,
+     "decIcrfDeg": 9.781685254,
+     "lonDeg": 136.8340095,
+     "latDeg": -7.3386762
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 359.842745011,
+     "decIcrfDeg": 8.998680609,
+     "lonDeg": 7.0837716,
+     "latDeg": 8.3185894
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 166.465395113,
+     "decIcrfDeg": 6.977886828,
+     "lonDeg": 168.5195645,
+     "latDeg": 1.0975612
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 11.533755478,
+     "decIcrfDeg": 2.990012731,
+     "lonDeg": 15.4767074,
+     "latDeg": -1.7984673
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 339.436935747,
+     "decIcrfDeg": -10.013180386,
+     "lonDeg": 340.9875007,
+     "latDeg": -1.2673244
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 352.72557825,
+     "decIcrfDeg": -4.622283773,
+     "lonDeg": 355.2561519,
+     "latDeg": -1.3616474
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 71.055483078,
+     "decIcrfDeg": 24.135309055,
+     "lonDeg": 76.5496638,
+     "latDeg": 1.8575788
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 61.452075009,
+     "decIcrfDeg": 16.706858459,
+     "lonDeg": 66.481526,
+     "latDeg": -4.0332272
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 304.814173555,
+     "decIcrfDeg": -21.093732383,
+     "lonDeg": 306.0261119,
+     "latDeg": -1.4894897
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 58.472851522,
+     "decIcrfDeg": 19.801839836,
+     "lonDeg": 64.3732016,
+     "latDeg": -0.4369633
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 8.410505758,
+     "decIcrfDeg": 2.01596765,
+     "lonDeg": 12.4714456,
+     "latDeg": -1.4732101
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 179.593627386,
+     "decIcrfDeg": 1.568871071,
+     "lonDeg": 183.1183154,
+     "latDeg": 1.2745346
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 209.748232738,
+     "decIcrfDeg": -11.138230405,
+     "lonDeg": 215.7263839,
+     "latDeg": 0.9172223
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 73.98583484,
+     "decIcrfDeg": 18.742026606,
+     "lonDeg": 79.0599928,
+     "latDeg": -3.8180932
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 319.637562171,
+     "decIcrfDeg": -17.365389535,
+     "lonDeg": 320.9554789,
+     "latDeg": -1.627
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 221.328583233,
+     "decIcrfDeg": -13.731276992,
+     "lonDeg": 227.4059814,
+     "latDeg": 2.1127054
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 34.43342592,
+     "decIcrfDeg": 12.246429832,
+     "lonDeg": 40.70794,
+     "latDeg": -1.4156014
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 45.4444106,
+     "decIcrfDeg": 15.898103261,
+     "lonDeg": 51.9933829,
+     "latDeg": -1.1859442
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 324.598162287,
+     "decIcrfDeg": -13.618117617,
+     "lonDeg": 326.8770976,
+     "latDeg": 0.4327014
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 269.754934568,
+     "decIcrfDeg": -22.597271668,
+     "lonDeg": 274.2854761,
+     "latDeg": 0.7999209
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 15.699495258,
+     "decIcrfDeg": 5.856212026,
+     "lonDeg": 21.2580091,
+     "latDeg": -0.7550019
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 22.307733574,
+     "decIcrfDeg": 7.637949844,
+     "lonDeg": 28.0272689,
+     "latDeg": -1.5666108
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 88.982720001,
+     "decIcrfDeg": 26.452825725,
+     "lonDeg": 93.7049963,
+     "latDeg": 3.0598279
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 233.026575163,
+     "decIcrfDeg": -19.511419288,
+     "lonDeg": 240.1353991,
+     "latDeg": -0.4332599
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 157.592331021,
+     "decIcrfDeg": 10.661144903,
+     "lonDeg": 160.0883291,
+     "latDeg": 1.2015306
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 125.27660587,
+     "decIcrfDeg": 20.896973471,
+     "lonDeg": 127.520953,
+     "latDeg": 1.403782
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 151.340353258,
+     "decIcrfDeg": 13.013390006,
+     "lonDeg": 153.6598104,
+     "latDeg": 1.2068071
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 2.19177436,
+     "decIcrfDeg": -0.645902349,
+     "lonDeg": 6.7115175,
+     "latDeg": -1.4580696
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 121.317547931,
+     "decIcrfDeg": 21.31639848,
+     "lonDeg": 123.9717532,
+     "latDeg": 1.0093982
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 333.079145584,
+     "decIcrfDeg": -12.685254925,
+     "lonDeg": 335.491933,
+     "latDeg": -1.4956271
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 39.990198726,
+     "decIcrfDeg": 20.545909387,
+     "lonDeg": 48.9695264,
+     "latDeg": 4.7755384
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 17.582201378,
+     "decIcrfDeg": 5.258046437,
+     "lonDeg": 23.3144479,
+     "latDeg": -2.0190093
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 177.558522301,
+     "decIcrfDeg": -0.100504726,
+     "lonDeg": 182.9135653,
+     "latDeg": -1.0662335
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 88.1937043,
+     "decIcrfDeg": 23.533961575,
+     "lonDeg": 93.4664016,
+     "latDeg": 0.1526293
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 128.019746465,
+     "decIcrfDeg": 20.336263566,
+     "lonDeg": 130.477459,
+     "latDeg": 1.469837
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 332.698037771,
+     "decIcrfDeg": -10.116052479,
+     "lonDeg": 336.2302035,
+     "latDeg": 1.0393424
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 333.548823897,
+     "decIcrfDeg": -12.520520192,
+     "lonDeg": 336.172037,
+     "latDeg": -1.5048778
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 12.69489273,
+     "decIcrfDeg": 3.508096197,
+     "lonDeg": 18.3141014,
+     "latDeg": -1.7666635
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 165.837341163,
+     "decIcrfDeg": 7.561989291,
+     "lonDeg": 169.3908075,
+     "latDeg": 1.3987112
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 162.16558051,
+     "decIcrfDeg": 9.064855234,
+     "lonDeg": 165.4990395,
+     "latDeg": 1.4013852
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 168.234314541,
+     "decIcrfDeg": 3.544070967,
+     "lonDeg": 173.2364207,
+     "latDeg": -1.38367
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 265.381334578,
+     "decIcrfDeg": -23.21850999,
+     "lonDeg": 271.2266673,
+     "latDeg": 0.1017633
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 193.346842496,
+     "decIcrfDeg": -3.696363008,
+     "lonDeg": 199.2312344,
+     "latDeg": 1.8440462
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 286.923390521,
+     "decIcrfDeg": -22.486699555,
+     "lonDeg": 291.1181531,
+     "latDeg": -0.0071655
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 119.226965466,
+     "decIcrfDeg": 20.820942705,
+     "lonDeg": 122.6939306,
+     "latDeg": 0.1377222
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 138.964681627,
+     "decIcrfDeg": 17.717051361,
+     "lonDeg": 141.5158502,
+     "latDeg": 1.7763411
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 46.907306085,
+     "decIcrfDeg": 14.142834554,
+     "lonDeg": 54.0137853,
+     "latDeg": -3.2534399
+    }
+   ]
+  },
+  "MARS": {
+   "horizonsCommand": "4",
+   "sweBody": 4,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:32:12 2026 Pasadena, USA      / Horizons",
+    "Target body name: Mars Barycenter (4)             {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 275.057276582,
+     "decIcrfDeg": -24.09234278,
+     "lonDeg": 271.8768363,
+     "latDeg": -0.7087543
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 12.375874697,
+     "decIcrfDeg": 4.43373206,
+     "lonDeg": 10.4038585,
+     "latDeg": -0.813957
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 175.261431079,
+     "decIcrfDeg": 2.747212093,
+     "lonDeg": 171.8767381,
+     "latDeg": 0.638702
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 247.779488108,
+     "decIcrfDeg": -22.619224605,
+     "lonDeg": 247.2952442,
+     "latDeg": -0.7219834
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 133.50317828,
+     "decIcrfDeg": 18.616578563,
+     "lonDeg": 128.5033627,
+     "latDeg": 1.1006929
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 33.287322438,
+     "decIcrfDeg": 10.129347505,
+     "lonDeg": 32.3783634,
+     "latDeg": -3.0821922
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 98.656083755,
+     "decIcrfDeg": 25.475954144,
+     "lonDeg": 95.7203135,
+     "latDeg": 2.252306
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 112.998362766,
+     "decIcrfDeg": 23.69660791,
+     "lonDeg": 108.8797214,
+     "latDeg": 1.8990115
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 202.822486513,
+     "decIcrfDeg": -6.269519352,
+     "lonDeg": 201.430131,
+     "latDeg": 3.0566464
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 32.805086927,
+     "decIcrfDeg": 13.13265339,
+     "lonDeg": 33.0620471,
+     "latDeg": -0.0930159
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 282.374810339,
+     "decIcrfDeg": -23.82794805,
+     "lonDeg": 279.4558013,
+     "latDeg": -0.8565563
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 158.573729672,
+     "decIcrfDeg": 12.343825357,
+     "lonDeg": 153.7719932,
+     "latDeg": 3.1001861
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 247.002478965,
+     "decIcrfDeg": -22.568196442,
+     "lonDeg": 247.0229179,
+     "latDeg": -0.7853568
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 216.435852126,
+     "decIcrfDeg": -15.311741171,
+     "lonDeg": 217.300911,
+     "latDeg": -0.8145245
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 41.821794508,
+     "decIcrfDeg": 16.679265213,
+     "lonDeg": 42.7144518,
+     "latDeg": 0.5175252
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 14.812714766,
+     "decIcrfDeg": 6.661478112,
+     "lonDeg": 14.507552,
+     "latDeg": 0.304932
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 51.335031568,
+     "decIcrfDeg": 19.825651188,
+     "lonDeg": 52.2956973,
+     "latDeg": 1.0747026
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 37.176410192,
+     "decIcrfDeg": 13.831914842,
+     "lonDeg": 37.6789079,
+     "latDeg": -0.8155049
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 236.781298233,
+     "decIcrfDeg": -23.018958534,
+     "lonDeg": 238.1451018,
+     "latDeg": -2.9961422
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 62.807917788,
+     "decIcrfDeg": 21.774525048,
+     "lonDeg": 63.3598141,
+     "latDeg": 0.6613408
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 168.432498843,
+     "decIcrfDeg": 5.912647726,
+     "lonDeg": 165.6823702,
+     "latDeg": 0.8676567
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 34.878245001,
+     "decIcrfDeg": 13.56295947,
+     "lonDeg": 35.7401645,
+     "latDeg": -0.3498604
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 87.726594094,
+     "decIcrfDeg": 24.245060602,
+     "lonDeg": 86.6109926,
+     "latDeg": 0.8099342
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 158.458847435,
+     "decIcrfDeg": 10.193050396,
+     "lonDeg": 155.0380751,
+     "latDeg": 1.0629468
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 154.329830617,
+     "decIcrfDeg": 12.410938457,
+     "lonDeg": 150.5705067,
+     "latDeg": 1.6517
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 183.655812152,
+     "decIcrfDeg": -1.335183998,
+     "lonDeg": 182.7509949,
+     "latDeg": 0.229575
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 59.123710584,
+     "decIcrfDeg": 20.839239811,
+     "lonDeg": 60.2367075,
+     "latDeg": 0.4101445
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 323.805864009,
+     "decIcrfDeg": -15.853805981,
+     "lonDeg": 319.910203,
+     "latDeg": -1.4086535
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 137.372695519,
+     "decIcrfDeg": 17.748749315,
+     "lonDeg": 133.5622859,
+     "latDeg": 1.3192678
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 304.358594012,
+     "decIcrfDeg": -21.477545014,
+     "lonDeg": 300.8308075,
+     "latDeg": -1.7329618
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 322.545863741,
+     "decIcrfDeg": -16.442087279,
+     "lonDeg": 318.7904525,
+     "latDeg": -1.5817341
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 14.036743419,
+     "decIcrfDeg": 4.652728464,
+     "lonDeg": 13.949685,
+     "latDeg": -1.2479076
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 51.533816715,
+     "decIcrfDeg": 19.454437174,
+     "lonDeg": 53.4609342,
+     "latDeg": 0.6772065
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 163.728408868,
+     "decIcrfDeg": 8.040677548,
+     "lonDeg": 161.3332293,
+     "latDeg": 1.0287722
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 262.791914775,
+     "decIcrfDeg": -24.119152899,
+     "lonDeg": 262.9087117,
+     "latDeg": -0.8395837
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 15.56456179,
+     "decIcrfDeg": 5.390462831,
+     "lonDeg": 16.0918068,
+     "latDeg": -1.1510406
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 36.775530556,
+     "decIcrfDeg": 13.544133282,
+     "lonDeg": 38.530423,
+     "latDeg": -0.9559932
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 181.99074885,
+     "decIcrfDeg": -0.341616079,
+     "lonDeg": 181.6598489,
+     "latDeg": 0.4786581
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 27.502566018,
+     "decIcrfDeg": 11.739559657,
+     "lonDeg": 29.5367156,
+     "latDeg": 0.3902605
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 295.301073792,
+     "decIcrfDeg": -22.266752845,
+     "lonDeg": 293.1897822,
+     "latDeg": -0.8498354
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 278.161375469,
+     "decIcrfDeg": -24.227570912,
+     "lonDeg": 277.379034,
+     "latDeg": -0.9983143
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 310.590892386,
+     "decIcrfDeg": -19.643662917,
+     "lonDeg": 307.7953948,
+     "latDeg": -1.3722967
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 330.524049117,
+     "decIcrfDeg": -13.180707612,
+     "lonDeg": 327.9627159,
+     "latDeg": -1.0677844
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 208.916212879,
+     "decIcrfDeg": -11.443589744,
+     "lonDeg": 211.00287,
+     "latDeg": 0.3709514
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 252.681239337,
+     "decIcrfDeg": -23.370090766,
+     "lonDeg": 254.5268742,
+     "latDeg": -0.8829498
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 203.664953512,
+     "decIcrfDeg": -8.945130412,
+     "lonDeg": 205.6753983,
+     "latDeg": 0.8607293
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 283.167396257,
+     "decIcrfDeg": -23.441555023,
+     "lonDeg": 282.575414,
+     "latDeg": -0.5566093
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 247.890079576,
+     "decIcrfDeg": -22.344007672,
+     "lonDeg": 250.1882529,
+     "latDeg": -0.460079
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 154.543501901,
+     "decIcrfDeg": 12.0424651,
+     "lonDeg": 152.6819454,
+     "latDeg": 1.3893598
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 155.249204898,
+     "decIcrfDeg": 11.464058845,
+     "lonDeg": 153.6145624,
+     "latDeg": 1.0990422
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 259.839801449,
+     "decIcrfDeg": -23.183858608,
+     "lonDeg": 261.3934601,
+     "latDeg": -0.0798796
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 35.491115918,
+     "decIcrfDeg": 12.103956167,
+     "lonDeg": 37.9416183,
+     "latDeg": -1.9106658
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 228.026250848,
+     "decIcrfDeg": -18.239878754,
+     "lonDeg": 231.3624155,
+     "latDeg": -0.3671831
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 107.760803321,
+     "decIcrfDeg": 23.297531661,
+     "lonDeg": 107.1416114,
+     "latDeg": 0.8635326
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 155.601853845,
+     "decIcrfDeg": 11.540434604,
+     "lonDeg": 154.0637244,
+     "latDeg": 1.2956826
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 17.277497039,
+     "decIcrfDeg": 5.94932037,
+     "lonDeg": 19.1940487,
+     "latDeg": -1.2801584
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 236.012266302,
+     "decIcrfDeg": -20.143246352,
+     "lonDeg": 239.3528012,
+     "latDeg": -0.3698135
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 344.570707286,
+     "decIcrfDeg": -7.441387776,
+     "lonDeg": 344.0570014,
+     "latDeg": -0.7979736
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 237.389598573,
+     "decIcrfDeg": -19.52325197,
+     "lonDeg": 240.6169962,
+     "latDeg": 0.5169504
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 132.176989186,
+     "decIcrfDeg": 19.406356294,
+     "lonDeg": 130.5318311,
+     "latDeg": 1.5447233
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 242.853982554,
+     "decIcrfDeg": -21.717165978,
+     "lonDeg": 246.1691277,
+     "latDeg": -0.6215132
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 210.230589091,
+     "decIcrfDeg": -13.448210061,
+     "lonDeg": 214.1139864,
+     "latDeg": -1.0730377
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 78.546228499,
+     "decIcrfDeg": 22.336810892,
+     "lonDeg": 80.8411527,
+     "latDeg": -0.6693255
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 318.66553824,
+     "decIcrfDeg": -17.335148818,
+     "lonDeg": 317.3467393,
+     "latDeg": -1.3037789
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 89.88292036,
+     "decIcrfDeg": 24.755890284,
+     "lonDeg": 91.4974712,
+     "latDeg": 1.3317242
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 243.127142705,
+     "decIcrfDeg": -21.068328165,
+     "lonDeg": 246.6646495,
+     "latDeg": 0.0593907
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 51.416898195,
+     "decIcrfDeg": 17.654219435,
+     "lonDeg": 55.1871915,
+     "latDeg": -1.0211103
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 97.450310887,
+     "decIcrfDeg": 26.358114034,
+     "lonDeg": 98.3513922,
+     "latDeg": 3.1069479
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 192.486574865,
+     "decIcrfDeg": -4.975688398,
+     "lonDeg": 195.0922739,
+     "latDeg": 0.344692
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 67.430198473,
+     "decIcrfDeg": 22.325771019,
+     "lonDeg": 70.9652142,
+     "latDeg": 0.5171181
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 322.367398322,
+     "decIcrfDeg": -15.986532807,
+     "lonDeg": 321.4743843,
+     "latDeg": -1.1100328
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 33.135959969,
+     "decIcrfDeg": 13.544293408,
+     "lonDeg": 37.5028842,
+     "latDeg": 0.2118023
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 62.197967793,
+     "decIcrfDeg": 21.588801041,
+     "lonDeg": 66.2972848,
+     "latDeg": 0.6137347
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 129.849571561,
+     "decIcrfDeg": 20.278639866,
+     "lonDeg": 129.0766274,
+     "latDeg": 1.8215481
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 270.752238655,
+     "decIcrfDeg": -24.704518586,
+     "lonDeg": 272.8577766,
+     "latDeg": -1.2873109
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 110.169021421,
+     "decIcrfDeg": 23.103463959,
+     "lonDeg": 110.7068622,
+     "latDeg": 0.9685831
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 180.373775785,
+     "decIcrfDeg": 0.979312151,
+     "lonDeg": 182.1995862,
+     "latDeg": 1.0451381
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 37.139222581,
+     "decIcrfDeg": 14.448541416,
+     "lonDeg": 41.8541602,
+     "latDeg": -0.1929013
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 211.242402796,
+     "decIcrfDeg": -13.884878097,
+     "lonDeg": 216.2938446,
+     "latDeg": -1.1539346
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 175.61142758,
+     "decIcrfDeg": 3.381282048,
+     "lonDeg": 177.0561039,
+     "latDeg": 1.3594955
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 199.235009462,
+     "decIcrfDeg": -7.006883639,
+     "lonDeg": 202.8571871,
+     "latDeg": 1.0295335
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 310.8049469,
+     "decIcrfDeg": -23.178829463,
+     "lonDeg": 309.5551515,
+     "latDeg": -4.8550493
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 64.987598209,
+     "decIcrfDeg": 22.478038128,
+     "lonDeg": 69.4762548,
+     "latDeg": 1.0360077
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 82.584837359,
+     "decIcrfDeg": 22.844907728,
+     "lonDeg": 85.7003121,
+     "latDeg": -0.3951258
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 84.034909178,
+     "decIcrfDeg": 23.701448039,
+     "lonDeg": 87.1371318,
+     "latDeg": 0.3994592
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 96.48053148,
+     "decIcrfDeg": 24.0205076,
+     "lonDeg": 98.5425037,
+     "latDeg": 0.7383172
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 46.036772873,
+     "decIcrfDeg": 17.032833287,
+     "lonDeg": 51.2232872,
+     "latDeg": -0.2656275
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 184.768536878,
+     "decIcrfDeg": 1.697987548,
+     "lonDeg": 186.5319562,
+     "latDeg": 3.449
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 202.503473467,
+     "decIcrfDeg": -8.770281242,
+     "lonDeg": 206.9194164,
+     "latDeg": 0.5926594
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 287.039964166,
+     "decIcrfDeg": -23.117890994,
+     "lonDeg": 288.5687323,
+     "latDeg": -0.6242562
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 72.802370743,
+     "decIcrfDeg": 22.985313269,
+     "lonDeg": 77.2797115,
+     "latDeg": 0.5123921
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 160.514850913,
+     "decIcrfDeg": 9.31463198,
+     "lonDeg": 161.6623004,
+     "latDeg": 1.0145781
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 257.085929608,
+     "decIcrfDeg": -23.105491118,
+     "lonDeg": 261.3019963,
+     "latDeg": -0.2258308
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 320.594888169,
+     "decIcrfDeg": -16.65631381,
+     "lonDeg": 320.9366776,
+     "latDeg": -1.2245232
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 306.222463607,
+     "decIcrfDeg": -20.389235766,
+     "lonDeg": 306.8979868,
+     "latDeg": -1.1038299
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 37.672813681,
+     "decIcrfDeg": 15.358668497,
+     "lonDeg": 43.585656,
+     "latDeg": 0.5143151
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 21.883767469,
+     "decIcrfDeg": 6.580121181,
+     "lonDeg": 26.0699959,
+     "latDeg": -2.4003671
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 133.727247347,
+     "decIcrfDeg": 21.973817984,
+     "lonDeg": 133.468933,
+     "latDeg": 4.4237444
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 173.787684379,
+     "decIcrfDeg": 3.382731623,
+     "lonDeg": 176.4471227,
+     "latDeg": 0.6406318
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 249.496585468,
+     "decIcrfDeg": -23.146124906,
+     "lonDeg": 254.6977031,
+     "latDeg": -1.0662341
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 272.585373594,
+     "decIcrfDeg": -24.564145743,
+     "lonDeg": 275.8416428,
+     "latDeg": -1.1782656
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 35.471179617,
+     "decIcrfDeg": 14.876022957,
+     "lonDeg": 41.6583459,
+     "latDeg": 0.7366855
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 105.790819016,
+     "decIcrfDeg": 23.825567212,
+     "lonDeg": 107.9991947,
+     "latDeg": 1.2045769
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 151.290767835,
+     "decIcrfDeg": 12.936490839,
+     "lonDeg": 152.339881,
+     "latDeg": 1.1127883
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 174.057756135,
+     "decIcrfDeg": 3.490692884,
+     "lonDeg": 176.7726153,
+     "latDeg": 0.8462784
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 92.524338439,
+     "decIcrfDeg": 25.646723411,
+     "lonDeg": 95.9111036,
+     "latDeg": 2.2611841
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 135.080153495,
+     "decIcrfDeg": 18.399309813,
+     "lonDeg": 135.9088579,
+     "latDeg": 1.3449873
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 40.246973196,
+     "decIcrfDeg": 15.385474881,
+     "lonDeg": 46.3157974,
+     "latDeg": -0.2244464
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 14.883220961,
+     "decIcrfDeg": 5.941331865,
+     "lonDeg": 19.7262035,
+     "latDeg": -0.3682087
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 16.560723669,
+     "decIcrfDeg": 6.92032471,
+     "lonDeg": 21.6720832,
+     "latDeg": -0.1008801
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 94.237841314,
+     "decIcrfDeg": 24.443660958,
+     "lonDeg": 97.6515421,
+     "latDeg": 1.0960195
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 117.627239305,
+     "decIcrfDeg": 22.155633964,
+     "lonDeg": 119.2345291,
+     "latDeg": 1.1534876
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 249.878856665,
+     "decIcrfDeg": -22.202499393,
+     "lonDeg": 255.2567126,
+     "latDeg": -0.0859698
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 121.072848663,
+     "decIcrfDeg": 21.87925025,
+     "lonDeg": 122.4755638,
+     "latDeg": 1.504718
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 215.61232833,
+     "decIcrfDeg": -12.38378572,
+     "lonDeg": 221.3632154,
+     "latDeg": 1.6636279
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 205.194021808,
+     "decIcrfDeg": -10.518004111,
+     "lonDeg": 211.2839678,
+     "latDeg": -0.0781371
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 156.092674224,
+     "decIcrfDeg": 11.536491759,
+     "lonDeg": 157.7969252,
+     "latDeg": 1.4771487
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 136.074576367,
+     "decIcrfDeg": 17.92578873,
+     "lonDeg": 137.5061204,
+     "latDeg": 1.1625
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 260.694583046,
+     "decIcrfDeg": -23.424375877,
+     "lonDeg": 265.74361,
+     "latDeg": -0.3000907
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 70.410208304,
+     "decIcrfDeg": 24.782975553,
+     "lonDeg": 76.5594737,
+     "latDeg": 2.581272
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 84.365106871,
+     "decIcrfDeg": 24.307937709,
+     "lonDeg": 89.3061713,
+     "latDeg": 1.0105387
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 91.03764995,
+     "decIcrfDeg": 24.440877557,
+     "lonDeg": 95.3859138,
+     "latDeg": 1.0462099
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 311.290015084,
+     "decIcrfDeg": -19.175197501,
+     "lonDeg": 313.0485678,
+     "latDeg": -1.1216034
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 275.226970244,
+     "decIcrfDeg": -23.925758691,
+     "lonDeg": 279.2886376,
+     "latDeg": -0.6144199
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 335.934418734,
+     "decIcrfDeg": -11.227996414,
+     "lonDeg": 338.1531543,
+     "latDeg": -1.1346671
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 141.342707407,
+     "decIcrfDeg": 17.138252766,
+     "lonDeg": 142.8668853,
+     "latDeg": 1.9115324
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 198.903361967,
+     "decIcrfDeg": -6.855471588,
+     "lonDeg": 204.6652605,
+     "latDeg": 1.0373516
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 327.546538017,
+     "decIcrfDeg": -15.870754656,
+     "lonDeg": 329.0219963,
+     "latDeg": -2.6346458
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 102.733924013,
+     "decIcrfDeg": 23.353028748,
+     "lonDeg": 106.4364352,
+     "latDeg": 0.470623
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 221.744186678,
+     "decIcrfDeg": -18.427459893,
+     "lonDeg": 229.7597658,
+     "latDeg": -2.2564632
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 292.557957488,
+     "decIcrfDeg": -27.265155836,
+     "lonDeg": 294.9257031,
+     "latDeg": -5.4217355
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 335.587690423,
+     "decIcrfDeg": -11.479142984,
+     "lonDeg": 338.1582308,
+     "latDeg": -1.2469615
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 180.339226701,
+     "decIcrfDeg": 0.251577194,
+     "lonDeg": 185.2197048,
+     "latDeg": 0.3607396
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 303.30274776,
+     "decIcrfDeg": -20.999117657,
+     "lonDeg": 305.8557707,
+     "latDeg": -1.0921999
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 358.084607917,
+     "decIcrfDeg": -1.760118695,
+     "lonDeg": 2.5586034,
+     "latDeg": -0.8503732
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 268.971614723,
+     "decIcrfDeg": -25.581038387,
+     "lonDeg": 274.1760147,
+     "latDeg": -2.1922209
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 190.880158581,
+     "decIcrfDeg": -3.59833132,
+     "lonDeg": 196.5249843,
+     "latDeg": 0.979942
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 337.076870305,
+     "decIcrfDeg": -13.906394012,
+     "lonDeg": 338.8018383,
+     "latDeg": -4.0366978
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 157.130822049,
+     "decIcrfDeg": 10.627493748,
+     "lonDeg": 160.1095966,
+     "latDeg": 1.0053508
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 280.974261427,
+     "decIcrfDeg": -23.818337064,
+     "lonDeg": 285.2226739,
+     "latDeg": -0.8068841
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 132.81033833,
+     "decIcrfDeg": 22.336557089,
+     "lonDeg": 134.3109185,
+     "latDeg": 4.5521321
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 190.624735487,
+     "decIcrfDeg": -3.38132386,
+     "lonDeg": 196.3697591,
+     "latDeg": 1.0799379
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 156.756620674,
+     "decIcrfDeg": 10.858675461,
+     "lonDeg": 159.8443651,
+     "latDeg": 1.0866466
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 67.671591826,
+     "decIcrfDeg": 20.68804779,
+     "lonDeg": 74.5732591,
+     "latDeg": -1.1029635
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 78.976747754,
+     "decIcrfDeg": 23.09643555,
+     "lonDeg": 85.3108119,
+     "latDeg": 0.0945204
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 183.887192389,
+     "decIcrfDeg": 0.89765679,
+     "lonDeg": 188.6893177,
+     "latDeg": 2.3606155
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 297.905609403,
+     "decIcrfDeg": -22.562693941,
+     "lonDeg": 301.1325778,
+     "latDeg": -1.6148064
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 353.501620525,
+     "decIcrfDeg": -3.430038554,
+     "lonDeg": 358.1949906,
+     "latDeg": -0.5715366
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 271.435908916,
+     "decIcrfDeg": -28.223386099,
+     "lonDeg": 276.8184385,
+     "latDeg": -4.8420011
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 111.374889102,
+     "decIcrfDeg": 23.081394542,
+     "lonDeg": 115.147043,
+     "latDeg": 1.131002
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 126.540950365,
+     "decIcrfDeg": 20.442608015,
+     "lonDeg": 129.5038771,
+     "latDeg": 1.2425043
+    }
+   ]
+  },
+  "JUPITER": {
+   "horizonsCommand": "5",
+   "sweBody": 5,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:32:23 2026 Pasadena, USA      / Horizons",
+    "Target body name: Jupiter Barycenter (5)          {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 212.738481821,
+     "decIcrfDeg": -11.934927655,
+     "lonDeg": 211.8632438,
+     "latDeg": 1.2041536
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 281.702993513,
+     "decIcrfDeg": -22.758051826,
+     "lonDeg": 278.0817481,
+     "latDeg": 0.2687224
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 316.993050008,
+     "decIcrfDeg": -17.177978728,
+     "lonDeg": 311.642378,
+     "latDeg": -0.6569212
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 167.080001701,
+     "decIcrfDeg": 6.620641768,
+     "lonDeg": 163.2718231,
+     "latDeg": 0.9953432
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 224.160356039,
+     "decIcrfDeg": -15.920982577,
+     "lonDeg": 224.1487579,
+     "latDeg": 0.8650447
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 102.878282411,
+     "decIcrfDeg": 22.812668382,
+     "lonDeg": 99.7244808,
+     "latDeg": -0.1172453
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 169.365745748,
+     "decIcrfDeg": 6.204237352,
+     "lonDeg": 165.707046,
+     "latDeg": 1.4976631
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 167.277075871,
+     "decIcrfDeg": 7.017462172,
+     "lonDeg": 163.4777268,
+     "latDeg": 1.4374852
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 347.8507978,
+     "decIcrfDeg": -6.302319522,
+     "lonDeg": 344.3548703,
+     "latDeg": -1.0002328
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 21.689215322,
+     "decIcrfDeg": 7.966861644,
+     "lonDeg": 21.0169892,
+     "latDeg": -1.0644535
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 338.601037032,
+     "decIcrfDeg": -10.159311501,
+     "lonDeg": 334.5894803,
+     "latDeg": -1.0817015
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 7.021660891,
+     "decIcrfDeg": 1.572720243,
+     "lonDeg": 5.2361096,
+     "latDeg": -1.3460412
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 47.148645474,
+     "decIcrfDeg": 16.273917035,
+     "lonDeg": 47.4133688,
+     "latDeg": -1.3218368
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 113.799331519,
+     "decIcrfDeg": 21.730360718,
+     "lonDeg": 110.2142427,
+     "latDeg": 0.0766691
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 241.923187215,
+     "decIcrfDeg": -19.876996698,
+     "lonDeg": 241.997986,
+     "latDeg": 1.0527051
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 288.24802015,
+     "decIcrfDeg": -22.510043165,
+     "lonDeg": 285.1084261,
+     "latDeg": -0.1149331
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 302.516299954,
+     "decIcrfDeg": -20.326827416,
+     "lonDeg": 298.5674574,
+     "latDeg": -0.2262819
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 99.778453301,
+     "decIcrfDeg": 23.183263226,
+     "lonDeg": 97.3518767,
+     "latDeg": 0.0335577
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 314.993456997,
+     "decIcrfDeg": -17.759856567,
+     "lonDeg": 310.7989423,
+     "latDeg": -0.6755574
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 343.628284683,
+     "decIcrfDeg": -7.976995907,
+     "lonDeg": 340.3331605,
+     "latDeg": -0.9299583
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 282.229368669,
+     "decIcrfDeg": -22.907227982,
+     "lonDeg": 279.8846258,
+     "latDeg": 0.0680238
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 319.661938567,
+     "decIcrfDeg": -16.268589285,
+     "lonDeg": 315.6715757,
+     "latDeg": -0.5566736
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 78.314413127,
+     "decIcrfDeg": 22.624043371,
+     "lonDeg": 77.908533,
+     "latDeg": -0.3913703
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 192.259054695,
+     "decIcrfDeg": -3.999700229,
+     "lonDeg": 191.5782862,
+     "latDeg": 1.1645173
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 69.356619042,
+     "decIcrfDeg": 21.163075913,
+     "lonDeg": 69.6650252,
+     "latDeg": -0.9213641
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 87.894682457,
+     "decIcrfDeg": 23.158593306,
+     "lonDeg": 86.9252745,
+     "latDeg": -0.2771824
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 162.070307878,
+     "decIcrfDeg": 9.055384741,
+     "lonDeg": 158.9292904,
+     "latDeg": 1.3424427
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 325.897140682,
+     "decIcrfDeg": -14.362198276,
+     "lonDeg": 322.3048219,
+     "latDeg": -0.6553176
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 166.006452157,
+     "decIcrfDeg": 7.032302367,
+     "lonDeg": 163.4569604,
+     "latDeg": 0.9645087
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 295.599105723,
+     "decIcrfDeg": -21.842774045,
+     "lonDeg": 292.7783105,
+     "latDeg": -0.4731783
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 52.353589475,
+     "decIcrfDeg": 18.179091175,
+     "lonDeg": 53.6995134,
+     "latDeg": -0.7511234
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 169.832525937,
+     "decIcrfDeg": 5.875292029,
+     "lonDeg": 167.5865928,
+     "latDeg": 1.3784056
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 112.661504078,
+     "decIcrfDeg": 22.309654103,
+     "lonDeg": 110.2635604,
+     "latDeg": 0.493051
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 184.297528626,
+     "decIcrfDeg": -0.628743726,
+     "lonDeg": 183.6007896,
+     "latDeg": 1.1319192
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 9.956128267,
+     "decIcrfDeg": 2.671921539,
+     "lonDeg": 9.6924414,
+     "latDeg": -1.4871108
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 68.526246359,
+     "decIcrfDeg": 21.455655267,
+     "lonDeg": 69.7593013,
+     "latDeg": -0.5137204
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 75.967694157,
+     "decIcrfDeg": 22.345132513,
+     "lonDeg": 76.7213899,
+     "latDeg": -0.4679733
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 116.204806505,
+     "decIcrfDeg": 21.451202702,
+     "lonDeg": 113.963373,
+     "latDeg": 0.1900303
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 358.289917147,
+     "decIcrfDeg": -1.941718148,
+     "lonDeg": 357.4731496,
+     "latDeg": -1.1016096
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 164.148039968,
+     "decIcrfDeg": 8.195792447,
+     "lonDeg": 162.1514429,
+     "latDeg": 1.3318885
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 264.120621856,
+     "decIcrfDeg": -23.051327274,
+     "lonDeg": 264.5308085,
+     "latDeg": 0.2781823
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 24.018368445,
+     "decIcrfDeg": 8.509117186,
+     "lonDeg": 25.3593927,
+     "latDeg": -1.3964294
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 23.869806808,
+     "decIcrfDeg": 8.59588605,
+     "lonDeg": 25.2530433,
+     "latDeg": -1.2621906
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 231.133976011,
+     "decIcrfDeg": -17.863964825,
+     "lonDeg": 233.4130844,
+     "latDeg": 0.7635169
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 171.769833984,
+     "decIcrfDeg": 4.684462583,
+     "lonDeg": 170.983967,
+     "latDeg": 1.0417382
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 3.969217568,
+     "decIcrfDeg": 0.085960242,
+     "lonDeg": 4.1663847,
+     "latDeg": -1.4983224
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 74.632277718,
+     "decIcrfDeg": 22.347169678,
+     "lonDeg": 76.3282686,
+     "latDeg": -0.3336087
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 201.176251132,
+     "decIcrfDeg": -7.661571105,
+     "lonDeg": 202.9947085,
+     "latDeg": 1.1485617
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 334.577159604,
+     "decIcrfDeg": -11.956167553,
+     "lonDeg": 332.7510539,
+     "latDeg": -1.3208549
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 163.068545121,
+     "decIcrfDeg": 8.266096005,
+     "lonDeg": 161.9553544,
+     "latDeg": 0.9909675
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 185.430651794,
+     "decIcrfDeg": -0.799902045,
+     "lonDeg": 186.0346882,
+     "latDeg": 1.4216552
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 197.402686648,
+     "decIcrfDeg": -6.200215409,
+     "lonDeg": 199.1424563,
+     "latDeg": 1.0963645
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 339.339252549,
+     "decIcrfDeg": -10.185618268,
+     "lonDeg": 337.9095337,
+     "latDeg": -1.383812
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 137.24063686,
+     "decIcrfDeg": 17.091020133,
+     "lonDeg": 135.4437596,
+     "latDeg": 0.6645511
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 152.515039895,
+     "decIcrfDeg": 12.145078721,
+     "lonDeg": 151.0258749,
+     "latDeg": 0.7800513
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 45.772464511,
+     "decIcrfDeg": 16.305472177,
+     "lonDeg": 48.9609231,
+     "latDeg": -0.9082402
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 100.549021731,
+     "decIcrfDeg": 22.824591358,
+     "lonDeg": 100.7334134,
+     "latDeg": -0.2504505
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 322.616033056,
+     "decIcrfDeg": -15.644395943,
+     "lonDeg": 321.0554144,
+     "latDeg": -0.8569046
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 354.275620332,
+     "decIcrfDeg": -3.765201869,
+     "lonDeg": 354.3999545,
+     "latDeg": -1.1841371
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 160.507501902,
+     "decIcrfDeg": 9.576216107,
+     "lonDeg": 159.6243155,
+     "latDeg": 1.2495835
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 232.273229778,
+     "decIcrfDeg": -18.138824887,
+     "lonDeg": 235.6909874,
+     "latDeg": 0.7548743
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 2.234128038,
+     "decIcrfDeg": -0.581620188,
+     "lonDeg": 3.1255579,
+     "latDeg": -1.4205397
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 227.823137501,
+     "decIcrfDeg": -16.989929081,
+     "lonDeg": 231.4661883,
+     "latDeg": 0.7813238
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 175.394664903,
+     "decIcrfDeg": 3.258642728,
+     "lonDeg": 176.0273771,
+     "latDeg": 1.1611636
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 302.107999121,
+     "decIcrfDeg": -20.368277892,
+     "lonDeg": 301.495223,
+     "latDeg": -0.210688
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 306.610418291,
+     "decIcrfDeg": -19.737140287,
+     "lonDeg": 305.7625059,
+     "latDeg": -0.5444159
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 42.943091535,
+     "decIcrfDeg": 15.248980904,
+     "lonDeg": 46.7132664,
+     "latDeg": -1.1421197
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 41.910358903,
+     "decIcrfDeg": 15.233573469,
+     "lonDeg": 45.764519,
+     "latDeg": -0.8645334
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 81.338759358,
+     "decIcrfDeg": 22.556435903,
+     "lonDeg": 83.6791443,
+     "latDeg": -0.6271502
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 270.112769078,
+     "decIcrfDeg": -23.001858507,
+     "lonDeg": 271.8759323,
+     "latDeg": 0.4209607
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 181.769172959,
+     "decIcrfDeg": 0.911856483,
+     "lonDeg": 183.1531973,
+     "latDeg": 1.5381897
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 53.33583161,
+     "decIcrfDeg": 18.46170283,
+     "lonDeg": 57.5002528,
+     "latDeg": -0.677926
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 61.985740289,
+     "decIcrfDeg": 20.342793532,
+     "lonDeg": 65.8707005,
+     "latDeg": -0.573687
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 316.300952886,
+     "decIcrfDeg": -17.195401591,
+     "lonDeg": 315.7952528,
+     "latDeg": -0.5117686
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 99.007653991,
+     "decIcrfDeg": 22.891280973,
+     "lonDeg": 100.4749604,
+     "latDeg": -0.2693063
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 161.721741941,
+     "decIcrfDeg": 8.904627792,
+     "lonDeg": 161.9787633,
+     "latDeg": 1.0805638
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 223.690975947,
+     "decIcrfDeg": -15.772065977,
+     "lonDeg": 228.1447215,
+     "latDeg": 0.8457015
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 188.174853046,
+     "decIcrfDeg": -1.849953816,
+     "lonDeg": 190.6337095,
+     "latDeg": 1.5370007
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 215.705750546,
+     "decIcrfDeg": -13.092306033,
+     "lonDeg": 220.1265397,
+     "latDeg": 1.0326092
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 256.887128849,
+     "decIcrfDeg": -22.570172376,
+     "lonDeg": 260.3312558,
+     "latDeg": 0.2978262
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 320.025943018,
+     "decIcrfDeg": -16.542411762,
+     "lonDeg": 319.742509,
+     "latDeg": -0.9455745
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 356.438208129,
+     "decIcrfDeg": -3.254446226,
+     "lonDeg": 357.9187086,
+     "latDeg": -1.5704872
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 13.945599544,
+     "decIcrfDeg": 4.791863127,
+     "lonDeg": 17.1676601,
+     "latDeg": -1.0741753
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 136.486996254,
+     "decIcrfDeg": 17.127312323,
+     "lonDeg": 136.4009922,
+     "latDeg": 0.5001991
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 291.068848902,
+     "decIcrfDeg": -22.275357721,
+     "lonDeg": 292.0389326,
+     "latDeg": -0.2680834
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 5.168159191,
+     "decIcrfDeg": 0.792316486,
+     "lonDeg": 7.6898357,
+     "latDeg": -1.3213341
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 32.558194693,
+     "decIcrfDeg": 11.995939656,
+     "lonDeg": 37.2647897,
+     "latDeg": -1.0545232
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 37.298112576,
+     "decIcrfDeg": 13.670202365,
+     "lonDeg": 42.1935387,
+     "latDeg": -0.9772512
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 113.875044705,
+     "decIcrfDeg": 22.05491883,
+     "lonDeg": 114.8823333,
+     "latDeg": 0.4469065
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 297.051316605,
+     "decIcrfDeg": -21.2380263,
+     "lonDeg": 298.0132605,
+     "latDeg": -0.1468189
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 234.798960577,
+     "decIcrfDeg": -18.43733819,
+     "lonDeg": 239.9285057,
+     "latDeg": 1.0164478
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 85.575724388,
+     "decIcrfDeg": 22.885079933,
+     "lonDeg": 89.0847714,
+     "latDeg": -0.46208
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 84.290174319,
+     "decIcrfDeg": 23.024528532,
+     "lonDeg": 87.9209837,
+     "latDeg": -0.281116
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 85.09796938,
+     "decIcrfDeg": 23.258904777,
+     "lonDeg": 88.6681359,
+     "latDeg": -0.074194
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 265.030323954,
+     "decIcrfDeg": -22.978720632,
+     "lonDeg": 268.6816529,
+     "latDeg": 0.3513112
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 87.705623969,
+     "decIcrfDeg": 23.375316272,
+     "lonDeg": 91.237984,
+     "latDeg": -0.0160954
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 184.225046151,
+     "decIcrfDeg": -0.46452488,
+     "lonDeg": 187.4469233,
+     "latDeg": 1.2477125
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 332.438462847,
+     "decIcrfDeg": -12.221517044,
+     "lonDeg": 333.5031798,
+     "latDeg": -0.8350499
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 51.280943977,
+     "decIcrfDeg": 17.766806912,
+     "lonDeg": 56.9180931,
+     "latDeg": -0.8652606
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 64.809623101,
+     "decIcrfDeg": 20.380170799,
+     "lonDeg": 69.9791947,
+     "latDeg": -0.9948894
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 61.468886406,
+     "decIcrfDeg": 19.820525259,
+     "lonDeg": 66.7945006,
+     "latDeg": -0.9821805
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 252.765145448,
+     "decIcrfDeg": -21.710461521,
+     "lonDeg": 257.6024026,
+     "latDeg": 0.7449116
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 249.595750056,
+     "decIcrfDeg": -21.328110671,
+     "lonDeg": 254.6387472,
+     "latDeg": 0.7461441
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 244.779952109,
+     "decIcrfDeg": -20.848006817,
+     "lonDeg": 250.1238117,
+     "latDeg": 0.5283672
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 318.120523398,
+     "decIcrfDeg": -17.196343185,
+     "lonDeg": 318.9669139,
+     "latDeg": -1.0284573
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 9.766641233,
+     "decIcrfDeg": 3.029459248,
+     "lonDeg": 13.7931377,
+     "latDeg": -1.073358
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 137.825425408,
+     "decIcrfDeg": 16.759209617,
+     "lonDeg": 138.8873201,
+     "latDeg": 0.5278295
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 161.865003607,
+     "decIcrfDeg": 9.09136324,
+     "lonDeg": 163.5315591,
+     "latDeg": 1.3103156
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 227.363176796,
+     "decIcrfDeg": -16.361433947,
+     "lonDeg": 233.1916101,
+     "latDeg": 1.250732
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 287.34828927,
+     "decIcrfDeg": -22.404351942,
+     "lonDeg": 289.7642372,
+     "latDeg": 0.0438077
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 359.846199076,
+     "decIcrfDeg": -1.302355722,
+     "lonDeg": 3.1374401,
+     "latDeg": -1.1304377
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 3.643453488,
+     "decIcrfDeg": 0.186468456,
+     "lonDeg": 7.2185714,
+     "latDeg": -1.2715429
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 66.868383575,
+     "decIcrfDeg": 21.052129888,
+     "lonDeg": 72.3295875,
+     "latDeg": -0.6421754
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 111.126411077,
+     "decIcrfDeg": 22.346490993,
+     "lonDeg": 113.3202397,
+     "latDeg": 0.356539
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 355.12107669,
+     "decIcrfDeg": -3.22952212,
+     "lonDeg": 358.1932739,
+     "latDeg": -1.0261342
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 333.388280362,
+     "decIcrfDeg": -12.37169633,
+     "lonDeg": 334.9967817,
+     "latDeg": -1.3061863
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 86.418481083,
+     "decIcrfDeg": 22.807179554,
+     "lonDeg": 90.8604928,
+     "latDeg": -0.552276
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 230.277027014,
+     "decIcrfDeg": -17.534379094,
+     "lonDeg": 236.6951255,
+     "latDeg": 0.8439537
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 316.141101926,
+     "decIcrfDeg": -17.393495544,
+     "lonDeg": 317.7576891,
+     "latDeg": -0.6708181
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 338.403971511,
+     "decIcrfDeg": -10.294127913,
+     "lonDeg": 340.5018388,
+     "latDeg": -1.1530239
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 345.563450164,
+     "decIcrfDeg": -7.233800908,
+     "lonDeg": 348.3607701,
+     "latDeg": -0.9898197
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 346.738131081,
+     "decIcrfDeg": -6.787094539,
+     "lonDeg": 349.610009,
+     "latDeg": -1.0272323
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 56.88459795,
+     "decIcrfDeg": 19.301358997,
+     "lonDeg": 63.4438243,
+     "latDeg": -0.6027023
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 127.49266918,
+     "decIcrfDeg": 19.627644051,
+     "lonDeg": 129.5055601,
+     "latDeg": 0.6573246
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 186.960255182,
+     "decIcrfDeg": -1.297984619,
+     "lonDeg": 191.4605239,
+     "latDeg": 1.5611095
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 212.509260208,
+     "decIcrfDeg": -11.600292761,
+     "lonDeg": 218.8485326,
+     "latDeg": 1.4007344
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 347.708831561,
+     "decIcrfDeg": -6.338726246,
+     "lonDeg": 350.8456629,
+     "latDeg": -0.9875799
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 134.191945906,
+     "decIcrfDeg": 17.72337523,
+     "lonDeg": 136.2813692,
+     "latDeg": 0.466479
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 278.977443299,
+     "decIcrfDeg": -23.376197923,
+     "lonDeg": 282.9983772,
+     "latDeg": -0.2362221
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 142.183023795,
+     "decIcrfDeg": 15.70518634,
+     "lonDeg": 144.3717148,
+     "latDeg": 0.8027952
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 189.902717226,
+     "decIcrfDeg": -2.877025904,
+     "lonDeg": 195.1189648,
+     "latDeg": 1.2635728
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 14.290188449,
+     "decIcrfDeg": 4.940631707,
+     "lonDeg": 20.0226693,
+     "latDeg": -1.0607982
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 123.038612571,
+     "decIcrfDeg": 20.35119909,
+     "lonDeg": 125.7480951,
+     "latDeg": 0.4060095
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 143.53957346,
+     "decIcrfDeg": 15.369392213,
+     "lonDeg": 145.8825402,
+     "latDeg": 0.8986322
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 135.61556425,
+     "decIcrfDeg": 17.866177359,
+     "lonDeg": 137.8919077,
+     "latDeg": 0.9856323
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 298.697316209,
+     "decIcrfDeg": -21.00151937,
+     "lonDeg": 301.7362132,
+     "latDeg": -0.2163763
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 324.90988896,
+     "decIcrfDeg": -15.14275615,
+     "lonDeg": 327.30451,
+     "latDeg": -1.1105275
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 6.457984235,
+     "decIcrfDeg": 1.414296359,
+     "lonDeg": 11.6174108,
+     "latDeg": -1.2548143
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 149.132987865,
+     "decIcrfDeg": 13.489959026,
+     "lonDeg": 151.7807866,
+     "latDeg": 0.9148646
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 177.999072169,
+     "decIcrfDeg": 2.286355286,
+     "lonDeg": 182.4561618,
+     "latDeg": 1.2992237
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 205.58465508,
+     "decIcrfDeg": -9.111095018,
+     "lonDeg": 212.2370233,
+     "latDeg": 1.3673989
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 335.434584198,
+     "decIcrfDeg": -11.104784934,
+     "lonDeg": 338.4682364,
+     "latDeg": -0.8446178
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 137.992488088,
+     "decIcrfDeg": 16.771161155,
+     "lonDeg": 140.7057176,
+     "latDeg": 0.5959305
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 207.660764523,
+     "decIcrfDeg": -10.268591883,
+     "lonDeg": 214.7396183,
+     "latDeg": 1.0110511
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 342.78210106,
+     "decIcrfDeg": -8.664822159,
+     "lonDeg": 346.2734572,
+     "latDeg": -1.2618075
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 43.528602293,
+     "decIcrfDeg": 15.498505535,
+     "lonDeg": 51.1503976,
+     "latDeg": -1.0389933
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 155.50776006,
+     "decIcrfDeg": 11.103840808,
+     "lonDeg": 158.7798127,
+     "latDeg": 0.8704339
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 155.519782674,
+     "decIcrfDeg": 11.425265925,
+     "lonDeg": 158.6848106,
+     "latDeg": 1.1744525
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 184.734737349,
+     "decIcrfDeg": -0.80656715,
+     "lonDeg": 190.2071709,
+     "latDeg": 1.1315728
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 204.104282405,
+     "decIcrfDeg": -8.65468889,
+     "lonDeg": 211.0540917,
+     "latDeg": 1.2645766
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 272.754348561,
+     "decIcrfDeg": -23.192542337,
+     "lonDeg": 278.1259839,
+     "latDeg": 0.1711364
+    }
+   ]
+  },
+  "SATURN": {
+   "horizonsCommand": "6",
+   "sweBody": 6,
+   "header": [
+    "Ephemeris / API_USER Thu Dec 24 20:32:35 2026 Pasadena, USA      / Horizons",
+    "Target body name: Saturn Barycenter (6)           {source: DE441}",
+    "Center body name: Earth (399)                     {source: DE441}",
+    "Center-site name: GEOCENTRIC",
+    "Rel. light bend : Sun                             {source: DE441}",
+    "Atmos refraction: NO (AIRLESS)"
+   ],
+   "rows": [
+    {
+     "jdTt": 2379954.994679,
+     "raIcrfDeg": 186.544304337,
+     "decIcrfDeg": -0.32945433,
+     "lonDeg": 183.4048319,
+     "latDeg": 2.3003882
+    },
+    {
+     "jdTt": 2380791.626508,
+     "raIcrfDeg": 206.884146782,
+     "decIcrfDeg": -8.136058564,
+     "lonDeg": 205.178825,
+     "latDeg": 2.7771194
+    },
+    {
+     "jdTt": 2381221.645431,
+     "raIcrfDeg": 215.261451411,
+     "decIcrfDeg": -11.365921317,
+     "lonDeg": 214.0640459,
+     "latDeg": 2.5572808
+    },
+    {
+     "jdTt": 2392315.948806,
+     "raIcrfDeg": 229.002686094,
+     "decIcrfDeg": -16.046356904,
+     "lonDeg": 228.61452,
+     "latDeg": 2.0184507
+    },
+    {
+     "jdTt": 2393354.597975,
+     "raIcrfDeg": 256.654287268,
+     "decIcrfDeg": -21.58518226,
+     "lonDeg": 255.3805043,
+     "latDeg": 1.3023516
+    },
+    {
+     "jdTt": 2395883.25219,
+     "raIcrfDeg": 345.467841559,
+     "decIcrfDeg": -8.376280523,
+     "lonDeg": 341.2661868,
+     "latDeg": -1.9961965
+    },
+    {
+     "jdTt": 2396845.194935,
+     "raIcrfDeg": 12.400480013,
+     "decIcrfDeg": 2.92808732,
+     "lonDeg": 10.4464802,
+     "latDeg": -2.2089223
+    },
+    {
+     "jdTt": 2396872.023703,
+     "raIcrfDeg": 15.484851108,
+     "decIcrfDeg": 4.197305013,
+     "lonDeg": 13.77967,
+     "latDeg": -2.2283629
+    },
+    {
+     "jdTt": 2399009.886259,
+     "raIcrfDeg": 84.739442894,
+     "decIcrfDeg": 22.359174462,
+     "lonDeg": 83.1259476,
+     "latDeg": -1.0102219
+    },
+    {
+     "jdTt": 2399411.752217,
+     "raIcrfDeg": 100.910070427,
+     "decIcrfDeg": 22.729222032,
+     "lonDeg": 98.0591004,
+     "latDeg": -0.3481741
+    },
+    {
+     "jdTt": 2403331.504403,
+     "raIcrfDeg": 241.622722213,
+     "decIcrfDeg": -18.975217729,
+     "lonDeg": 241.4263845,
+     "latDeg": 1.8859706
+    },
+    {
+     "jdTt": 2403689.122678,
+     "raIcrfDeg": 251.446436207,
+     "decIcrfDeg": -20.771357166,
+     "lonDeg": 250.8467897,
+     "latDeg": 1.5762907
+    },
+    {
+     "jdTt": 2403998.704493,
+     "raIcrfDeg": 255.431708852,
+     "decIcrfDeg": -21.466027931,
+     "lonDeg": 254.6318483,
+     "latDeg": 1.3079444
+    },
+    {
+     "jdTt": 2404663.850404,
+     "raIcrfDeg": 275.670926774,
+     "decIcrfDeg": -22.699728794,
+     "lonDeg": 273.4366451,
+     "latDeg": 0.6532234
+    },
+    {
+     "jdTt": 2406330.652604,
+     "raIcrfDeg": 336.089838641,
+     "decIcrfDeg": -11.443750309,
+     "lonDeg": 331.9372972,
+     "latDeg": -1.3702929
+    },
+    {
+     "jdTt": 2406989.725636,
+     "raIcrfDeg": 349.189497175,
+     "decIcrfDeg": -6.850275414,
+     "lonDeg": 345.6787156,
+     "latDeg": -2.0242969
+    },
+    {
+     "jdTt": 2407050.992592,
+     "raIcrfDeg": 355.244319127,
+     "decIcrfDeg": -4.193893459,
+     "lonDeg": 352.2676012,
+     "latDeg": -1.9599946
+    },
+    {
+     "jdTt": 2408971.052234,
+     "raIcrfDeg": 62.021111816,
+     "decIcrfDeg": 19.150065205,
+     "lonDeg": 62.0487917,
+     "latDeg": -1.7832409
+    },
+    {
+     "jdTt": 2411548.226079,
+     "raIcrfDeg": 154.268246096,
+     "decIcrfDeg": 12.358834506,
+     "lonDeg": 150.1404795,
+     "latDeg": 1.5803295
+    },
+    {
+     "jdTt": 2411847.565165,
+     "raIcrfDeg": 164.326337384,
+     "decIcrfDeg": 8.988123985,
+     "lonDeg": 160.5909395,
+     "latDeg": 2.1285694
+    },
+    {
+     "jdTt": 2415552.5401,
+     "raIcrfDeg": 287.086158763,
+     "decIcrfDeg": -22.025604655,
+     "lonDeg": 284.4384515,
+     "latDeg": 0.4930905
+    },
+    {
+     "jdTt": 2415874.645383,
+     "raIcrfDeg": 301.296070276,
+     "decIcrfDeg": -20.311615312,
+     "lonDeg": 297.7939134,
+     "latDeg": 0.0266902
+    },
+    {
+     "jdTt": 2417368.244123,
+     "raIcrfDeg": 347.835597195,
+     "decIcrfDeg": -7.173592006,
+     "lonDeg": 344.7076252,
+     "latDeg": -1.7977894
+    },
+    {
+     "jdTt": 2418897.507419,
+     "raIcrfDeg": 36.287137875,
+     "decIcrfDeg": 11.706359199,
+     "lonDeg": 36.5567121,
+     "latDeg": -2.5505738
+    },
+    {
+     "jdTt": 2421536.006081,
+     "raIcrfDeg": 137.867396524,
+     "decIcrfDeg": 16.891244021,
+     "lonDeg": 134.0625542,
+     "latDeg": 0.6373012
+    },
+    {
+     "jdTt": 2421774.106446,
+     "raIcrfDeg": 136.676972727,
+     "decIcrfDeg": 17.527970766,
+     "lonDeg": 132.7941455,
+     "latDeg": 0.9139294
+    },
+    {
+     "jdTt": 2422815.910814,
+     "raIcrfDeg": 171.022813095,
+     "decIcrfDeg": 6.377922081,
+     "lonDeg": 168.1504438,
+     "latDeg": 2.3050045
+    },
+    {
+     "jdTt": 2424625.24797,
+     "raIcrfDeg": 233.818439824,
+     "decIcrfDeg": -16.828217316,
+     "lonDeg": 234.5297144,
+     "latDeg": 2.3983704
+    },
+    {
+     "jdTt": 2426994.398053,
+     "raIcrfDeg": 301.409575077,
+     "decIcrfDeg": -20.800076666,
+     "lonDeg": 298.2196703,
+     "latDeg": -0.47654
+    },
+    {
+     "jdTt": 2428850.396266,
+     "raIcrfDeg": 0.570662759,
+     "decIcrfDeg": -2.490391152,
+     "lonDeg": 358.6716561,
+     "latDeg": -2.5125895
+    },
+    {
+     "jdTt": 2430114.243174,
+     "raIcrfDeg": 45.781038976,
+     "decIcrfDeg": 15.142840299,
+     "lonDeg": 46.8279171,
+     "latDeg": -2.0411134
+    },
+    {
+     "jdTt": 2431596.600117,
+     "raIcrfDeg": 100.164572603,
+     "decIcrfDeg": 22.69644566,
+     "lonDeg": 98.598163,
+     "latDeg": -0.4197593
+    },
+    {
+     "jdTt": 2435198.843624,
+     "raIcrfDeg": 229.247461702,
+     "decIcrfDeg": -15.616607537,
+     "lonDeg": 230.386586,
+     "latDeg": 2.4818712
+    },
+    {
+     "jdTt": 2436076.590372,
+     "raIcrfDeg": 246.959164016,
+     "decIcrfDeg": -20.123423265,
+     "lonDeg": 247.8424569,
+     "latDeg": 1.6125553
+    },
+    {
+     "jdTt": 2438359.46212,
+     "raIcrfDeg": 320.828313102,
+     "decIcrfDeg": -16.585284981,
+     "lonDeg": 317.4910694,
+     "latDeg": -1.2055606
+    },
+    {
+     "jdTt": 2443282.147914,
+     "raIcrfDeg": 134.237651361,
+     "decIcrfDeg": 18.27611269,
+     "lonDeg": 131.1779709,
+     "latDeg": 0.9782544
+    },
+    {
+     "jdTt": 2443312.160486,
+     "raIcrfDeg": 136.750705395,
+     "decIcrfDeg": 17.566418871,
+     "lonDeg": 133.6715949,
+     "latDeg": 0.9761841
+    },
+    {
+     "jdTt": 2443727.556214,
+     "raIcrfDeg": 154.235024087,
+     "decIcrfDeg": 12.217285703,
+     "lonDeg": 151.394621,
+     "latDeg": 1.4410632
+    },
+    {
+     "jdTt": 2446846.443136,
+     "raIcrfDeg": 259.336802068,
+     "decIcrfDeg": -21.552448275,
+     "lonDeg": 259.904117,
+     "latDeg": 1.5221698
+    },
+    {
+     "jdTt": 2448661.764687,
+     "raIcrfDeg": 313.213480075,
+     "decIcrfDeg": -18.184257987,
+     "lonDeg": 310.4729421,
+     "latDeg": -0.6236699
+    },
+    {
+     "jdTt": 2450061.777342,
+     "raIcrfDeg": 350.148720584,
+     "decIcrfDeg": -6.611639921,
+     "lonDeg": 348.2984479,
+     "latDeg": -2.1798904
+    },
+    {
+     "jdTt": 2451518.945901,
+     "raIcrfDeg": 39.860710592,
+     "decIcrfDeg": 12.847491403,
+     "lonDeg": 41.4844388,
+     "latDeg": -2.5537456
+    },
+    {
+     "jdTt": 2451545.0,
+     "raIcrfDeg": 38.766027502,
+     "decIcrfDeg": 12.616279675,
+     "lonDeg": 40.395664,
+     "latDeg": -2.44486
+    },
+    {
+     "jdTt": 2454033.680336,
+     "raIcrfDeg": 146.059470184,
+     "decIcrfDeg": 14.642766819,
+     "lonDeg": 143.4904986,
+     "latDeg": 0.9775074
+    },
+    {
+     "jdTt": 2461714.535962,
+     "raIcrfDeg": 21.955954623,
+     "decIcrfDeg": 6.230866473,
+     "lonDeg": 23.0190496,
+     "latDeg": -2.7650832
+    },
+    {
+     "jdTt": 2464286.419874,
+     "raIcrfDeg": 127.286785322,
+     "decIcrfDeg": 19.290301038,
+     "lonDeg": 125.3641625,
+     "latDeg": 0.2547414
+    },
+    {
+     "jdTt": 2465108.472027,
+     "raIcrfDeg": 151.574784941,
+     "decIcrfDeg": 13.385159395,
+     "lonDeg": 149.3793077,
+     "latDeg": 1.6175249
+    },
+    {
+     "jdTt": 2466484.327816,
+     "raIcrfDeg": 199.475690382,
+     "decIcrfDeg": -5.742840101,
+     "lonDeg": 200.7110115,
+     "latDeg": 2.2985584
+    },
+    {
+     "jdTt": 2468268.009367,
+     "raIcrfDeg": 246.361384497,
+     "decIcrfDeg": -20.094783688,
+     "lonDeg": 248.5093388,
+     "latDeg": 1.5412733
+    },
+    {
+     "jdTt": 2470402.790326,
+     "raIcrfDeg": 318.606056768,
+     "decIcrfDeg": -17.144839921,
+     "lonDeg": 316.5348217,
+     "latDeg": -1.1002633
+    },
+    {
+     "jdTt": 2470565.95746,
+     "raIcrfDeg": 323.432874116,
+     "decIcrfDeg": -15.620502088,
+     "lonDeg": 321.40515,
+     "latDeg": -1.082004
+    },
+    {
+     "jdTt": 2470831.737257,
+     "raIcrfDeg": 327.900257892,
+     "decIcrfDeg": -14.640843501,
+     "lonDeg": 325.8176745,
+     "latDeg": -1.5730132
+    },
+    {
+     "jdTt": 2472655.139778,
+     "raIcrfDeg": 31.024087476,
+     "decIcrfDeg": 9.663660635,
+     "lonDeg": 33.0538795,
+     "latDeg": -2.7519215
+    },
+    {
+     "jdTt": 2474393.095691,
+     "raIcrfDeg": 98.246215535,
+     "decIcrfDeg": 22.516053358,
+     "lonDeg": 98.4838076,
+     "latDeg": -0.6975559
+    },
+    {
+     "jdTt": 2474466.478169,
+     "raIcrfDeg": 105.475052936,
+     "decIcrfDeg": 22.010515371,
+     "lonDeg": 105.1999208,
+     "latDeg": -0.654836
+    },
+    {
+     "jdTt": 2477626.393547,
+     "raIcrfDeg": 203.847791476,
+     "decIcrfDeg": -7.05488412,
+     "lonDeg": 205.6760977,
+     "latDeg": 2.6849319
+    },
+    {
+     "jdTt": 2478152.619174,
+     "raIcrfDeg": 223.34751571,
+     "decIcrfDeg": -14.37911243,
+     "lonDeg": 226.1887343,
+     "latDeg": 2.0927744
+    },
+    {
+     "jdTt": 2481124.096468,
+     "raIcrfDeg": 314.791379739,
+     "decIcrfDeg": -18.011802899,
+     "lonDeg": 313.2002895,
+     "latDeg": -0.8803437
+    },
+    {
+     "jdTt": 2481509.99387,
+     "raIcrfDeg": 327.523844308,
+     "decIcrfDeg": -14.474406883,
+     "lonDeg": 325.933652,
+     "latDeg": -1.295572
+    },
+    {
+     "jdTt": 2483467.487407,
+     "raIcrfDeg": 34.672421647,
+     "decIcrfDeg": 11.482351716,
+     "lonDeg": 37.4574954,
+     "latDeg": -2.2343394
+    },
+    {
+     "jdTt": 2484359.128452,
+     "raIcrfDeg": 67.160262341,
+     "decIcrfDeg": 19.709850319,
+     "lonDeg": 69.8132934,
+     "latDeg": -2.0336361
+    },
+    {
+     "jdTt": 2485723.640112,
+     "raIcrfDeg": 119.517128645,
+     "decIcrfDeg": 20.789677214,
+     "lonDeg": 118.7240584,
+     "latDeg": 0.1270662
+    },
+    {
+     "jdTt": 2488703.821542,
+     "raIcrfDeg": 214.170594112,
+     "decIcrfDeg": -11.342966485,
+     "lonDeg": 217.1466161,
+     "latDeg": 2.2035276
+    },
+    {
+     "jdTt": 2492066.417827,
+     "raIcrfDeg": 319.455334356,
+     "decIcrfDeg": -16.917113084,
+     "lonDeg": 318.1924867,
+     "latDeg": -1.1317339
+    },
+    {
+     "jdTt": 2493670.287912,
+     "raIcrfDeg": 16.224120625,
+     "decIcrfDeg": 4.48005908,
+     "lonDeg": 18.2721587,
+     "latDeg": -2.2368738
+    },
+    {
+     "jdTt": 2493910.547732,
+     "raIcrfDeg": 16.184914169,
+     "decIcrfDeg": 4.131297041,
+     "lonDeg": 18.11905,
+     "latDeg": -2.5445455
+    },
+    {
+     "jdTt": 2494846.284815,
+     "raIcrfDeg": 59.667471166,
+     "decIcrfDeg": 18.490876957,
+     "lonDeg": 63.0193316,
+     "latDeg": -1.9694764
+    },
+    {
+     "jdTt": 2495071.536601,
+     "raIcrfDeg": 56.401463377,
+     "decIcrfDeg": 17.968774197,
+     "lonDeg": 59.8864067,
+     "latDeg": -1.826928
+    },
+    {
+     "jdTt": 2495257.096665,
+     "raIcrfDeg": 76.612468655,
+     "decIcrfDeg": 21.198567865,
+     "lonDeg": 79.2024526,
+     "latDeg": -1.6473222
+    },
+    {
+     "jdTt": 2497706.208428,
+     "raIcrfDeg": 157.33670153,
+     "decIcrfDeg": 11.498475457,
+     "lonDeg": 156.5579905,
+     "latDeg": 1.8796223
+    },
+    {
+     "jdTt": 2500917.4719,
+     "raIcrfDeg": 269.010490977,
+     "decIcrfDeg": -22.228525722,
+     "lonDeg": 270.9689238,
+     "latDeg": 1.1899272
+    },
+    {
+     "jdTt": 2503855.493828,
+     "raIcrfDeg": 356.30787684,
+     "decIcrfDeg": -3.758033634,
+     "lonDeg": 357.1197598,
+     "latDeg": -1.9811836
+    },
+    {
+     "jdTt": 2503896.302183,
+     "raIcrfDeg": 0.693321318,
+     "decIcrfDeg": -1.939196487,
+     "lonDeg": 1.8671555,
+     "latDeg": -2.0530353
+    },
+    {
+     "jdTt": 2506826.611744,
+     "raIcrfDeg": 96.982792891,
+     "decIcrfDeg": 22.79683892,
+     "lonDeg": 98.5415168,
+     "latDeg": -0.4673232
+    },
+    {
+     "jdTt": 2508471.079139,
+     "raIcrfDeg": 168.120332566,
+     "decIcrfDeg": 7.012603938,
+     "lonDeg": 168.5176635,
+     "latDeg": 1.7643169
+    },
+    {
+     "jdTt": 2509448.461721,
+     "raIcrfDeg": 188.619509312,
+     "decIcrfDeg": -1.087400057,
+     "lonDeg": 190.5659086,
+     "latDeg": 2.4134981
+    },
+    {
+     "jdTt": 2510271.750745,
+     "raIcrfDeg": 217.18258497,
+     "decIcrfDeg": -12.395110484,
+     "lonDeg": 221.1045331,
+     "latDeg": 2.1549384
+    },
+    {
+     "jdTt": 2514124.564929,
+     "raIcrfDeg": 345.763518991,
+     "decIcrfDeg": -7.924745079,
+     "lonDeg": 346.2206395,
+     "latDeg": -1.7005515
+    },
+    {
+     "jdTt": 2514579.019351,
+     "raIcrfDeg": 359.497849873,
+     "decIcrfDeg": -2.760052866,
+     "lonDeg": 0.8551925,
+     "latDeg": -2.3307132
+    },
+    {
+     "jdTt": 2515039.186457,
+     "raIcrfDeg": 6.384275421,
+     "decIcrfDeg": -0.129228859,
+     "lonDeg": 8.2445488,
+     "latDeg": -2.6494605
+    },
+    {
+     "jdTt": 2515790.405633,
+     "raIcrfDeg": 31.289035304,
+     "decIcrfDeg": 9.827170837,
+     "lonDeg": 35.0135785,
+     "latDeg": -2.6777846
+    },
+    {
+     "jdTt": 2516090.274952,
+     "raIcrfDeg": 49.652692662,
+     "decIcrfDeg": 15.746613032,
+     "lonDeg": 53.8906697,
+     "latDeg": -2.4330781
+    },
+    {
+     "jdTt": 2516293.03241,
+     "raIcrfDeg": 48.362717274,
+     "decIcrfDeg": 15.911186554,
+     "lonDeg": 52.7348121,
+     "latDeg": -1.9506555
+    },
+    {
+     "jdTt": 2517564.996003,
+     "raIcrfDeg": 108.45065746,
+     "decIcrfDeg": 21.824864783,
+     "lonDeg": 109.6152246,
+     "latDeg": -0.5048548
+    },
+    {
+     "jdTt": 2519674.449371,
+     "raIcrfDeg": 172.833950973,
+     "decIcrfDeg": 5.417960137,
+     "lonDeg": 173.8810806,
+     "latDeg": 2.1351247
+    },
+    {
+     "jdTt": 2520402.134715,
+     "raIcrfDeg": 194.655698774,
+     "decIcrfDeg": -3.555551306,
+     "lonDeg": 197.4993613,
+     "latDeg": 2.4876223
+    },
+    {
+     "jdTt": 2525110.129887,
+     "raIcrfDeg": 353.343833326,
+     "decIcrfDeg": -5.0042166,
+     "lonDeg": 354.7253987,
+     "latDeg": -1.9551226
+    },
+    {
+     "jdTt": 2525360.467555,
+     "raIcrfDeg": 352.353010331,
+     "decIcrfDeg": -5.499050986,
+     "lonDeg": 353.6288031,
+     "latDeg": -2.0209033
+    },
+    {
+     "jdTt": 2526188.582079,
+     "raIcrfDeg": 24.164103419,
+     "decIcrfDeg": 7.619614615,
+     "lonDeg": 28.0199437,
+     "latDeg": -2.2637279
+    },
+    {
+     "jdTt": 2528309.829529,
+     "raIcrfDeg": 94.522709609,
+     "decIcrfDeg": 22.782394292,
+     "lonDeg": 97.1076363,
+     "latDeg": -0.5645201
+    },
+    {
+     "jdTt": 2532054.220772,
+     "raIcrfDeg": 224.845651927,
+     "decIcrfDeg": -14.428996041,
+     "lonDeg": 229.6712726,
+     "latDeg": 2.4444946
+    },
+    {
+     "jdTt": 2534318.133909,
+     "raIcrfDeg": 297.065956879,
+     "decIcrfDeg": -21.33663729,
+     "lonDeg": 298.2453168,
+     "latDeg": -0.2481233
+    },
+    {
+     "jdTt": 2534467.119537,
+     "raIcrfDeg": 303.335705437,
+     "decIcrfDeg": -20.279451967,
+     "lonDeg": 304.1940564,
+     "latDeg": -0.3829573
+    },
+    {
+     "jdTt": 2534548.319539,
+     "raIcrfDeg": 312.26860432,
+     "decIcrfDeg": -18.288302697,
+     "lonDeg": 312.8614357,
+     "latDeg": -0.5030623
+    },
+    {
+     "jdTt": 2536658.520003,
+     "raIcrfDeg": 7.133374464,
+     "decIcrfDeg": 0.45988885,
+     "lonDeg": 9.9934945,
+     "latDeg": -2.4025559
+    },
+    {
+     "jdTt": 2538912.200826,
+     "raIcrfDeg": 88.003435543,
+     "decIcrfDeg": 22.618657212,
+     "lonDeg": 91.5008341,
+     "latDeg": -0.7768375
+    },
+    {
+     "jdTt": 2540127.818007,
+     "raIcrfDeg": 139.167511643,
+     "decIcrfDeg": 16.885453901,
+     "lonDeg": 139.7766434,
+     "latDeg": 1.0289297
+    },
+    {
+     "jdTt": 2541810.459438,
+     "raIcrfDeg": 201.532504008,
+     "decIcrfDeg": -6.183047863,
+     "lonDeg": 205.6691589,
+     "latDeg": 2.6400959
+    },
+    {
+     "jdTt": 2542658.030789,
+     "raIcrfDeg": 218.893309726,
+     "decIcrfDeg": -12.581145691,
+     "lonDeg": 223.9973781,
+     "latDeg": 2.4932645
+    },
+    {
+     "jdTt": 2542786.265336,
+     "raIcrfDeg": 224.674106403,
+     "decIcrfDeg": -14.80281282,
+     "lonDeg": 230.01962,
+     "latDeg": 2.0359381
+    },
+    {
+     "jdTt": 2542814.812687,
+     "raIcrfDeg": 228.030744493,
+     "decIcrfDeg": -15.752855603,
+     "lonDeg": 233.3969488,
+     "latDeg": 2.0107006
+    },
+    {
+     "jdTt": 2545103.308916,
+     "raIcrfDeg": 303.776251571,
+     "decIcrfDeg": -20.043689864,
+     "lonDeg": 305.0637611,
+     "latDeg": -0.246726
+    },
+    {
+     "jdTt": 2545205.164201,
+     "raIcrfDeg": 308.63628505,
+     "decIcrfDeg": -19.124574688,
+     "lonDeg": 309.7416421,
+     "latDeg": -0.4272497
+    },
+    {
+     "jdTt": 2545275.048265,
+     "raIcrfDeg": 304.184924412,
+     "decIcrfDeg": -20.259484966,
+     "lonDeg": 305.4060242,
+     "latDeg": -0.5423801
+    },
+    {
+     "jdTt": 2546025.228815,
+     "raIcrfDeg": 328.209447769,
+     "decIcrfDeg": -14.508788358,
+     "lonDeg": 329.0241859,
+     "latDeg": -1.5625021
+    },
+    {
+     "jdTt": 2546593.987599,
+     "raIcrfDeg": 348.442088291,
+     "decIcrfDeg": -6.910422394,
+     "lonDeg": 350.3049999,
+     "latDeg": -1.796354
+    },
+    {
+     "jdTt": 2547895.262847,
+     "raIcrfDeg": 28.731002982,
+     "decIcrfDeg": 8.810838043,
+     "lonDeg": 33.5137686,
+     "latDeg": -2.7553727
+    },
+    {
+     "jdTt": 2548469.808751,
+     "raIcrfDeg": 47.955707195,
+     "decIcrfDeg": 15.759046975,
+     "lonDeg": 53.5408974,
+     "latDeg": -1.9838826
+    },
+    {
+     "jdTt": 2549144.597501,
+     "raIcrfDeg": 66.990731071,
+     "decIcrfDeg": 20.227075842,
+     "lonDeg": 72.2092618,
+     "latDeg": -1.4759502
+    },
+    {
+     "jdTt": 2549856.458807,
+     "raIcrfDeg": 95.867285337,
+     "decIcrfDeg": 22.785173549,
+     "lonDeg": 99.1765627,
+     "latDeg": -0.5096779
+    },
+    {
+     "jdTt": 2550675.470552,
+     "raIcrfDeg": 128.3995554,
+     "decIcrfDeg": 19.538880163,
+     "lonDeg": 129.6287543,
+     "latDeg": 0.7749672
+    },
+    {
+     "jdTt": 2550708.905665,
+     "raIcrfDeg": 131.885255492,
+     "decIcrfDeg": 18.682388017,
+     "lonDeg": 133.0315985,
+     "latDeg": 0.7902484
+    },
+    {
+     "jdTt": 2551628.214568,
+     "raIcrfDeg": 172.563027791,
+     "decIcrfDeg": 5.472287494,
+     "lonDeg": 174.8480552,
+     "latDeg": 2.0788357
+    },
+    {
+     "jdTt": 2552133.621729,
+     "raIcrfDeg": 178.380916651,
+     "decIcrfDeg": 3.381441323,
+     "lonDeg": 181.0240243,
+     "latDeg": 2.4569022
+    },
+    {
+     "jdTt": 2555012.975691,
+     "raIcrfDeg": 279.128349042,
+     "decIcrfDeg": -22.295446328,
+     "lonDeg": 282.3988543,
+     "latDeg": 0.8408946
+    },
+    {
+     "jdTt": 2559183.688625,
+     "raIcrfDeg": 52.067178226,
+     "decIcrfDeg": 16.423726965,
+     "lonDeg": 57.954648,
+     "latDeg": -2.3468569
+    },
+    {
+     "jdTt": 2560320.548061,
+     "raIcrfDeg": 96.518415956,
+     "decIcrfDeg": 22.294614841,
+     "lonDeg": 100.1910936,
+     "latDeg": -0.9702807
+    },
+    {
+     "jdTt": 2562420.858708,
+     "raIcrfDeg": 164.68879962,
+     "decIcrfDeg": 8.557902516,
+     "lonDeg": 166.8467212,
+     "latDeg": 1.8797126
+    },
+    {
+     "jdTt": 2563326.065538,
+     "raIcrfDeg": 202.416981661,
+     "decIcrfDeg": -6.695821975,
+     "lonDeg": 207.5016685,
+     "latDeg": 2.4837648
+    },
+    {
+     "jdTt": 2563659.970746,
+     "raIcrfDeg": 211.167429699,
+     "decIcrfDeg": -10.155525259,
+     "lonDeg": 216.8383062,
+     "latDeg": 2.317278
+    },
+    {
+     "jdTt": 2567832.23326,
+     "raIcrfDeg": 343.679110542,
+     "decIcrfDeg": -8.75452487,
+     "lonDeg": 346.0542462,
+     "latDeg": -1.6799328
+    },
+    {
+     "jdTt": 2567841.471157,
+     "raIcrfDeg": 344.145040543,
+     "decIcrfDeg": -8.601388731,
+     "lonDeg": 346.539778,
+     "latDeg": -1.7141987
+    },
+    {
+     "jdTt": 2568878.475392,
+     "raIcrfDeg": 10.0844922,
+     "decIcrfDeg": 1.942848412,
+     "lonDeg": 14.5146007,
+     "latDeg": -2.1953151
+    },
+    {
+     "jdTt": 2569541.189535,
+     "raIcrfDeg": 26.19710559,
+     "decIcrfDeg": 8.204421547,
+     "lonDeg": 31.7810359,
+     "latDeg": -2.4345975
+    },
+    {
+     "jdTt": 2570327.649878,
+     "raIcrfDeg": 54.492177342,
+     "decIcrfDeg": 17.536780223,
+     "lonDeg": 60.8982121,
+     "latDeg": -1.8137592
+    },
+    {
+     "jdTt": 2570743.311147,
+     "raIcrfDeg": 72.953578475,
+     "decIcrfDeg": 21.175369861,
+     "lonDeg": 78.6933683,
+     "latDeg": -1.287997
+    },
+    {
+     "jdTt": 2572203.244106,
+     "raIcrfDeg": 127.823503879,
+     "decIcrfDeg": 19.720494761,
+     "lonDeg": 129.8826572,
+     "latDeg": 0.82376
+    },
+    {
+     "jdTt": 2573837.058368,
+     "raIcrfDeg": 190.870347973,
+     "decIcrfDeg": -2.271320872,
+     "lonDeg": 195.555214,
+     "latDeg": 2.1992113
+    },
+    {
+     "jdTt": 2575993.762164,
+     "raIcrfDeg": 249.801887203,
+     "decIcrfDeg": -20.687021036,
+     "lonDeg": 255.9096808,
+     "latDeg": 1.39707
+    },
+    {
+     "jdTt": 2578478.086536,
+     "raIcrfDeg": 339.196475006,
+     "decIcrfDeg": -10.601519052,
+     "lonDeg": 341.6859773,
+     "latDeg": -1.7284501
+    },
+    {
+     "jdTt": 2579205.503451,
+     "raIcrfDeg": 2.521925905,
+     "decIcrfDeg": -1.410154722,
+     "lonDeg": 6.6447827,
+     "latDeg": -2.2904765
+    },
+    {
+     "jdTt": 2581301.451855,
+     "raIcrfDeg": 63.129132523,
+     "decIcrfDeg": 19.514401459,
+     "lonDeg": 69.7331632,
+     "latDeg": -1.5590403
+    },
+    {
+     "jdTt": 2582507.424534,
+     "raIcrfDeg": 117.125427194,
+     "decIcrfDeg": 21.181920583,
+     "lonDeg": 120.1645359,
+     "latDeg": 0.1205694
+    },
+    {
+     "jdTt": 2582679.84476,
+     "raIcrfDeg": 125.201621286,
+     "decIcrfDeg": 19.939675157,
+     "lonDeg": 127.837856,
+     "latDeg": 0.4569412
+    },
+    {
+     "jdTt": 2582751.76855,
+     "raIcrfDeg": 120.548459975,
+     "decIcrfDeg": 20.998819373,
+     "lonDeg": 123.3526437,
+     "latDeg": 0.5522544
+    },
+    {
+     "jdTt": 2584641.546624,
+     "raIcrfDeg": 185.971506457,
+     "decIcrfDeg": 0.24486879,
+     "lonDeg": 190.4890666,
+     "latDeg": 2.587401
+    },
+    {
+     "jdTt": 2585168.543641,
+     "raIcrfDeg": 207.599090841,
+     "decIcrfDeg": -8.934751286,
+     "lonDeg": 213.9343044,
+     "latDeg": 2.2395716
+    },
+    {
+     "jdTt": 2585404.048208,
+     "raIcrfDeg": 208.763576045,
+     "decIcrfDeg": -9.047220025,
+     "lonDeg": 215.0691674,
+     "latDeg": 2.5373433
+    },
+    {
+     "jdTt": 2587244.878428,
+     "raIcrfDeg": 269.789160934,
+     "decIcrfDeg": -22.445556538,
+     "lonDeg": 275.0018501,
+     "latDeg": 0.9455008
+    },
+    {
+     "jdTt": 2587429.108121,
+     "raIcrfDeg": 278.820067268,
+     "decIcrfDeg": -22.571569167,
+     "lonDeg": 283.3322085,
+     "latDeg": 0.5718637
+    },
+    {
+     "jdTt": 2587820.21444,
+     "raIcrfDeg": 292.784285325,
+     "decIcrfDeg": -21.626496439,
+     "lonDeg": 296.3073189,
+     "latDeg": 0.1160538
+    },
+    {
+     "jdTt": 2589373.796462,
+     "raIcrfDeg": 343.970764036,
+     "decIcrfDeg": -8.636039725,
+     "lonDeg": 347.1933351,
+     "latDeg": -1.6819151
+    },
+    {
+     "jdTt": 2591308.585564,
+     "raIcrfDeg": 46.384980224,
+     "decIcrfDeg": 14.893693784,
+     "lonDeg": 53.5031723,
+     "latDeg": -2.3948806
+    },
+    {
+     "jdTt": 2592416.216659,
+     "raIcrfDeg": 88.771120834,
+     "decIcrfDeg": 22.214153891,
+     "lonDeg": 94.2564901,
+     "latDeg": -1.1701501
+    },
+    {
+     "jdTt": 2593836.887749,
+     "raIcrfDeg": 137.034898112,
+     "decIcrfDeg": 17.370620112,
+     "lonDeg": 139.7447232,
+     "latDeg": 0.9017799
+    },
+    {
+     "jdTt": 2594721.952542,
+     "raIcrfDeg": 174.292640643,
+     "decIcrfDeg": 4.756981602,
+     "lonDeg": 178.3566209,
+     "latDeg": 2.1019345
+    },
+    {
+     "jdTt": 2595773.604576,
+     "raIcrfDeg": 204.074824814,
+     "decIcrfDeg": -7.564448183,
+     "lonDeg": 210.5832179,
+     "latDeg": 2.2700091
+    },
+    {
+     "jdTt": 2595848.092082,
+     "raIcrfDeg": 209.404785636,
+     "decIcrfDeg": -9.302908639,
+     "lonDeg": 216.1436285,
+     "latDeg": 2.5147
+    },
+    {
+     "jdTt": 2596413.429255,
+     "raIcrfDeg": 215.593908765,
+     "decIcrfDeg": -11.742537066,
+     "lonDeg": 222.7209374,
+     "latDeg": 2.2546875
+    },
+    {
+     "jdTt": 2596724.395714,
+     "raIcrfDeg": 226.791822374,
+     "decIcrfDeg": -15.100862304,
+     "lonDeg": 234.1441314,
+     "latDeg": 2.3017108
+    },
+    {
+     "jdTt": 2597457.896924,
+     "raIcrfDeg": 251.632941724,
+     "decIcrfDeg": -20.668450479,
+     "lonDeg": 258.4397534,
+     "latDeg": 1.6327214
+    }
+   ]
+  }
+ }
+}

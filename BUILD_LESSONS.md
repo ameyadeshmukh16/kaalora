@@ -83,3 +83,11 @@ Appended during and after each build session: what broke, what took longer than 
 - Use a seeded generator for "random" samples, so a failure names a date and place that reproduces on every run.
 - Coverage can be cheap: one lunar month of days already contains all 30 tithis and 60 karanas; a full year only cost time.
 - When a log edit seems done, read the file back: a STATUS row went missing in an earlier session, and a heading got joined to the previous line.
+
+## 2026-12-25 (R1.4: JPL Horizons conformance)
+- Horizons rejects a long time list in one GET (HTTP 502 at 151 instants); 30 per request works. Test with a one-instant query first to tell a server problem from a request problem.
+- Read the reference's own column definition before comparing. Horizons quantity 31 is "IAU76/80 ecliptic-of-date"; Swiss Ephemeris 2.10 uses Vondrák 2011 and IAU 2000B. Same words ("apparent ecliptic of date"), different frames.
+- When every body is off by the same amount at the same instant, the cause is the frame, not the ephemeris. A frame-free check (astrometric ICRF positions) separates the two: here 0.002″ against 1.2″.
+- Fit a line before explaining: a slope of −0.28″ per century through zero at J2000 points to one known cause (the IAU 1976 precession rate) and rules out others.
+- A Swiss Ephemeris "Horizons mode" flag is not a switch to the IAU 1976 models in 2.10's default mode; check what a flag does before citing it as the explanation.
+- Check units in prose by hand: "1/3000 of an arc-minute" was wrong by a factor of 60.
