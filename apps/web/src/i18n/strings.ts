@@ -5,6 +5,7 @@ export type Language = "en" | "mr";
 export type TabId = "today" | "hora" | "anytime" | "settings";
 
 export type PlaceId = "mumbai" | "sangamner";
+export type StateId = "MH";
 
 export interface Bilingual {
   en: string;
@@ -39,6 +40,9 @@ export const UI_STRINGS = {
     mumbai: { en: "Mumbai", mr: "मुंबई" }, // mr: for review
     sangamner: { en: "Sangamner", mr: "संगमनेर" }, // mr: for review
   } satisfies Record<PlaceId, Bilingual>,
+  states: {
+    MH: { en: "Maharashtra", mr: "महाराष्ट्र" },
+  } satisfies Record<StateId, Bilingual>,
 
   // Provenance badges (full labels per user preference)
   badges: {
@@ -57,6 +61,8 @@ export const UI_STRINGS = {
     current: { en: "Active", mr: "सध्याचे" }, // mr: for review
     lord: { en: "Lord", mr: "स्वामी" }, // mr: for review
     place: { en: "Place", mr: "ठिकाण" }, // mr: for review
+    state: { en: "State", mr: "राज्य" }, // mr: for review
+    city: { en: "City", mr: "शहर" }, // mr: for review
     date: { en: "Date", mr: "दिनांक" }, // mr: for review
     time: { en: "Time", mr: "वेळ" }, // mr: for review
     close: { en: "Close", mr: "बंद करा" }, // mr: for review
@@ -160,6 +166,7 @@ export const UI_STRINGS = {
       en: "Exact graha positions and Panchang snapshot for a chosen instant.",
       mr: "निवडलेल्या वेळेसाठी अचूक ग्रहस्थिती व पंचांग नोंद.",
     }, // mr: for review
+    timeLabel: { en: "Time", mr: "वेळ" }, // mr: for review
     hourLabel: { en: "Hour", mr: "तास" }, // mr: for review
     minuteLabel: { en: "Minute", mr: "मिनिट" }, // mr: for review
     invalidTimeTitle: { en: "This local time cannot be used", mr: "ही स्थानिक वेळ वापरता येत नाही" }, // mr: for review
@@ -189,6 +196,19 @@ export const UI_STRINGS = {
     lagnaShort: { en: "As", mr: "ल" }, // mr: for review
     viewSummary: { en: "Summary", mr: "सारांश" }, // mr: for review
     viewGrahas: { en: "9 Grahas", mr: "नवग्रह" }, // mr: for review
+  },
+
+  // Time picker (typed time plus hour and minute wheels)
+  timePicker: {
+    change: { en: "Change time", mr: "वेळ बदला" }, // mr: for review
+    typeLabel: { en: "Type a time", mr: "वेळ लिहा" }, // mr: for review
+    typeHint: { en: "e.g. 4:30 pm, 16:30 or 1630", mr: "उदा. 4:30 pm, 16:30 किंवा १६३०" }, // mr: for review
+    invalid: { en: "Not a time. Try 4:30 pm or 16:30.", mr: "वेळ समजली नाही. 4:30 pm किंवा 16:30 असे लिहा." }, // mr: for review
+    set: { en: "Set", mr: "ठरवा" }, // mr: for review
+    hours: { en: "Hours", mr: "तास" }, // mr: for review
+    minutes: { en: "Minutes", mr: "मिनिटे" }, // mr: for review
+    done: { en: "Done", mr: "झाले" }, // mr: for review
+    quick: { en: "Jump to", mr: "थेट जा" }, // mr: for review
   },
 
   // Interactive dial & compact view switchers

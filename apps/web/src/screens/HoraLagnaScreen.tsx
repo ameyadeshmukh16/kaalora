@@ -19,7 +19,6 @@ type MobileTab = "DAY" | "NIGHT" | "LAGNA";
 
 export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
   const {
-    places,
     placeId,
     setPlaceId,
     language,
@@ -196,13 +195,7 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
         </div>
 
         <div className="w-full sm:w-auto sm:min-w-[240px]">
-          <PlaceSelect
-            places={places}
-            activePlace={placeId}
-            onChange={setPlaceId}
-            language={language}
-            fullWidth
-          />
+          <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} fullWidth />
         </div>
       </section>
 

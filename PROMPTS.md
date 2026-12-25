@@ -108,3 +108,4 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **AI output:** contract v0.3 (`DayReport.cleanWindows`, computed in the engine with tests for all weekdays and a tiling invariant); a simpler Today screen; a place dropdown on all screens; Morning Card as a header share icon.
 - **Advice given:** keep the code here rather than regenerate in AI Studio (a new export would bring back the fixed issues); use mockups for the visual choice.
 - **Verification:** 97 engine and 17 web tests pass; format, lint, typecheck clean; screens checked at desktop and phone width.
+- **Second review (same day):** the AI added a time picker (typed time with tested parsing, including Devanagari digits, plus scroll wheels), a State then City picker, and kalams in time order, and checked them at phone and desktop width. That check found and fixed a clipped popover on phones and a cut-off state name.

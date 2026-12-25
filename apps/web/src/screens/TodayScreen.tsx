@@ -4,10 +4,17 @@ import type { Named, Span } from "@kaalora/engine/types";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
 import { wallTime } from "../time/zoned";
-import { formatDuration, formatLocalDate, getMinutesBetween, isInstantInSpan } from "../utils/format";
+import {
+  formatDuration,
+  formatLocalDate,
+  getMinutesBetween,
+  isInstantInSpan,
+  kalamsByTime,
+} from "../utils/format";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { GrahaGlyph } from "../components/GrahaGlyph";
 import { PlaceSelect } from "../components/PlaceSelect";
+import { TimePicker } from "../components/TimePicker";
 import { TimeText } from "../components/TimeText";
 import { TithiPhaseDisc } from "../components/TithiPhaseDisc";
 
@@ -91,7 +98,6 @@ function PanchangItem<T extends Named>({
 
 export function TodayScreen({ state }: TodayScreenProps) {
   const {
-    places,
     placeId,
     setPlaceId,
     language,
@@ -103,7 +109,8 @@ export function TodayScreen({ state }: TodayScreenProps) {
     refClock,
     setRefClock,
     refIsNextDay,
-    setRefIsNextDay,
+    sunriseClock,
+    sunsetClock,
     refInstant,
     isRefInDay,
     activeTithiIdx,
@@ -115,19 +122,15 @@ export function TodayScreen({ state }: TodayScreenProps) {
 
   const t = UI_STRINGS.today;
   const c = UI_STRINGS.common;
-  const ix = UI_STRINGS.interactive;
 
-  const sunriseTime = dayReport.sun.sunrise ? wallTime(dayReport.sun.sunrise, timeZone) : null;
-  const sunsetTime = dayReport.sun.sunset ? wallTime(dayReport.sun.sunset, timeZone) : null;
+  const sunriseTime = sunriseClock;
+  const sunsetTime = sunsetClock;
   const daylightDuration =
     dayReport.sun.sunrise && dayReport.sun.sunset
       ? formatDuration(getMinutesBetween(dayReport.sun.sunrise, dayReport.sun.sunset))
       : null;
 
-  const kalamOrder = ["RAHU_KALAM", "YAMAGANDA", "GULIKA_KALAM"] as const;
-  const orderedKalams = kalamOrder
-    .map((kind) => dayReport.kalams.find((k) => k.kind === kind))
-    .filter((k): k is NonNullable<typeof k> => Boolean(k));
+  const orderedKalams = kalamsByTime(dayReport.kalams);
 
   const moonSpan = dayReport.panchang.moonSign[activeMoonSignIdx];
   const activeTithi = dayReport.panchang.tithi[activeTithiIdx];
@@ -181,34 +184,23 @@ export function TodayScreen({ state }: TodayScreenProps) {
           </div>
         </div>
 
-        <PlaceSelect places={places} activePlace={placeId} onChange={setPlaceId} language={language} />
+        <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} />
       </section>
 
       {/* Reference time: the day is shown at this moment (default: now) */}
       <section className="shrink-0 flex flex-wrap items-center gap-2 text-[14px] text-ink-muted">
-        <label htmlFor="ref-time" className="font-medium">
-          {t.showingAt[language]}
-        </label>
-        <input
-          id="ref-time"
-          type="time"
-          aria-label={ix.enterTime[language]}
+        <span className="w-full sm:w-auto font-medium">{t.showingAt[language]}</span>
+        <TimePicker
           value={refClock}
-          onChange={(e) => {
-            if (e.target.value) setRefClock(e.target.value);
-          }}
-          className="min-h-[44px] rounded-full flow-surface px-4 text-[17px] font-semibold tabular-nums text-ink border-0 focus:ring-2 focus:ring-saffron"
+          onChange={setRefClock}
+          language={language}
+          dayNote={refIsNextDay ? c.nextDay[language] : null}
+          quickTimes={[
+            ...(sunriseClock ? [{ label: t.sunrise[language], clock: sunriseClock }] : []),
+            ...(sunsetClock ? [{ label: t.sunset[language], clock: sunsetClock }] : []),
+          ]}
+          onNow={goToNow}
         />
-        <button
-          type="button"
-          onClick={() => setRefIsNextDay((v) => !v)}
-          aria-pressed={refIsNextDay}
-          className={`flow-btn min-h-[44px] rounded-full px-3 text-[13px] font-medium cursor-pointer ${
-            refIsNextDay ? "bg-trad-soft text-trad font-semibold" : "text-ink-muted hover:text-ink"
-          }`}
-        >
-          {t.afterMidnightToggle[language]}
-        </button>
         <button
           type="button"
           onClick={goToNow}

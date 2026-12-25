@@ -111,3 +111,5 @@ Appended during and after each build session: what broke, what took longer than 
 - When a value moves from the UI to the engine, compute its edges with the same formula as its neighbours (clean windows reuse the kalam segment edges), so the two can be compared as exact strings, and test that together they cover the period once.
 - Write an expected rule table out by hand in the test instead of reading the engine's own table; otherwise the test only checks that the code agrees with itself.
 - A native `<select>` is the right first step for a list that will grow (all Indian cities): the phone's own picker, keyboard and screen-reader support come free.
+- A popover inside a transformed or sticky-header layout gets clipped or covered on phones. Render it as a bottom sheet in a portal on small screens, and do not autofocus a text field there: the keyboard would hide the wheels.
+- Remove a toggle when a rule answers it: a clock before sunrise is always after midnight within the Hindu day, so "Next day" no longer needs asking.

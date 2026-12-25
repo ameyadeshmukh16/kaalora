@@ -8,18 +8,15 @@ import { ClassificationBadge } from "../components/ClassificationBadge";
 import { EphemerisRuler } from "../components/EphemerisRuler";
 import { GrahaGlyph } from "../components/GrahaGlyph";
 import { PlaceSelect } from "../components/PlaceSelect";
+import { TimePicker } from "../components/TimePicker";
 import { TimeText } from "../components/TimeText";
 
 interface AnyTimeScreenProps {
   state: KaaloraState;
 }
 
-const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
-const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
-
 export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
   const {
-    places,
     placeId,
     setPlaceId,
     language,
@@ -28,9 +25,7 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
     momentError,
     anyDate,
     setAnyDate,
-    anyHour,
     setAnyHour,
-    anyMinute,
     setAnyMinute,
     anyTimeFormatted,
     resetAnyTime,
@@ -53,7 +48,7 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
             </p>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <label htmlFor="any-date" className="block text-[12px] font-medium text-ink-muted mb-1">
               {c.date[language]}
             </label>
@@ -66,51 +61,21 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-2 lg:col-span-3">
-            <div>
-              <label htmlFor="any-hour" className="block text-[12px] font-medium text-ink-muted mb-1">
-                {a.hourLabel[language]}
-              </label>
-              <select
-                id="any-hour"
-                value={anyHour}
-                onChange={(e) => setAnyHour(e.target.value)}
-                className="w-full min-h-[46px] rounded-full flow-surface px-4 text-[15px] font-medium tabular-nums text-ink border-0 focus:ring-2 focus:ring-saffron"
-              >
-                {HOURS.map((h) => (
-                  <option key={h} value={h}>
-                    {h}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="any-minute" className="block text-[12px] font-medium text-ink-muted mb-1">
-                {a.minuteLabel[language]}
-              </label>
-              <select
-                id="any-minute"
-                value={anyMinute}
-                onChange={(e) => setAnyMinute(e.target.value)}
-                className="w-full min-h-[46px] rounded-full flow-surface px-4 text-[15px] font-medium tabular-nums text-ink border-0 focus:ring-2 focus:ring-saffron"
-              >
-                {MINUTES.map((m) => (
-                  <option key={m} value={m}>
-                    {m}
-                  </option>
-                ))}
-              </select>
-            </div>
+          <div className="lg:col-span-3">
+            <span className="block text-[12px] font-medium text-ink-muted mb-1">{a.timeLabel[language]}</span>
+            <TimePicker
+              value={anyTimeFormatted}
+              onChange={(clock) => {
+                setAnyHour(clock.slice(0, 2));
+                setAnyMinute(clock.slice(3, 5));
+              }}
+              language={language}
+              onNow={resetAnyTime}
+            />
           </div>
 
-          <div className="lg:col-span-3">
-            <PlaceSelect
-              places={places}
-              activePlace={placeId}
-              onChange={setPlaceId}
-              language={language}
-              fullWidth
-            />
+          <div className="lg:col-span-4">
+            <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} fullWidth />
           </div>
         </div>
 

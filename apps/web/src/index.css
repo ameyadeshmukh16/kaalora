@@ -397,3 +397,11 @@
     max-height: none;
   }
 }
+
+/* Scroll wheels (time picker): scroll without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

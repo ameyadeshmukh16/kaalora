@@ -10,6 +10,7 @@ import type { Language, PlaceId } from "../i18n/strings";
 import { PLACE_IDS, PLACES } from "../engine/places";
 import { addDays, hinduDayAt } from "../model/hinduDay";
 import { instantOfMs, instantOfWall, wallDate, wallOf, wallTime } from "../time/zoned";
+import { isAfterMidnight } from "../utils/clockInput";
 import { activeSpanIndex, isInstantInSpan } from "../utils/format";
 
 export type ThemeId = "marigold" | "peacock" | "lotus" | "twilight";
@@ -80,6 +81,8 @@ export function useKaalora(engine: KaaloraEngine) {
   );
 
   const nextDate = useMemo(() => addDays(baseDate, 1), [baseDate]);
+  const sunriseClock = dayReport.sun.sunrise ? wallTime(dayReport.sun.sunrise, timeZone) : null;
+  const sunsetClock = dayReport.sun.sunset ? wallTime(dayReport.sun.sunset, timeZone) : null;
 
   /** The reference instant; a wall time in a DST gap or overlap falls back to sunrise. */
   const refInstant = useMemo(() => {
@@ -221,11 +224,11 @@ export function useKaalora(engine: KaaloraEngine) {
     baseDate,
     nextDate,
     refClock: ref.clock,
-    setRefClock: (clock: string) => setRef((r) => ({ ...r, clock })),
+    // A clock before this day's sunrise is after midnight, still in the same Hindu day.
+    setRefClock: (clock: string) => setRef({ clock, isNextDay: isAfterMidnight(clock, sunriseClock) }),
     refIsNextDay: ref.isNextDay,
-    setRefIsNextDay: (val: boolean | ((prev: boolean) => boolean)) => {
-      setRef((r) => ({ ...r, isNextDay: typeof val === "function" ? val(r.isNextDay) : val }));
-    },
+    sunriseClock,
+    sunsetClock,
     refInstant,
     isRefInDay,
     setRefFromIso,

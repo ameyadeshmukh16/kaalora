@@ -3,7 +3,7 @@ import { Check, Copy, Printer, X } from "lucide-react";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
 import { wallTime } from "../time/zoned";
-import { formatLocalDate, timeWithDayText } from "../utils/format";
+import { formatLocalDate, kalamsByTime, timeWithDayText } from "../utils/format";
 import { ClassificationBadge } from "./ClassificationBadge";
 import { KaaloraMonogram } from "./KaaloraMonogram";
 import { TimeText } from "./TimeText";
@@ -51,9 +51,7 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
   const karana = dayReport.panchang.karana[activeKaranaIdx];
   const moon = dayReport.panchang.moonSign[activeMoonSignIdx];
 
-  const rahu = dayReport.kalams.find((k) => k.kind === "RAHU_KALAM");
-  const yama = dayReport.kalams.find((k) => k.kind === "YAMAGANDA");
-  const guli = dayReport.kalams.find((k) => k.kind === "GULIKA_KALAM");
+  const kalams = kalamsByTime(dayReport.kalams);
 
   const hm = (iso: string | null): string => (iso ? wallTime(iso, timeZone) : "—");
   const until = (iso: string): string => timeWithDayText(iso, baseDate, timeZone, language);
@@ -76,9 +74,7 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
     moon
       ? `${t.moonSign[language]}: ${moon.value.label[language]} | ${t.sunSign[language]}: ${dayReport.panchang.sunSign.label[language]}`
       : "",
-    rahu ? `${UI_STRINGS.kalams.RAHU_KALAM[language]}: ${hm(rahu.start)}–${hm(rahu.end)}` : "",
-    yama ? `${UI_STRINGS.kalams.YAMAGANDA[language]}: ${hm(yama.start)}–${hm(yama.end)}` : "",
-    guli ? `${UI_STRINGS.kalams.GULIKA_KALAM[language]}: ${hm(guli.start)}–${hm(guli.end)}` : "",
+    ...kalams.map((k) => `${UI_STRINGS.kalams[k.kind][language]}: ${hm(k.start)}–${hm(k.end)}`),
     cleanText ? `${t.cleanHeading[language]}: ${cleanText}` : "",
   ]
     .filter(Boolean)
@@ -234,17 +230,15 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
             </div>
           </div>
 
-          {/* 3 Kalams */}
+          {/* 3 Kalams, in time order */}
           <div className="grid grid-cols-3 gap-2 pt-3 border-t border-rule">
-            {[
-              { k: rahu, label: UI_STRINGS.kalams.RAHU_KALAM[language] },
-              { k: yama, label: UI_STRINGS.kalams.YAMAGANDA[language] },
-              { k: guli, label: UI_STRINGS.kalams.GULIKA_KALAM[language] },
-            ].map(({ k, label }) => (
-              <div key={label} className="rounded-2xl flow-tint px-3 py-2">
-                <div className="text-[11px] font-semibold text-ink-muted leading-tight">{label}</div>
+            {kalams.map((k) => (
+              <div key={k.kind} className="rounded-2xl flow-tint px-3 py-2">
+                <div className="text-[11px] font-semibold text-ink-muted leading-tight">
+                  {UI_STRINGS.kalams[k.kind][language]}
+                </div>
                 <div className="font-mono text-[13px] font-semibold tabular-nums text-ink mt-0.5">
-                  {k ? `${hm(k.start)}–${hm(k.end)}` : "—"}
+                  {hm(k.start)}–{hm(k.end)}
                 </div>
               </div>
             ))}

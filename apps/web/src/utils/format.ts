@@ -100,6 +100,11 @@ export function angleDiffDeg(aDeg: number, bDeg: number): number {
   return ((((aDeg - bDeg) % 360) + 540) % 360) - 180;
 }
 
+/** Kalams in the order they happen in the day, none given precedence. */
+export function kalamsByTime<T extends { start: string }>(kalams: readonly T[]): T[] {
+  return [...kalams].sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+}
+
 /**
  * Format an ISO instant string as a concise readable timestamp with offset (for Calculation record).
  */
