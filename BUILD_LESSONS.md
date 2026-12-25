@@ -97,3 +97,11 @@ Appended during and after each build session: what broke, what took longer than 
 - Turn sidereal output back to tropical with the ayanamsha the engine actually applied (tropical − sidereal Sun at the same UT); then an independent tropical library can check it without implementing Lahiri.
 - An end-to-end difference can hide a time-scale difference: the Moon was 67″ off only because the two libraries predict Delta T differently after 2025 (up to 109 s by 2099). Removing speed × ΔT difference left 3.5″. Compare on TT to test positions; compare on UT to test the time pipeline; report both.
 - Future dates have a real, unavoidable uncertainty from predicted Delta T (about 1′ for the Moon by 2100). It belongs in the product notes, not only in the test.
+
+## 2026-12-25 (R1.6: AI Studio UI integration)
+- Integrate a generated UI by keeping its components and replacing its data layer: copy screens and components, drop its own types and snapshots, and import the contract types from the engine. The type checker then lists every place that relied on the old shapes.
+- Fixed-offset time helpers hide in small utilities (`addMinutesToIstIso`). Route every wall-time conversion through one module backed by the engine's tzdb, and add a test that fails on a `+05:30` literal in `src`.
+- `Date.UTC` treats years 0-99 as 1900-1999; use the engine's civil-day arithmetic for date shifts.
+- A boundary test (allowed engine imports, no `fetch` outside the loader, no URLs, no template dependencies) keeps "UI only renders engine output" checkable, not only a rule in a document.
+- Headless Chrome on Windows will not make a window narrower than about 500 px, so `--window-size=390,...` screenshots look like horizontal overflow. Use DevTools-protocol device emulation for true phone widths before "fixing" layout.
+- Read every screen in a real render, not only the tests: the record timestamp showed "07 .066Z" because the formatter split milliseconds off with the offset.

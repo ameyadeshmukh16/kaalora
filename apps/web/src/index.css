@@ -1,0 +1,399 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic tokens driven by data-theme CSS variables below */
+  --color-paper: var(--k-paper);
+  --color-paper-soft: var(--k-paper-soft);
+  --color-paper-card: var(--k-paper-card);
+  --color-rule: var(--k-rule);
+  --color-rule-strong: var(--k-rule-strong);
+
+  --color-ink: var(--k-ink);
+  --color-ink-muted: var(--k-ink-muted);
+  --color-ink-faint: var(--k-ink-faint);
+
+  --color-saffron: var(--k-accent);
+  --color-saffron-deep: var(--k-accent-deep);
+  --color-saffron-soft: var(--k-accent-soft);
+  --color-saffron-border: var(--k-accent-border);
+  --color-accent-contrast: var(--k-accent-contrast);
+
+  --color-pop: var(--k-pop);
+  --color-pop-ink: var(--k-pop-ink);
+  --color-gold: var(--k-gold);
+
+  --color-calc: var(--k-calc);
+  --color-calc-soft: var(--k-calc-soft);
+  --color-calc-border: var(--k-calc-border);
+
+  --color-trad: var(--k-trad);
+  --color-trad-soft: var(--k-trad-soft);
+  --color-trad-border: var(--k-trad-border);
+
+  --color-clear: var(--k-clear);
+  --color-clear-soft: var(--k-clear-soft);
+
+  /* Typography (bundled locally via @fontsource) */
+  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Lora", "Mukta", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ---------- Scheme 1: Mirchi Surya (Tangy Vermilion & Turmeric default) ---------- */
+:root,
+[data-theme="marigold"] {
+  --k-paper: #fff3d8;
+  --k-paper-soft: #ffe4ad;
+  --k-paper-card: #fffdf7;
+  --k-rule: rgba(23, 15, 28, 0.14);
+  --k-rule-strong: rgba(23, 15, 28, 0.28);
+
+  --k-ink: #170f1c;
+  --k-ink-muted: #463549;
+  --k-ink-faint: #634f66;
+
+  --k-accent: #e63b00;
+  --k-accent-deep: #b52e00;
+  --k-accent-soft: #ffe1d1;
+  --k-accent-border: #e63b00;
+  --k-accent-contrast: #ffffff;
+
+  --k-pop: #ffc700;
+  --k-pop-ink: #170f1c;
+  --k-gold: #b86e00;
+
+  --k-calc: #006b7d;
+  --k-calc-soft: #d6f5fa;
+  --k-calc-border: #006b7d;
+
+  --k-trad: #8a1c6b;
+  --k-trad-soft: #fce0f3;
+  --k-trad-border: #8a1c6b;
+
+  --k-clear: #0c8a4b;
+  --k-clear-soft: #d6fbe6;
+
+  --k-sky-dawn: #ff7b00;
+  --k-sky-noon: #ffd000;
+  --k-sky-dusk: #e63b00;
+  --k-sky-night: #25204d;
+  --k-glow-a: rgba(255, 199, 0, 0.26);
+  --k-glow-b: rgba(230, 59, 0, 0.13);
+  --k-glow-c: rgba(0, 107, 125, 0.1);
+  --k-shadow: rgba(23, 15, 28, 0.1);
+}
+
+/* ---------- Scheme 2: Acid Peacock (Electric Teal & Citron) ---------- */
+[data-theme="peacock"] {
+  --k-paper: #e0f9fd;
+  --k-paper-soft: #bef0f7;
+  --k-paper-card: #f9feff;
+  --k-rule: rgba(8, 28, 36, 0.13);
+  --k-rule-strong: rgba(8, 28, 36, 0.28);
+
+  --k-ink: #081c24;
+  --k-ink-muted: #1e4657;
+  --k-ink-faint: #335d70;
+
+  --k-accent: #006989;
+  --k-accent-deep: #004e66;
+  --k-accent-soft: #ccf0fa;
+  --k-accent-border: #006989;
+  --k-accent-contrast: #ffffff;
+
+  --k-pop: #d0f000;
+  --k-pop-ink: #081c24;
+  --k-gold: #c73e1d;
+
+  --k-calc: #007a4d;
+  --k-calc-soft: #cefbe8;
+  --k-calc-border: #007a4d;
+
+  --k-trad: #e0245e;
+  --k-trad-soft: #ffe0ea;
+  --k-trad-border: #e0245e;
+
+  --k-clear: #008a52;
+  --k-clear-soft: #d4fceb;
+
+  --k-sky-dawn: #ff5d3a;
+  --k-sky-noon: #d0f000;
+  --k-sky-dusk: #e0245e;
+  --k-sky-night: #0a2c4d;
+  --k-glow-a: rgba(208, 240, 0, 0.22);
+  --k-glow-b: rgba(0, 105, 137, 0.14);
+  --k-glow-c: rgba(224, 36, 94, 0.09);
+  --k-shadow: rgba(8, 28, 36, 0.1);
+}
+
+/* ---------- Scheme 3: Gulab Punch (Rani Magenta & Marigold) ---------- */
+[data-theme="lotus"] {
+  --k-paper: #ffe5ee;
+  --k-paper-soft: #ffc9dc;
+  --k-paper-card: #fff9fb;
+  --k-rule: rgba(36, 10, 21, 0.13);
+  --k-rule-strong: rgba(36, 10, 21, 0.28);
+
+  --k-ink: #240a15;
+  --k-ink-muted: #58283d;
+  --k-ink-faint: #6d3b51;
+
+  --k-accent: #c80d52;
+  --k-accent-deep: #96083c;
+  --k-accent-soft: #ffd6e5;
+  --k-accent-border: #c80d52;
+  --k-accent-contrast: #ffffff;
+
+  --k-pop: #ffb703;
+  --k-pop-ink: #240a15;
+  --k-gold: #b06c00;
+
+  --k-calc: #067a59;
+  --k-calc-soft: #d0faee;
+  --k-calc-border: #067a59;
+
+  --k-trad: #1e42b8;
+  --k-trad-soft: #dce6ff;
+  --k-trad-border: #1e42b8;
+
+  --k-clear: #068a5b;
+  --k-clear-soft: #d2fceb;
+
+  --k-sky-dawn: #ff5c8d;
+  --k-sky-noon: #ffc800;
+  --k-sky-dusk: #c80d52;
+  --k-sky-night: #2b1a4e;
+  --k-glow-a: rgba(255, 183, 3, 0.22);
+  --k-glow-b: rgba(200, 13, 82, 0.13);
+  --k-glow-c: rgba(30, 66, 184, 0.09);
+  --k-shadow: rgba(36, 10, 21, 0.1);
+}
+
+/* ---------- Scheme 4: Raat Brass (Midnight Observatory & Electric Gold) ---------- */
+[data-theme="twilight"] {
+  --k-paper: #0a1024;
+  --k-paper-soft: #151e3d;
+  --k-paper-card: #111936;
+  --k-rule: rgba(250, 246, 236, 0.14);
+  --k-rule-strong: rgba(255, 183, 3, 0.45);
+
+  --k-ink: #faf6ec;
+  --k-ink-muted: #cdd6ec;
+  --k-ink-faint: #9aa9ce;
+
+  --k-accent: #ffb703;
+  --k-accent-deep: #ffd04d;
+  --k-accent-soft: #332609;
+  --k-accent-border: #ffb703;
+  --k-accent-contrast: #0a1024;
+
+  --k-pop: #ff4d6d;
+  --k-pop-ink: #ffffff;
+  --k-gold: #ffb703;
+
+  --k-calc: #00d4ff;
+  --k-calc-soft: #092b3d;
+  --k-calc-border: #00d4ff;
+
+  --k-trad: #e879f9;
+  --k-trad-soft: #2e133d;
+  --k-trad-border: #e879f9;
+
+  --k-clear: #2ee59d;
+  --k-clear-soft: #0c3227;
+
+  --k-sky-dawn: #ff7b00;
+  --k-sky-noon: #ffd000;
+  --k-sky-dusk: #ff4d6d;
+  --k-sky-night: #151e3d;
+  --k-glow-a: rgba(255, 183, 3, 0.16);
+  --k-glow-b: rgba(255, 77, 109, 0.12);
+  --k-glow-c: rgba(0, 212, 255, 0.1);
+  --k-shadow: rgba(0, 0, 0, 0.42);
+}
+
+@layer base {
+  html {
+    font-size: 18px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(62% 52% at 12% 8%, var(--k-glow-a), transparent 72%),
+      radial-gradient(50% 48% at 92% 18%, var(--k-glow-b), transparent 72%),
+      radial-gradient(55% 55% at 78% 92%, var(--k-glow-c), transparent 74%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    line-height: 1.45;
+    transition:
+      background-color 260ms ease,
+      color 260ms ease;
+  }
+
+  html[lang="mr"] .font-display {
+    font-family: "Mukta", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-saffron);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Freeflow translucent washes (no thick outlines or offset shadows) */
+.flow-surface {
+  background-color: color-mix(in srgb, var(--k-paper-card) 68%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.flow-sheet {
+  background-color: var(--k-paper-card);
+  box-shadow: 0 24px 64px -16px color-mix(in srgb, var(--k-ink) 28%, transparent);
+}
+
+.flow-tint {
+  background-color: color-mix(in srgb, var(--k-paper-soft) 60%, transparent);
+}
+
+.flow-btn {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.flow-btn:active {
+  transform: scale(0.97);
+}
+
+/* Soft chromatic horizon hairline under header */
+.meridian-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--k-accent) 28%,
+    var(--k-pop) 52%,
+    var(--k-calc) 76%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+/* Soft ambient halo behind the free-floating 24-hour dial */
+.dial-halo {
+  background: radial-gradient(circle at 50% 48%, var(--k-glow-a) 0%, var(--k-glow-b) 42%, transparent 70%);
+}
+
+/* Subtle diagonal warning hatch for Rahu / Yamaganda / Gulika in Clear Window mode */
+.kalam-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    color-mix(in srgb, var(--k-accent) 26%, transparent) 5px,
+    color-mix(in srgb, var(--k-accent) 26%, transparent) 9px
+  );
+}
+
+/* Vibrant horizon day gradient used purely behind graphical scrubber track (no text overlay) */
+.sky-track-day {
+  background: linear-gradient(90deg, var(--k-sky-dawn) 0%, var(--k-sky-noon) 48%, var(--k-sky-dusk) 100%);
+}
+
+/* Compositor-only crisp animations */
+@keyframes k-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes k-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes k-pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.08;
+    transform: scale(1.52);
+  }
+}
+
+.animate-k-enter {
+  animation: k-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-k-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-spin-slow 24s linear infinite;
+}
+
+.animate-k-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: k-pulse-ring 2.4s ease-in-out infinite;
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+/* Print stylesheet for Morning Summary Poster Card */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #kaalora-morning-card,
+  #kaalora-morning-card * {
+    visibility: visible;
+  }
+  #kaalora-morning-card {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+}

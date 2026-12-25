@@ -2,7 +2,7 @@
 
 A free, offline-capable Vedic Panchang and astrology app built on a deterministic calculation engine (Swiss Ephemeris, Lahiri sidereal), where every result is reproducible and every difference from other sources is explained or openly marked unresolved.
 
-**Status:** design locked, R0 (calculation spike) next. 
+**Status:** R0 (calculation spike) done; R1 (daily Panchang and planets) in progress, with the UI integrated (R1.6).
 
 ## Why
 Built first for one real user: a practitioner in Mumbai who today relies on the printed Kalnirnay and the AstroSage app. KAALORA aims to give him the same numbers (or explain why not), for his own town, in English and Marathi, without ads or paywalls.
@@ -36,12 +36,12 @@ pnpm install
 pnpm test        # invariants + 9-graha conformance (Moshier and bundled .se1)
 pnpm --filter @kaalora/engine report   # accuracy reports into docs/accuracy/
 pnpm typecheck && pnpm lint
-pnpm --filter @kaalora/web dev       # R0 debug page; dev:lan to open it from a phone on the same network
+pnpm --filter @kaalora/web dev       # the app at /, the R0 debug page at /debug.html; dev:lan to open it from a phone
 pnpm --filter @kaalora/engine build:wasm   # rebuild the WASM (needs Docker)
 node packages/engine/tzdb/build-tzdb.mjs   # rebuild the bundled IANA tzdb (needs Docker; --check to verify)
 ```
 
-The debug build is deployed by `.github/workflows/pages.yml` to https://ameyadeshmukh16.github.io/kaalora/ on every push to `main` or a release branch. Phones need this HTTPS copy for the offline check, because browsers only run service workers on HTTPS or localhost.
+The web build is deployed by `.github/workflows/pages.yml` to https://ameyadeshmukh16.github.io/kaalora/ (the R0 debug page with the output hash is at `debug.html`) on every push to `main` or a release branch. Phones need this HTTPS copy for the offline check, because browsers only run service workers on HTTPS or localhost.
 
 ## Licence
 AGPL-3.0 (required by the Swiss Ephemeris licence chosen for this project). Swiss Ephemeris © Astrodienst AG.

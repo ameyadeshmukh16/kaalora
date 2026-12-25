@@ -10,6 +10,7 @@
     "./ephemeris/swe": "./src/ephemeris/swe.ts",
     "./ephemeris/grahas": "./src/ephemeris/grahas.ts",
     "./time/julian": "./src/time/julian.ts",
+    "./time/civil": "./src/time/civil.ts",
     "./time/local": "./src/time/local.ts",
     "./time/tzdb": "./src/time/tzdb.ts",
     "./time/bundledTzdb": "./src/time/bundledTzdb.ts",

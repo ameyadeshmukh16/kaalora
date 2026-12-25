@@ -39,3 +39,16 @@ The structure and design are accepted. Fix items 1-4 before or during integratio
 
 ## Dependency licences (for `docs/dependencies.md` at integration)
 react, react-dom, vite, @vitejs/plugin-react, tailwindcss: MIT. lucide-react: ISC. @fontsource fonts: OFL-1.1 (fonts) / MIT (packaging). All compatible with AGPL-3.0.
+
+## Resolution at integration (R1.6, 2026-12-25)
+The export now lives in `apps/web/src`, wired to `@kaalora/engine` (WASM, bundled `.se1` and tzdb loaded in the browser; no fixture snapshots). `apps/web/test/boundary.test.ts` keeps the fixes from regressing.
+1. Fixed. No AI Studio server files or dependencies were copied; `App.tsx` carries `SPDX-License-Identifier: AGPL-3.0-only`.
+2. Fixed. All wall times go through the engine's tzdb with `place.timeZone` (`src/time/zoned.ts`); there is no fixed offset anywhere in `src`. The Hindu date for "now" switches at the engine's sunrise (`src/model/hinduDay.ts`). A wall time in a DST gap or overlap shows an error instead of a guess.
+3. Dropped for now. Clean windows are removed until the primary user decides; if kept, they come from the engine as a `TRADITIONAL_RULE`.
+4. Kept as a decorative icon only, not labelled as a lunar phase value.
+5. Fixed. Today and the Morning Card show the Moon sign span active at the reference time.
+6. Fixed. The Morning Card keeps "(next day)" markers, also in the copied summary.
+7. Fixed. City Compare computes both places with the engine: the Hora row uses the real number, the Lagna row compares full longitudes, Lagna spans are paired by sign, and keys are unique.
+8. Fixed. The record sheet adds the ephemeris files (name, source, SHA-256) and unrounded values (longitudes, speeds, exact instants).
+9. Open, for the primary user's daily-view review.
+10. Kept as presentation.

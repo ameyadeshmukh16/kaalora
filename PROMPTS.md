@@ -95,3 +95,10 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Design choice:** the AI turned the engine's sidereal output back to tropical with the ayanamsha the engine applied, so an independent tropical library checks the whole pipeline; the lagna is checked with the textbook ascendant formula from Astronomy Engine's sidereal time.
 - **Finding:** all within 1.5′ (max 67″). The AI traced the Moon's 67″ to predicted Delta T (up to 109 s apart by 2099) and showed it drops to 3.5″ when that is removed, instead of only citing the reference's 1′ accuracy.
 - **Verification:** 90 tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R1.6 AI Studio UI integration (Claude Code)
+- **Prompt (user):** "Proceed with R1.6 and keep OD-2 open, we will tackle it at the very end as currently I dont have access to either of Safari or an apple device."
+- **AI output:** the AI Studio screens and components moved into `apps/web` (React 19, Tailwind 4), wired to the engine in the browser (WASM plus bundled `.se1` and tzdb), with the R0 debug page kept at `debug.html` for the deferred Safari check. A tzdb-backed time module, a sunrise-based Hindu-day model, a rewritten record sheet (ephemeris files, unrounded values) and City Compare, plus 17 web tests including a boundary test.
+- **Review items:** all four must-fix and all four bugs from `docs/handoff/AI_STUDIO_REVIEW.md` fixed; clean windows dropped pending the primary user; visual direction left to his review.
+- **Course corrections:** what looked like a mobile overflow was a headless-Chrome minimum window width; the AI re-checked with device emulation (no overflow) instead of changing the layout. A record-timestamp formatting bug was found by looking at the rendered sheet.
+- **Verification:** 90 engine and 17 web tests pass; format, lint (with react-hooks rules) and typecheck clean; production build precaches 51 files (4.0 MB).
