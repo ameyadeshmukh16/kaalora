@@ -129,3 +129,10 @@ Appended during and after each build session: what broke, what took longer than 
 ## 2026-12-25 (R2.2: Rahu Kalam, Yamaganda, Gulika)
 - Write an expected rule table in the form a practitioner recognises (printed clock times for a 06:00-18:00 day) and convert it in the test: the primary user can check the table by eye, and it stays independent of the engine's segment numbers.
 - Check the hand-written table itself (whole segments, three different ones per day) before using it, so a typo fails loudly instead of silently matching a wrong engine.
+
+## 2026-12-25 (R2.3: Lagna spans and hourly table)
+- Measure before tuning a solver step: the shortest lagna sign by latitude (75 min at 37°, 3 min at 66°) showed the 5-minute grid is ample for India, and that monotonicity, not step size, is what makes bisection safe.
+- Build local clock hours by resolving each wall hour through the tzdb, not by stepping UT: gaps and repeats then come out right by construction.
+- Round before you classify: the formatter rounded to the millisecond but the offset lookup used the raw value, so an instant on a DST change was printed with the wrong offset. Any lookup keyed on an instant should use the same rounded value as its display.
+- Random historical dates find conventions you forgot: 1903 Delhi (UTC+05:21:10) is shown in UTC, so an invariant on the printed string had to read the wall time instead.
+- A flex child with `min-h-0` that was the last item can be squeezed once something is added after it; check the old sections in a screenshot when adding a new one.

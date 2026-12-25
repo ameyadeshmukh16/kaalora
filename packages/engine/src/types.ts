@@ -1,6 +1,8 @@
 /**
  * KAALORA engine API contract (v0.3, R0/R1/R2 scope). v0.2: CalculationRecord.ephemerisFiles (OD-1).
  * v0.3: DayReport.cleanWindows (primary-user review of R1.6).
+ * v0.4: DayReport.lagnaHours, the hourly Lagna table with grahas in the Lagna (R2.3); the Lagna
+ * position type is named (LagnaPosition), same shape as before.
  *
  * This file is the single interface between the calculation engine and every consumer:
  * the web UI (including components generated in Google AI Studio), tests, and any later MCP server.
@@ -152,6 +154,26 @@ export interface LagnaSpan {
   classification: "CALCULATED";
 }
 
+/** The sidereal ascendant at an instant. */
+export interface LagnaPosition {
+  longitude: number;
+  sign: Named;
+  lord: GrahaId;                      // Lagnesh
+  degreeInSign: number;
+}
+
+/**
+ * One row of the hourly Lagna table (v0.4): the Lagna at a whole local clock hour and the grahas
+ * in the Lagna sign at that instant (whole-sign: a graha is "in the Lagna" when it occupies the
+ * same sidereal sign).
+ */
+export interface LagnaHour {
+  at: string;                         // a whole local hour within the Hindu day
+  lagna: LagnaPosition;
+  grahasInLagna: GrahaId[];           // fixed order SUN..KETU; may be empty
+  classification: "CALCULATED";
+}
+
 export interface DayReport {
   query: DayQuery;
   sun: SunTimes;
@@ -160,13 +182,14 @@ export interface DayReport {
   kalams: Kalam[];
   cleanWindows: CleanWindow[];        // daytime minus the kalams, in time order (v0.3)
   lagnaSpans: LagnaSpan[];            // covering sunrise to next sunrise
+  lagnaHours: LagnaHour[];            // every whole local hour in [sunrise, next sunrise), in time order (v0.4)
   record: CalculationRecord;
 }
 
 export interface MomentReport {
   query: MomentQuery;
   grahas: GrahaPosition[];            // 9 entries, fixed order SUN..KETU
-  lagna: { longitude: number; sign: Named; lord: GrahaId; degreeInSign: number };
+  lagna: LagnaPosition;
   hora: Hora;
   tithi: Named & { paksha: "SHUKLA" | "KRISHNA" };
   nakshatra: Named;                   // Moon

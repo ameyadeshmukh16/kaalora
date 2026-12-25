@@ -154,6 +154,15 @@ export const UI_STRINGS = {
     nightHoras: { en: "Night Horas (Sunset to Next Sunrise)", mr: "रात्रीचे होरा (सूर्यास्त ते पुढील सूर्योदय)" }, // mr: for review
     lagnaHeading: { en: "Lagna Spans", mr: "लग्न वेळा" }, // mr: for review
     lagnaLordLabel: { en: "Lagna lord", mr: "लग्नेश" }, // mr: for review
+    lagnaHoursHeading: { en: "Hourly Lagna", mr: "तासागणिक लग्न" }, // mr: for review
+    lagnaHoursHelp: {
+      en: "The Lagna at each clock hour, with the grahas in the Lagna sign.",
+      mr: "प्रत्येक तासाचे लग्न आणि त्या लग्न राशीतील ग्रह.",
+    }, // mr: for review
+    colTime: { en: "Time", mr: "वेळ" }, // mr: for review
+    colLagna: { en: "Lagna", mr: "लग्न" }, // mr: for review
+    colGrahasInLagna: { en: "Grahas in Lagna", mr: "लग्नातील ग्रह" }, // mr: for review
+    inLagna: { en: "in Lagna", mr: "लग्नात" }, // mr: for review
     horaNumber: { en: "Hora", mr: "होरा" }, // mr: for review
     showingFor: { en: "Highlighting time", mr: "संदर्भ वेळ" }, // mr: for review
     jumpToToday: { en: "Change time on Today", mr: "आजच्या पानावर वेळ बदला" }, // mr: for review

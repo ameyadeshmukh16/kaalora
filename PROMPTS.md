@@ -126,3 +126,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Prompt (user):** "Go ahead with R2.2"
 - **AI output:** `packages/engine/test/kalam.test.ts`, the three kalams over all 7 weekdays at four places including two DST changes, against a hand-written table in its printed clock-time form; no engine change was needed.
 - **Verification:** 126 engine and 38 web tests pass; format, lint and typecheck clean.
+
+## 2026-12-25: R2.3 Lagna spans and hourly table (Claude Code)
+- **Prompt (user):** "Go ahead with R2.3"
+- **AI output:** contract v0.4 (`DayReport.lagnaHours`, `LagnaPosition`), `panchang/lagnaHours.ts`, `test/lagna.test.ts` (1 s verification, 10-second scan, DST days, 65°N), invariants for the table, an Hourly Lagna table on the Hora & Lagna screen.
+- **Course corrections:** a measurement of the shortest lagna sign by latitude replaced the open "revisit above 60°" note; DST-day rows exposed an offset bug in `localFromJdUt`, fixed in the time module with a regression test; a screenshot showed the new section overlapping the Hora grid, fixed.
+- **Verification:** 158 engine and 38 web tests pass; format, lint, typecheck and build clean; desktop and phone checked.
