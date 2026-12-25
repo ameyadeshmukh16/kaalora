@@ -5,6 +5,7 @@ import { UI_STRINGS } from "../i18n/strings";
 import { wallTime } from "../time/zoned";
 import { formatLocalDate, kalamsByTime, timeWithDayText } from "../utils/format";
 import { ClassificationBadge } from "./ClassificationBadge";
+import { OrnamentBand, Toran } from "./Ornaments";
 import { KaaloraMonogram } from "./KaaloraMonogram";
 import { TimeText } from "./TimeText";
 import { TithiPhaseDisc } from "./TithiPhaseDisc";
@@ -108,15 +109,13 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
         id="kaalora-morning-card"
         className="animate-k-enter relative z-10 w-full max-w-lg max-h-[92dvh] overflow-y-auto flow-sheet rounded-3xl text-ink"
       >
-        {/* Bold Poster Masthead */}
+        <Toran />
+        {/* Poster masthead */}
         <div className="bg-saffron text-accent-contrast px-6 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <KaaloraMonogram size={38} />
             <div>
-              <h2
-                id="morning-card-title"
-                className="font-display text-[24px] font-semibold tracking-[0.08em] leading-none"
-              >
+              <h2 id="morning-card-title" className="font-display text-[24px] tracking-[0.08em] leading-none">
                 KAALORA
               </h2>
               <p className="text-[12px] tracking-[0.14em] opacity-90 mt-1">
@@ -272,6 +271,7 @@ export function MorningCardModal({ open, onClose, state }: MorningCardModalProps
             </button>
           </div>
         </div>
+        <OrnamentBand />
       </div>
     </div>
   );

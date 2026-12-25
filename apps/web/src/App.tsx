@@ -8,7 +8,7 @@ import { AppShell } from "./components/AppShell";
 import { CalculationRecordSheet } from "./components/CalculationRecordSheet";
 import { MorningCardModal } from "./components/MorningCardModal";
 import { loadBrowserEngine } from "./engine/browserEngine";
-import { THEME_IDS, useKaalora } from "./hooks/useKaalora";
+import { useKaalora } from "./hooks/useKaalora";
 import type { TabId } from "./i18n/strings";
 import { UI_STRINGS } from "./i18n/strings";
 import { AnyTimeScreen } from "./screens/AnyTimeScreen";
@@ -68,17 +68,6 @@ function KaaloraApp({ engine }: { engine: Engine }) {
     kaalora.openRecord(activeTab === "anytime" ? "moment" : "day");
   };
 
-  const handleCycleTheme = () => {
-    if (kaalora.autoTheme) {
-      kaalora.setTheme(THEME_IDS[0] ?? "marigold");
-      return;
-    }
-    const idx = THEME_IDS.indexOf(kaalora.selectedTheme);
-    const next = THEME_IDS[idx + 1];
-    if (next) kaalora.setTheme(next);
-    else kaalora.setAutoTheme(true);
-  };
-
   const handleSelectTab = (tab: TabId) => {
     setActiveTab(tab);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -90,10 +79,6 @@ function KaaloraApp({ engine }: { engine: Engine }) {
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         language={kaalora.language}
-        theme={kaalora.theme}
-        autoTheme={kaalora.autoTheme}
-        dayPhase={kaalora.dayPhase}
-        onCycleTheme={handleCycleTheme}
         onOpenRecord={handleOpenRecord}
         onOpenMorningCard={kaalora.openMorningCard}
       >

@@ -1,14 +1,14 @@
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
+import { LotusDivider } from "../components/Ornaments";
 import { ClassificationBadge } from "../components/ClassificationBadge";
-import { ThemeSwatches } from "../components/ThemeSwatches";
 
 interface SettingsScreenProps {
   state: KaaloraState;
 }
 
 export function SettingsScreen({ state }: SettingsScreenProps) {
-  const { language, setLanguage, theme, setTheme, autoTheme, setAutoTheme, dayPhase, dayReport } = state;
+  const { language, setLanguage, dayReport } = state;
   const s = UI_STRINGS.settings;
   const conv = dayReport.record.conventions;
 
@@ -38,37 +38,18 @@ export function SettingsScreen({ state }: SettingsScreenProps) {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-5">
       {/* Open editorial header */}
-      <section className="shrink-0 pb-3 border-b border-rule">
+      <section className="shrink-0">
         <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-none text-ink">
           {s.heading[language]}
         </h1>
       </section>
 
+      <LotusDivider />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 lg:items-start">
-        {/* Left column: Palette & Language */}
+        {/* Left column: Language */}
         <div className="space-y-7 lg:col-span-6">
-          <section className="space-y-3.5">
-            <div>
-              <h2 className="font-display text-[22px] font-semibold text-ink">
-                {UI_STRINGS.themes.heading[language]}
-              </h2>
-              <p className="mt-0.5 text-[14px] text-ink-muted leading-snug">
-                {UI_STRINGS.themes.help[language]}
-              </p>
-            </div>
-
-            <ThemeSwatches
-              activeTheme={theme}
-              onSelect={setTheme}
-              language={language}
-              variant="cards"
-              autoTheme={autoTheme}
-              dayPhase={dayPhase}
-              onToggleAuto={() => setAutoTheme((v) => !v)}
-            />
-          </section>
-
-          <section className="space-y-3 pt-5 border-t border-rule">
+          <section className="space-y-3">
             <div>
               <h2 className="font-display text-[22px] font-semibold text-ink">
                 {s.languageHeading[language]}
@@ -131,7 +112,7 @@ export function SettingsScreen({ state }: SettingsScreenProps) {
             </dl>
           </section>
 
-          <section className="space-y-3 pt-5 border-t border-rule">
+          <section className="space-y-3">
             <h2 className="font-display text-[22px] font-semibold text-ink">{s.legendHeading[language]}</h2>
             <div className="space-y-3.5">
               <div>

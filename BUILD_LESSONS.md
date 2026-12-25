@@ -113,3 +113,10 @@ Appended during and after each build session: what broke, what took longer than 
 - A native `<select>` is the right first step for a list that will grow (all Indian cities): the phone's own picker, keyboard and screen-reader support come free.
 - A popover inside a transformed or sticky-header layout gets clipped or covered on phones. Render it as a bottom sheet in a portal on small screens, and do not autofocus a text field there: the keyboard would hide the wheels.
 - Remove a toggle when a rule answers it: a clock before sunrise is always after midnight within the Hindu day, so "Next day" no longer needs asking.
+
+## 2026-12-25 (R1.6 revision 3: Mandir gold)
+- Choose the look on a mockup the real user can open on his phone, then apply it once: two rounds of feedback on the mockup cost minutes; two rounds on the app would have touched every screen.
+- Keep colours in CSS variables behind Tailwind tokens: swapping four themes for one palette changed one file, and no component had a hard-coded colour.
+- Draw ornaments as SVG `<symbol>`s and patterns defined once and reused with `<use>`; the toran, vines and bands cost a few KB, scale cleanly, need no network, and are hidden when printing.
+- Check the longest real label in every container that holds it: "Maharashtra" fitted on Today but was cut off on Hora & Lagna, where the picker had a narrower column.
+- When a preview server suddenly serves a blank page, ask it for one asset by hand before touching the app: here `vite preview` answered 404 to requests carrying `Sec-Fetch-Dest: script` while the build itself was fine.

@@ -4,6 +4,7 @@ import type { GrahaId, MomentReport } from "@kaalora/engine/types";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
 import { formatDegreeMinute, formatLocalDate } from "../utils/format";
+import { LotusDivider } from "../components/Ornaments";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { EphemerisRuler } from "../components/EphemerisRuler";
 import { GrahaGlyph } from "../components/GrahaGlyph";
@@ -37,7 +38,7 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-4">
       {/* Open unboxed control bar */}
-      <section className="shrink-0 pb-3 border-b border-rule">
+      <section className="shrink-0">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-3">
             <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-none text-ink">
@@ -102,6 +103,8 @@ export function AnyTimeScreen({ state }: AnyTimeScreenProps) {
           </div>
         )}
       </section>
+
+      <LotusDivider />
 
       {momentReport && (
         <MomentView report={momentReport} anyDate={anyDate} timeZone={timeZone} language={language} />

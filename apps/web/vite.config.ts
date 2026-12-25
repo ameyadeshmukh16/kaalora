@@ -35,8 +35,8 @@ export default defineConfig({
         start_url: "./",
         scope: "./",
         display: "standalone",
-        background_color: "#FFF3D8",
-        theme_color: "#FFF3D8",
+        background_color: "#FBF5E6",
+        theme_color: "#A3161A",
         icons: [],
       },
       workbox: {

@@ -228,30 +228,6 @@ export const UI_STRINGS = {
     dayLength: { en: "Daylight span", mr: "दिनमान" }, // mr: for review
   },
 
-  // Theme schemes
-  themes: {
-    heading: { en: "Color Scheme", mr: "रंगसंगती" }, // mr: for review
-    help: {
-      en: "Pick a bold high-contrast mineral pigment palette for morning or evening reading.",
-      mr: "सकाळ किंवा संध्याकाळच्या वाचनासाठी स्पष्ट आणि आकर्षक रंगसंगती निवडा.",
-    }, // mr: for review
-    marigold: { en: "Mirchi Surya", mr: "मिर्ची सूर्य" }, // mr: for review
-    peacock: { en: "Acid Peacock", mr: "नील मोरपीस" }, // mr: for review
-    lotus: { en: "Gulab Punch", mr: "गुलाब कमळ" }, // mr: for review
-    twilight: { en: "Raat Brass", mr: "रात ब्रास" }, // mr: for review
-    auto: { en: "Auto (Sun Cycle)", mr: "स्वयंचलित (सूर्यचक्र)" }, // mr: for review
-    autoHelp: {
-      en: "Shifts palette with your selected time relative to sunrise and sunset.",
-      mr: "निवडलेली वेळ आणि सूर्योदय-सूर्यास्तानुसार रंगसंगती आपोआप बदलते.",
-    }, // mr: for review
-    phases: {
-      dawn: { en: "Dawn", mr: "पहाट" }, // mr: for review
-      noon: { en: "Midday", mr: "दुपार" }, // mr: for review
-      dusk: { en: "Dusk", mr: "संध्या" }, // mr: for review
-      night: { en: "Night", mr: "रात्र" }, // mr: for review
-    },
-  },
-
   // Extra features: Morning Card
   extras: {
     brandKicker: { en: "SIDEREAL ALMANAC", mr: "निरयन पंचांग" }, // mr: for review

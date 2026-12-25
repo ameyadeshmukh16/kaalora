@@ -4,6 +4,7 @@ import type { Hora } from "@kaalora/engine/types";
 import type { KaaloraState } from "../hooks/useKaalora";
 import { UI_STRINGS } from "../i18n/strings";
 import { formatDuration, getSpanDurationMinutes, getSpanFraction, isInstantInSpan } from "../utils/format";
+import { LotusDivider } from "../components/Ornaments";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { DayScrubber } from "../components/DayScrubber";
 import { GrahaGlyph } from "../components/GrahaGlyph";
@@ -186,7 +187,7 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-4 lg:gap-5">
       {/* Open unboxed header */}
-      <section className="shrink-0 flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between pb-3 border-b border-rule">
+      <section className="shrink-0 flex flex-col gap-2.5 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-none text-ink">
             {hStr.heading[language]}
@@ -194,10 +195,12 @@ export function HoraLagnaScreen({ state }: HoraLagnaScreenProps) {
           <p className="mt-1 text-[14px] text-ink-muted">{ix.tapToJump[language]}</p>
         </div>
 
-        <div className="w-full sm:w-auto sm:min-w-[240px]">
+        <div className="w-full sm:w-auto sm:min-w-[400px]">
           <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} fullWidth />
         </div>
       </section>
+
+      <LotusDivider />
 
       {/* Open live Hora & Lagna spotlight + scrubber */}
       <section className="shrink-0 grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-center pb-3 border-b border-rule">

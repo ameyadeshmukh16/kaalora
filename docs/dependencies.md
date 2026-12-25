@@ -9,7 +9,7 @@ KAALORA is AGPL-3.0. Every dependency must have a licence compatible with that. 
 | Workbox runtime (workbox-precaching, -routing, -core; bundled into `sw.js` by vite-plugin-pwa) | 7.4.1 | MIT | Offline service worker (R0.7) |
 | react, react-dom (with scheduler 0.28.0) | 19.3.1 | MIT | UI (`apps/web`, R1.6) |
 | lucide-react | 1.96.0 | ISC | Icons (R1.6) |
-| @fontsource/mukta, @fontsource/lora, @fontsource/ibm-plex-mono | 5.3.1, 5.3.1, 5.3.2 | OFL-1.1 (font files) | Self-hosted fonts with Devanagari (Mukta), bundled so the app works offline (R1.6) |
+| @fontsource/mukta, @fontsource/tiro-devanagari-marathi, @fontsource/ibm-plex-mono | 5.3.1, 5.3.1, 5.3.2 | OFL-1.1 (font files) | Self-hosted fonts, bundled so the app works offline (R1.6). Mukta for text; Tiro Devanagari Marathi for display headings in both scripts (replaced Lora with the Mandir gold design) |
 
 ## Development only (not shipped)
 | Package | Version | Licence | Why |

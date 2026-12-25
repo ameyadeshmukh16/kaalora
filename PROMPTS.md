@@ -109,3 +109,9 @@ How AI tools were steered, what they produced, what was changed and how it was v
 - **Advice given:** keep the code here rather than regenerate in AI Studio (a new export would bring back the fixed issues); use mockups for the visual choice.
 - **Verification:** 97 engine and 17 web tests pass; format, lint, typecheck clean; screens checked at desktop and phone width.
 - **Second review (same day):** the AI added a time picker (typed time with tested parsing, including Devanagari digits, plus scroll wheels), a State then City picker, and kalams in time order, and checked them at phone and desktop width. That check found and fixed a clipped popover on phones and a cut-off state name.
+
+## 2026-12-25: R1.6 revision 3, Mandir gold across the app (Claude Code)
+- **Prompt (user):** "Father approved A2, apply Mandir Gold across the app."
+- **AI output:** one Mandir gold palette (deep red, gold, leaf green, cream) in place of the four themes and the theme switcher; inline SVG ornaments (toran, side vines, temple arch with kalash and peacocks, lotus divider, lotus and kalash band, kairi and diya motifs); a red bottom bar on phones; Tiro Devanagari Marathi for headings in place of Lora; the same frame on every screen and the Morning Card.
+- **Course corrections:** a cut-off state name on one screen was found in screenshots and fixed; blank screenshots were traced to the preview server, not the app.
+- **Verification:** 97 engine and 38 web tests pass; format, lint and typecheck clean; every screen checked at phone and desktop width.

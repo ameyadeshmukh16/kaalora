@@ -13,11 +13,6 @@ import { instantOfMs, instantOfWall, wallDate, wallOf, wallTime } from "../time/
 import { isAfterMidnight } from "../utils/clockInput";
 import { activeSpanIndex, isInstantInSpan } from "../utils/format";
 
-export type ThemeId = "marigold" | "peacock" | "lotus" | "twilight";
-export type DayPhase = "dawn" | "noon" | "dusk" | "night";
-
-export const THEME_IDS: ThemeId[] = ["marigold", "peacock", "lotus", "twilight"];
-
 /** The reference time as the user sees it: a wall clock on the Hindu day's date or the next one. */
 interface RefClock {
   clock: string;
@@ -51,8 +46,6 @@ function nowState(engine: KaaloraEngine, placeId: PlaceId): NowState {
 export function useKaalora(engine: KaaloraEngine) {
   const [placeId, setPlaceIdState] = useState<PlaceId>("mumbai");
   const [language, setLanguage] = useState<Language>("en");
-  const [theme, setThemeState] = useState<ThemeId>("marigold");
-  const [autoTheme, setAutoTheme] = useState<boolean>(false);
 
   const [initial] = useState<NowState>(() => nowState(engine, "mumbai"));
   const [baseDate, setBaseDate] = useState<string>(initial.localDate);
@@ -104,42 +97,6 @@ export function useKaalora(engine: KaaloraEngine) {
     if (!dayReport.sun.sunrise || !dayReport.sun.nextSunrise) return false;
     return isInstantInSpan(refInstant, dayReport.sun.sunrise, dayReport.sun.nextSunrise);
   }, [dayReport.sun.nextSunrise, dayReport.sun.sunrise, refInstant]);
-
-  // Visual sun phase from the reference time against engine sunrise/sunset (theme only)
-  const dayPhase: DayPhase = useMemo(() => {
-    const { sunrise, sunset, nextSunrise } = dayReport.sun;
-    if (!sunrise || !sunset || !nextSunrise) return "noon";
-    const refMs = Date.parse(refInstant);
-    const srMs = Date.parse(sunrise);
-    const ssMs = Date.parse(sunset);
-    const nsrMs = Date.parse(nextSunrise);
-    const ninetyMin = 90 * 60000;
-    const fortyFiveMin = 45 * 60000;
-
-    if (refMs >= srMs && refMs < srMs + ninetyMin) return "dawn";
-    if (refMs >= srMs + ninetyMin && refMs < ssMs - ninetyMin) return "noon";
-    if (refMs >= ssMs - ninetyMin && refMs < ssMs + fortyFiveMin) return "dusk";
-    if (refMs >= nsrMs - fortyFiveMin && refMs < nsrMs) return "dawn";
-    return "night";
-  }, [dayReport.sun, refInstant]);
-
-  const phaseToTheme: Record<DayPhase, ThemeId> = {
-    dawn: "lotus",
-    noon: "marigold",
-    dusk: "peacock",
-    night: "twilight",
-  };
-
-  const effectiveTheme: ThemeId = autoTheme ? phaseToTheme[dayPhase] : theme;
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", effectiveTheme);
-  }, [effectiveTheme]);
-
-  const setTheme = (next: ThemeId) => {
-    setAutoTheme(false);
-    setThemeState(next);
-  };
 
   const activeHora: Hora | undefined = useMemo(
     () => dayReport.horas.find((h) => isInstantInSpan(refInstant, h.start, h.end)),
@@ -214,12 +171,6 @@ export function useKaalora(engine: KaaloraEngine) {
     setPlaceId,
     language,
     setLanguage,
-    theme: effectiveTheme,
-    selectedTheme: theme,
-    setTheme,
-    autoTheme,
-    setAutoTheme,
-    dayPhase,
     dayReport,
     baseDate,
     nextDate,

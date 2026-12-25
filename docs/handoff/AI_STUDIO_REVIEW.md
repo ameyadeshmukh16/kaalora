@@ -56,4 +56,5 @@ The export now lives in `apps/web/src`, wired to `@kaalora/engine` (WASM, bundle
 ## After the primary user's review (2026-12-25)
 - Item 3: clean windows are back, computed by the engine (`DayReport.cleanWindows`, contract v0.3, `TRADITIONAL_RULE`), with the export's definition: daytime minus the three kalams.
 - Item 9: readable, but the colours should feel Indian and devotional, with traditional frames; a redesign follows from mockups he chooses between.
+- Item 9 resolved: he chose "Mandir gold" with pictorial patterns (a toran of mango leaves and marigolds, a temple arch with a kalash and peacocks, lotus, diya and kairi motifs). It replaces the four themes and the theme switcher; there are no gradients behind text. The motifs are inline SVG in `apps/web/src/components/Ornaments.tsx`, so they work offline.
 - Item 10: Day Dial, Play day and City Compare removed as not useful in practice; Morning Card moved to a share icon; place tabs replaced by a dropdown.

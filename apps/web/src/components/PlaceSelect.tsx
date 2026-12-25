@@ -22,22 +22,22 @@ interface FieldProps {
 function Field({ label, Icon, value, onChange, children }: FieldProps) {
   return (
     <label className="relative flex min-w-0 flex-1 flex-col">
-      <span className="absolute left-10 top-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted pointer-events-none">
+      <span className="absolute left-8 top-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted pointer-events-none">
         {label}
       </span>
       <Icon
-        className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-saffron-deep"
+        className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-saffron-deep"
         aria-hidden="true"
       />
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="flow-btn min-h-[50px] w-full appearance-none rounded-2xl flow-tint pl-10 pr-9 pt-4 text-[15px] font-semibold text-ink cursor-pointer border-0 focus:ring-2 focus:ring-saffron"
+        className="flow-btn min-h-[50px] w-full appearance-none rounded-2xl flow-tint pl-8 pr-7 pt-4 text-[15px] font-semibold text-ink cursor-pointer border-0 focus:ring-2 focus:ring-saffron"
       >
         {children}
       </select>
       <ChevronDown
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
+        className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-muted"
         aria-hidden="true"
       />
     </label>

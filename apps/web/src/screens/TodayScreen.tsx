@@ -13,6 +13,7 @@ import {
 } from "../utils/format";
 import { ClassificationBadge } from "../components/ClassificationBadge";
 import { GrahaGlyph } from "../components/GrahaGlyph";
+import { LotusDivider, Motif, TempleArch } from "../components/Ornaments";
 import { PlaceSelect } from "../components/PlaceSelect";
 import { TimePicker } from "../components/TimePicker";
 import { TimeText } from "../components/TimeText";
@@ -50,16 +51,19 @@ function PanchangItem<T extends Named>({
   if (!current) return null;
 
   return (
-    <div className="flex flex-col justify-between gap-2 py-3 sm:py-3.5">
+    <div className="h-full flex flex-col justify-between gap-2 rounded-xl border border-rule bg-paper-card px-3.5 py-3">
       <div className="flex items-center justify-between gap-2">
         <span className={`text-[13px] font-semibold tracking-wide ${labelColorClass}`}>{label}</span>
-        <ClassificationBadge classification={current.classification} language={language} />
+        <span className="flex items-center gap-1.5">
+          <ClassificationBadge classification={current.classification} language={language} />
+          <Motif name="kairi" size={18} />
+        </span>
       </div>
 
       <div className="flex items-center gap-3">
         {leadingGraphic}
         <div className="min-w-0">
-          <p className="font-display text-[22px] sm:text-[24px] font-semibold leading-tight text-ink">
+          <p className="font-display text-[22px] sm:text-[24px] leading-tight text-ink">
             {current.value.label[language]}
           </p>
           <p className="mt-0.5 text-[14px] text-ink-muted tabular-nums">
@@ -137,20 +141,20 @@ export function TodayScreen({ state }: TodayScreenProps) {
 
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-4 lg:gap-5">
-      {/* Date, weekday, sun times and place */}
-      <section className="shrink-0 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between pb-3 border-b border-rule">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      {/* Date under the temple arch; place and reference time beside it */}
+      <section className="shrink-0 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <TempleArch className="w-full lg:w-[460px] text-center">
+          <div className="flex items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => shiftDay(-1)}
               aria-label={c.prevDayNav[language]}
               title={c.prevDayNav[language]}
-              className="flow-btn flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full flow-tint text-ink hover:bg-paper-soft cursor-pointer"
+              className="flow-btn flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-paper-soft text-trad hover:bg-rule cursor-pointer"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-none text-ink">
+            <h1 className="font-display text-[28px] sm:text-[32px] leading-tight text-ink">
               {formatLocalDate(baseDate, language)}
             </h1>
             <button
@@ -158,69 +162,72 @@ export function TodayScreen({ state }: TodayScreenProps) {
               onClick={() => shiftDay(1)}
               aria-label={c.nextDayNav[language]}
               title={c.nextDayNav[language]}
-              className="flow-btn flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full flow-tint text-ink hover:bg-paper-soft cursor-pointer"
+              className="flow-btn flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-paper-soft text-trad hover:bg-rule cursor-pointer"
             >
               <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </button>
-            <span className="text-[18px] font-semibold text-saffron">
-              {dayReport.panchang.vara.label[language]}
-            </span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-muted tabular-nums">
-            <span className="inline-flex items-center gap-1.5 font-mono">
+          <p className="mt-1 text-[18px] font-semibold text-saffron">
+            {dayReport.panchang.vara.label[language]}
+          </p>
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-16 text-[14px] text-ink-muted tabular-nums">
+            <span className="inline-flex items-center gap-1 font-mono">
               <Sunrise className="h-4 w-4 text-saffron shrink-0" aria-hidden="true" />
               {sunriseTime ?? c.noRise[language]}
             </span>
-            <span className="inline-flex items-center gap-1.5 font-mono">
+            <span className="inline-flex items-center gap-1 font-mono">
               <Sunset className="h-4 w-4 text-trad shrink-0" aria-hidden="true" />
               {sunsetTime ?? c.noSet[language]}
             </span>
             {daylightDuration && (
               <span className="font-mono text-[13px] text-ink-faint">{daylightDuration}</span>
             )}
-            <span className="text-[12px] text-ink-faint">
-              {c.timeZoneNote[language]} {timeZone}
-            </span>
           </div>
-        </div>
-
-        <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} />
-      </section>
-
-      {/* Reference time: the day is shown at this moment (default: now) */}
-      <section className="shrink-0 flex flex-wrap items-center gap-2 text-[14px] text-ink-muted">
-        <span className="w-full sm:w-auto font-medium">{t.showingAt[language]}</span>
-        <TimePicker
-          value={refClock}
-          onChange={setRefClock}
-          language={language}
-          dayNote={refIsNextDay ? c.nextDay[language] : null}
-          quickTimes={[
-            ...(sunriseClock ? [{ label: t.sunrise[language], clock: sunriseClock }] : []),
-            ...(sunsetClock ? [{ label: t.sunset[language], clock: sunsetClock }] : []),
-          ]}
-          onNow={goToNow}
-        />
-        <button
-          type="button"
-          onClick={goToNow}
-          className="flow-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full flow-tint px-4 text-[14px] font-semibold text-ink whitespace-nowrap cursor-pointer hover:bg-paper-soft"
-        >
-          <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{c.now[language]}</span>
-        </button>
-        {!isRefInDay && (
-          <p className="w-full rounded-full bg-saffron-soft px-4 py-1.5 text-[13px] font-medium text-saffron-deep">
-            {t.refTimeOutOfRange[language]}
+          <p className="mt-0.5 px-16 text-[12px] text-ink-faint">
+            {c.timeZoneNote[language]} {timeZone}
           </p>
-        )}
+        </TempleArch>
+
+        <div className="flex flex-col gap-3 lg:items-end">
+          <PlaceSelect activePlace={placeId} onChange={setPlaceId} language={language} />
+          {/* Reference time: the day is shown at this moment (default: now) */}
+          <div className="flex flex-wrap items-center gap-2 text-[14px] text-ink-muted lg:justify-end">
+            <span className="w-full sm:w-auto font-medium">{t.showingAt[language]}</span>
+            <TimePicker
+              value={refClock}
+              onChange={setRefClock}
+              language={language}
+              dayNote={refIsNextDay ? c.nextDay[language] : null}
+              quickTimes={[
+                ...(sunriseClock ? [{ label: t.sunrise[language], clock: sunriseClock }] : []),
+                ...(sunsetClock ? [{ label: t.sunset[language], clock: sunsetClock }] : []),
+              ]}
+              onNow={goToNow}
+            />
+            <button
+              type="button"
+              onClick={goToNow}
+              className="flow-btn inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-rule bg-paper-card px-4 text-[14px] font-semibold text-ink whitespace-nowrap cursor-pointer hover:bg-paper-soft"
+            >
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{c.now[language]}</span>
+            </button>
+          </div>
+          {!isRefInDay && (
+            <p className="rounded-full bg-saffron-soft px-4 py-1.5 text-[13px] font-medium text-saffron-deep">
+              {t.refTimeOutOfRange[language]}
+            </p>
+          )}
+        </div>
       </section>
+
+      <LotusDivider />
 
       <div className="flex-1 min-h-0 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Panchang and signs */}
         <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8 divide-y divide-rule sm:divide-y-0">
-            <div className="sm:border-b sm:border-rule">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
               <PanchangItem
                 label={t.tithi[language]}
                 spans={dayReport.panchang.tithi}
@@ -234,7 +241,7 @@ export function TodayScreen({ state }: TodayScreenProps) {
                 }
               />
             </div>
-            <div className="sm:border-b sm:border-rule">
+            <div>
               <PanchangItem
                 label={t.nakshatra[language]}
                 spans={dayReport.panchang.nakshatra}
@@ -269,7 +276,7 @@ export function TodayScreen({ state }: TodayScreenProps) {
             </div>
           </div>
 
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 pt-3 border-t border-rule">
+          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 pt-3 border-t border-rule-strong">
             <div className="flex items-center gap-3">
               <GrahaGlyph graha="MOON" />
               <div className="min-w-0 flex-1">
@@ -302,26 +309,23 @@ export function TodayScreen({ state }: TodayScreenProps) {
         </div>
 
         {/* Time bands: the three kalams, then the clean windows between them */}
-        <div className="lg:col-span-5 flex flex-col gap-5 lg:border-l lg:border-rule lg:pl-8">
+        <div className="lg:col-span-5 flex flex-col gap-5 lg:border-l lg:border-rule-strong lg:pl-8">
           <section className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[15px] font-semibold text-ink">{t.kalamHeading[language]}</h2>
+              <h2 className="flex items-center gap-2 text-[16px] font-bold text-ink">
+                <Motif name="diya" size={24} />
+                {t.kalamHeading[language]}
+              </h2>
               <ClassificationBadge classification="TRADITIONAL_RULE" language={language} />
             </div>
             <div className="grid grid-cols-1 gap-2">
               {orderedKalams.map((kalam) => {
                 const isActive = isInstantInSpan(refInstant, kalam.start, kalam.end);
-                const tintCls =
-                  kalam.kind === "RAHU_KALAM"
-                    ? "bg-saffron-soft text-saffron-deep"
-                    : kalam.kind === "YAMAGANDA"
-                      ? "bg-trad-soft text-trad"
-                      : "bg-calc-soft text-calc";
                 return (
                   <div
                     key={kalam.kind}
-                    className={`rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 ${
-                      isActive ? "bg-pop text-pop-ink ring-2 ring-saffron" : tintCls
+                    className={`rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 ${
+                      isActive ? "bg-saffron text-accent-contrast" : "bg-saffron-soft text-saffron-deep"
                     }`}
                   >
                     <div className="flex flex-col">
@@ -330,7 +334,9 @@ export function TodayScreen({ state }: TodayScreenProps) {
                       </span>
                       {isActive && <span className="text-[12px] font-medium">{t.inBandNow[language]}</span>}
                     </div>
-                    <span className="font-mono text-[18px] font-semibold tabular-nums text-ink">
+                    <span
+                      className={`font-mono text-[18px] font-semibold tabular-nums ${isActive ? "" : "text-ink"}`}
+                    >
                       {wallTime(kalam.start, timeZone)}–{wallTime(kalam.end, timeZone)}
                     </span>
                   </div>
@@ -342,30 +348,29 @@ export function TodayScreen({ state }: TodayScreenProps) {
           <section className="space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-[15px] font-semibold text-ink">{t.cleanHeading[language]}</h2>
+                <h2 className="flex items-center gap-2 text-[16px] font-bold text-ink">
+                  <Motif name="lotus" size={24} />
+                  {t.cleanHeading[language]}
+                </h2>
                 <p className="text-[12px] text-ink-muted">{t.cleanHelp[language]}</p>
               </div>
               <ClassificationBadge classification="TRADITIONAL_RULE" language={language} />
             </div>
-            <ul className="divide-y divide-rule rounded-2xl flow-surface">
+            <ul className="grid grid-cols-2 gap-2">
               {dayReport.cleanWindows.map((w) => {
                 const isActive = isInstantInSpan(refInstant, w.start, w.end);
                 return (
                   <li
                     key={w.start}
-                    className={`flex items-center justify-between gap-3 px-4 py-2.5 ${
-                      isActive ? "bg-calc-soft rounded-2xl" : ""
+                    className={`flex flex-col rounded-xl px-3.5 py-2 ${
+                      isActive ? "bg-clear text-accent-contrast" : "bg-clear-soft text-clear"
                     }`}
                   >
-                    <span className="font-mono text-[17px] font-semibold tabular-nums text-ink">
+                    <span className="font-mono text-[17px] font-semibold tabular-nums">
                       {wallTime(w.start, timeZone)}–{wallTime(w.end, timeZone)}
                     </span>
-                    <span className="text-[13px] text-ink-muted tabular-nums">
-                      {isActive ? (
-                        <span className="font-semibold text-calc">{t.inBandNow[language]}</span>
-                      ) : (
-                        formatDuration(getMinutesBetween(w.start, w.end))
-                      )}
+                    <span className="text-[12px] font-medium tabular-nums">
+                      {isActive ? t.inBandNow[language] : formatDuration(getMinutesBetween(w.start, w.end))}
                     </span>
                   </li>
                 );
